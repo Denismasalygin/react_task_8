@@ -1,24 +1,31 @@
-import { NavigationLink } from "@/widgets/sidebar/config/navigationLink.types";
+import type { NavigationLink } from "./navigationLink.types";
+
+import {
+  EmployeesIcon,
+  SkillsIcon,
+  LanguagesIcon,
+  ResumeIcon,
+} from "@/shared/ui/icons";
 
 export const navigationLinks = {
   employees: {
     label: "Сотрудники",
     path: "/employees",
-    icon: "/icons/employees.svg",
+    icon: EmployeesIcon,
   },
   skills: {
     label: "Навыки",
     path: "/skills",
-    icon: "/icons/skills.svg",
+    icon: SkillsIcon,
   },
   languages: {
     label: "Языки",
     path: "/languages",
-    icon: "/icons/languages.svg",
+    icon: LanguagesIcon,
   },
   resume: {
     label: "Резюме",
     path: "/resume",
-    icon: "/icons/cvs.svg",
+    icon: ResumeIcon,
   },
 } satisfies Record<string, NavigationLink>;

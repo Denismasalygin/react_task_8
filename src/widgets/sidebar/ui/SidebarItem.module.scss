@@ -15,6 +15,11 @@
   }
 }
 
+.icon {
+  color: inherit;
+  fill: currentColor;
+}
+
 .labelCollapsed {
   display: none;
 }
@@ -41,7 +46,7 @@
     background-color: var(--color-background-active);
   }
 
-  .item > img {
+  .item > .icon {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -49,7 +54,7 @@
     transition: transform var(--transition-normal);
   }
 
-  .active > img {
+  .active > .icon {
     transform: translate(-50%, calc(-50% - 7px));
   }
 
