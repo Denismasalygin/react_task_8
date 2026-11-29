@@ -31,9 +31,13 @@
   --font-size-collapse-button: 30px;
 
   /* Typography — font weight */
+  --font-weight-small: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+
+  /* Typography — letter-spacing */
+  --font-letter-spacing-sidebar: 0.15px;
 
   /* Effects */
   --transition-fast: 0.15s ease;
@@ -41,6 +45,9 @@
 
   /* Shadow */
   --shadow-sidebar: 0 -2px 12px #0000000d;
+
+  /* Typography — font family */
+  --font-family-roboto: "Roboto", sans-serif;
 }
 
 html[data-theme="dark"] {

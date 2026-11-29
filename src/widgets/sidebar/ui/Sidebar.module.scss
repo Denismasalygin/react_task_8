@@ -5,6 +5,9 @@
   min-height: 100vh;
   transition: width var(--transition-normal);
   font-size: var(--font-size-md);
+  font-family: var(--font-family-roboto);
+  font-weight: var(--font-weight-small);
+  letter-spacing: var(--font-letter-spacing-sidebar);
 }
 
 .collapsed {

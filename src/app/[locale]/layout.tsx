@@ -10,9 +10,21 @@ import Providers from "../providers/Providers";
 import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
 import { LocaleLayoutProps } from "@/app/[locale]/types/LocaleLayoutProps.types";
 import { getLocaleMetadata } from "./metadata";
+import { Roboto } from "next/font/google";
+import type { CSSProperties } from "react";
 
 import styles from "./layout.module.scss";
 import "../globals.scss";
+
+const roboto = Roboto({
+    weight: ["400", "500", "600", "700"],
+    subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+    display: "swap",
+});
+
+const fontStyles = {
+    "--font-family-roboto": roboto.style.fontFamily,
+} as CSSProperties;
 
 export async function generateMetadata({
   params,
@@ -35,14 +47,18 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   setRequestLocale(locale);
 
   return (
-      <html lang={locale} suppressHydrationWarning>
+      <html
+          lang={locale}
+          style={fontStyles}
+          suppressHydrationWarning
+      >
       <head>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
       </head>
 
-      <body>
+      <body className={roboto.variable}>
       <NextIntlClientProvider>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <Providers>
