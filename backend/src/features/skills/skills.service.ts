@@ -27,6 +27,52 @@ export const getSkillCategories = async () => {
   });
 };
 
+export const createSkillCategory = async (data: {
+  name: string;
+  order?: number;
+  parent_id?: string | null;
+}) => {
+  return prisma.skillCategory.create({
+    data,
+    include: {
+      children: true,
+      _count: {
+        select: {
+          skills: true,
+        },
+      },
+    },
+  });
+};
+
+export const updateSkillCategory = async (
+  id: string,
+  data: {
+    name?: string;
+    order?: number;
+    parent_id?: string | null;
+  },
+) => {
+  return prisma.skillCategory.update({
+    where: { id },
+    data,
+    include: {
+      children: true,
+      _count: {
+        select: {
+          skills: true,
+        },
+      },
+    },
+  });
+};
+
+export const deleteSkillCategory = async (id: string) => {
+  return prisma.skillCategory.delete({
+    where: { id },
+  });
+};
+
 export const createSkill = async (name: string, category_id: string) => {
   return prisma.skill.create({
     data: {
