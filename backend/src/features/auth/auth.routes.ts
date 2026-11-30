@@ -1,10 +1,20 @@
 import { Router } from "express";
-import { loginController, signupController, logoutController } from "./auth.controller";
+import {
+  loginController,
+  signupController,
+  logoutController,
+  refreshController,
+  forgotPasswordController,
+  resetPasswordController,
+} from "./auth.controller";
 
 const router = Router();
 
 router.post("/signup", signupController);
 router.post("/login", loginController);
+router.post("/refresh", refreshController);
 router.post("/logout", logoutController);
+router.post("/forgot-password", forgotPasswordController);
+router.post("/reset-password", resetPasswordController);
 
 export default router;

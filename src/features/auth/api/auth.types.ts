@@ -13,3 +13,12 @@ export interface SignupCredentials {
 export interface AuthResponse {
   user: User;
 }
+export interface ForgotPasswordResponse {
+  message: string;
+  resetUrl?: string;
+}
+
+export interface ResetPasswordCredentials {
+  token: string;
+  newPassword: string;
+}

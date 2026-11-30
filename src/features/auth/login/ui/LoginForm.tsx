@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Alert, Button, IconButton, InputAdornment, Stack, TextField } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
@@ -10,7 +11,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "@/shared/lib/validation/auth";
 import { AuthApiError, login } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
+import { loginTexts } from "@/features/auth/model/auth-texts";
 import type { LoginFormValues } from "../model/login.types";
+import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
   const router = useRouter();
@@ -19,14 +22,14 @@ export function LoginForm() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [serverError, setServerError] = useState("");
+
   useEffect(() => {
     if (isAuthChecked && isAuthenticated) {
       router.replace("/");
     }
   }, [isAuthChecked, isAuthenticated, router]);
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [serverError, setServerError] = useState("");
 
   const {
     register,
@@ -52,57 +55,62 @@ export function LoginForm() {
       if (error instanceof AuthApiError) {
         switch (error.code) {
           case "USER_NOT_FOUND":
-            setServerError("Пользователь с таким email не найден");
+            setServerError(loginTexts.errors.userNotFound);
             break;
 
           case "INVALID_CREDENTIALS":
-            setServerError("Неверный email или пароль");
+            setServerError(loginTexts.errors.invalidCredentials);
             break;
 
           case "EMAIL_ALREADY_USED":
-            setServerError("Этот email уже зарегистрирован");
+            setServerError(loginTexts.errors.emailAlreadyUsed);
             break;
+
+          default:
+            setServerError(loginTexts.errors.default);
         }
       } else {
-        setServerError("Не удалось войти. Попробуйте позже.");
+        setServerError(loginTexts.errors.default);
       }
     }
   };
 
   return (
-    <Stack component="form" spacing={2} onSubmit={handleSubmit(onSubmit)} noValidate>
-      {serverError && <Alert severity="error">{serverError}</Alert>}
+    <Stack component="form" onSubmit={handleSubmit(onSubmit)} noValidate className={styles.form}>
+      {serverError && (
+        <Alert severity="error" className={styles.serverError}>
+          {serverError}
+        </Alert>
+      )}
 
       <TextField
         {...register("email")}
-        label="Email"
+        label={loginTexts.email}
         type="email"
         autoComplete="email"
         error={!!errors.email}
         helperText={errors.email?.message}
         fullWidth
-        slotProps={{
-          inputLabel: { shrink: true },
-        }}
+        className={styles.field}
       />
 
       <TextField
         {...register("password")}
-        label="Пароль"
+        label={loginTexts.password}
         type={showPassword ? "text" : "password"}
         autoComplete="current-password"
         error={!!errors.password}
         helperText={errors.password?.message}
         fullWidth
+        className={styles.field}
         slotProps={{
-          inputLabel: { shrink: true },
           input: {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
                   onClick={() => setShowPassword((prev) => !prev)}
                   edge="end"
-                  aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                  aria-label={showPassword ? loginTexts.hidePassword : loginTexts.showPassword}
                 >
                   {showPassword ? <VisibilityOff /> : <Visibility />}
                 </IconButton>
@@ -112,9 +120,13 @@ export function LoginForm() {
         }}
       />
 
-      <Button type="submit" variant="contained" disabled={isSubmitting} fullWidth>
-        Войти
+      <Button type="submit" disabled={isSubmitting} className={styles.submitButton}>
+        {isSubmitting ? loginTexts.submitting : loginTexts.submit}
       </Button>
+
+      <Link href="/auth/forgot-password" className={styles.forgotPassword}>
+        {loginTexts.forgotPassword}
+      </Link>
     </Stack>
   );
 }

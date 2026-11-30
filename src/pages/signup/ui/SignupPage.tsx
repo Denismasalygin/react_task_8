@@ -1,30 +1,21 @@
-import { Container, Paper, Stack, Typography } from "@mui/material";
+import Link from "next/link";
+import { Typography } from "@mui/material";
 
 import { SignupForm } from "@/features/auth/signup/ui/SignupForm";
-import Link from "next/link";
+import { AuthPageLayout } from "@/features/auth/ui/AuthPageLayout";
+import { signupTexts } from "@/features/auth/model/auth-texts";
+import styles from "./SignupPage.module.css";
 
 export default function SignupPage() {
   return (
-    <Container maxWidth="sm">
-      <Paper elevation={3} sx={{ p: 4, mt: 8 }}>
-        <Stack spacing={3}>
-          <Typography variant="h4" component="h1" sx={{ textAlign: "center" }}>
-            Регистрация
-          </Typography>
+    <AuthPageLayout activeTab="signup" title={signupTexts.title} subtitle={signupTexts.subtitle}>
+      <SignupForm />
 
-          <Typography sx={{ textAlign: "center" }} color="text.secondary">
-            Создайте аккаунт, чтобы продолжить
-          </Typography>
-
-          <SignupForm />
-          <Typography sx={{ textAlign: "center" }} color="text.secondary">
-            Уже есть аккаунт?{" "}
-            <Link href="/auth/login" style={{ color: "#1976d2" }}>
-              Войти
-            </Link>
-          </Typography>
-        </Stack>
-      </Paper>
-    </Container>
+      <Typography color="text.secondary" className={styles.bottomLink}>
+        <Link href="/auth/login" className={styles.link}>
+          {signupTexts.bottomLink}
+        </Link>
+      </Typography>
+    </AuthPageLayout>
   );
 }
