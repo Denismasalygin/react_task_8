@@ -1,20 +1,13 @@
 import type { User } from "@/entities/user/model/user.types";
 import type {
-  AuthResponse,
   LoginCredentials,
   SignupCredentials,
   ForgotPasswordResponse,
   ResetPasswordCredentials,
 } from "./auth.types";
+import type { AuthResponse } from "./auth-response.types";
 import { apiFetch } from "@/shared/lib/api";
-export type AuthErrorCode = "USER_NOT_FOUND" | "INVALID_CREDENTIALS" | "EMAIL_ALREADY_USED";
-
-export class AuthApiError extends Error {
-  constructor(public code: AuthErrorCode) {
-    super(code);
-    this.name = "AuthApiError";
-  }
-}
+import { AuthApiError } from "./auth.errors";
 
 const API_URL = "http://localhost:3001/api/auth";
 

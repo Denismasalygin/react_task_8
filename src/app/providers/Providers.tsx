@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 
 import theme from "./theme";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getCurrentUser } from "@/features/auth/api/auth.api";
-
-interface ProvidersProps {
-  children: ReactNode;
-}
+import { ProvidersProps } from "./providers.types";
 
 export default function Providers({ children }: ProvidersProps) {
   const setUser = useAuthStore((state) => state.setUser);
