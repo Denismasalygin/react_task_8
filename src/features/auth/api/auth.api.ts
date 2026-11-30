@@ -9,8 +9,11 @@ import type { AuthResponse } from "./auth-response.types";
 import { apiFetch } from "@/shared/lib/api";
 import { AuthApiError } from "./auth.errors";
 
-const API_URL = "http://localhost:3001/api/auth";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+if (!API_URL) {
+  throw new Error("NEXT_PUBLIC_API_URL is not defined");
+}
 async function authRequest(
   endpoint: string,
   credentials?: LoginCredentials | SignupCredentials,
