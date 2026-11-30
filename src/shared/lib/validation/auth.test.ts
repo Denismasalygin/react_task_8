@@ -1,4 +1,5 @@
-import { loginSchema, signupSchema } from "./auth";
+import { signupSchema } from "./signup";
+import { loginSchema } from "./login";
 
 describe("loginSchema", () => {
   it("accepts valid credentials", () => {

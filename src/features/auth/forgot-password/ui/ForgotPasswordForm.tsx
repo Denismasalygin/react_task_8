@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { Alert, Button, Stack, TextField, Typography } from "@mui/material";
 
 import { forgotPassword } from "@/features/auth/api/auth.api";
-import { forgotPasswordSchema } from "@/shared/lib/validation/auth";
+import { forgotPasswordSchema } from "@/shared/lib/validation/password";
 
 import styles from "../../login/ui/LoginForm.module.css";
 

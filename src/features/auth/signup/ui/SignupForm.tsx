@@ -7,7 +7,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { signupSchema } from "@/shared/lib/validation/auth";
+import { signupSchema } from "@/shared/lib/validation/signup";
 import { AuthApiError, signup } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { signupTexts } from "@/features/auth/model/auth-texts";
