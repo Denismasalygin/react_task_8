@@ -1,5 +1,5 @@
-import {Theme} from "@/features/theme-switcher/model/themeType.types";
+import { Theme } from "@/features/theme-switcher/model/theme.enum";
 
 export function applyTheme(theme: Theme) {
-    document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
 }
