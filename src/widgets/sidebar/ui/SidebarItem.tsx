@@ -16,29 +16,25 @@ export default function SidebarItem({ item, translationKey, collapsed }: Sidebar
   const Icon = item.icon;
 
   return (
-      <Link
-          href={item.path}
-          className={clsx(styles.item, {
-            [styles.active]: isActive,
-          })}
-          title={collapsed ? label : undefined}
-          aria-label={label}
-          aria-current={isActive ? "page" : undefined}
-      >
-        <Icon
-            className={styles.icon}
-            aria-hidden="true"
-            focusable="false"
-        />
+    <Link
+      href={item.path}
+      className={clsx(styles.item, {
+        [styles.active]: isActive,
+      })}
+      title={collapsed ? label : undefined}
+      aria-label={label}
+      aria-current={isActive ? "page" : undefined}
+    >
+      <Icon className={styles.icon} aria-hidden="true" focusable="false" />
 
-        <span
-            aria-hidden="true"
-            className={clsx({
-              [styles.labelCollapsed]: collapsed,
-            })}
-        >
+      <span
+        aria-hidden="true"
+        className={clsx(styles.label, {
+          [styles.labelCollapsed]: collapsed,
+        })}
+      >
         {label}
       </span>
-      </Link>
+    </Link>
   );
 }

@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { themeInitScript } from "@/app/providers/themeInitScript";
 import Providers from "../providers/Providers";
 import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
 import { LocaleLayoutProps } from "@/app/[locale]/types/LocaleLayoutProps.types";
 import { getLocaleMetadata } from "./metadata";
 import { Roboto } from "next/font/google";
 import type { CSSProperties } from "react";
-
+import ThemeScript from "../providers/ThemeScript";
 import styles from "./layout.module.scss";
 import "../globals.scss";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 
 const roboto = Roboto({
-    weight: ["400", "500", "600", "700"],
-    subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
-    display: "swap",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  display: "swap",
 });
 
 const fontStyles = {
-    "--font-family-roboto": roboto.style.fontFamily,
+  "--font-family-roboto": roboto.style.fontFamily,
 } as CSSProperties;
 
 export async function generateMetadata({
@@ -47,32 +45,22 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   setRequestLocale(locale);
 
   return (
-      <html
-          lang={locale}
-          style={fontStyles}
-          suppressHydrationWarning
-      >
-      <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
-      </head>
+    <html lang={locale} style={fontStyles} suppressHydrationWarning>
+      <body>
+        <ThemeScript />
 
-      <body className={roboto.variable}>
-      <NextIntlClientProvider>
-        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-          <Providers>
-            <div className={styles.app}>
-              <Sidebar />
+        <NextIntlClientProvider>
+          <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+            <Providers>
+              <div className={styles.app}>
+                <Sidebar />
 
-              <SwipeNavigation className={styles.content}>
-                {children}
-              </SwipeNavigation>
-            </div>
-          </Providers>
-        </AppRouterCacheProvider>
-      </NextIntlClientProvider>
+                <SwipeNavigation className={styles.content}>{children}</SwipeNavigation>
+              </div>
+            </Providers>
+          </AppRouterCacheProvider>
+        </NextIntlClientProvider>
       </body>
-      </html>
+    </html>
   );
 }
