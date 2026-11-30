@@ -10,12 +10,9 @@ import { Alert, Button, Stack, TextField } from "@mui/material";
 import { resetPassword } from "@/features/auth/api/auth.api";
 import { resetPasswordSchema } from "@/shared/lib/validation/password";
 
-import styles from "../../login/ui/LoginForm.module.css";
-
-type ResetPasswordFormValues = {
-  password: string;
-  confirmPassword: string;
-};
+import authStyles from "@/features/auth/ui/AuthForm.module.css";
+import linkStyles from "../../login/ui/LoginForm.module.css";
+import type { ResetPasswordFormValues } from "../model/reset-password.types";
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -64,28 +61,33 @@ export function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <Alert severity="error" className={styles.serverError}>
+      <Alert severity="error" className={authStyles.serverError}>
         Ссылка для сброса пароля недействительна или отсутствует.
       </Alert>
     );
   }
 
   return (
-    <Stack component="form" className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+    <Stack
+      component="form"
+      className={authStyles.form}
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       {serverError && (
-        <Alert severity="error" className={styles.serverError}>
+        <Alert severity="error" className={authStyles.serverError}>
           {serverError}
         </Alert>
       )}
 
       {success && (
-        <Alert severity="success" className={styles.serverError}>
+        <Alert severity="success" className={authStyles.serverError}>
           Пароль изменён. Выполняется переход ко входу...
         </Alert>
       )}
 
       <TextField
-        className={styles.field}
+        className={authStyles.field}
         label="Новый пароль"
         type="password"
         autoComplete="new-password"
@@ -95,7 +97,7 @@ export function ResetPasswordForm() {
       />
 
       <TextField
-        className={styles.field}
+        className={authStyles.field}
         label="Повторите пароль"
         type="password"
         autoComplete="new-password"
@@ -107,13 +109,13 @@ export function ResetPasswordForm() {
       <Button
         type="submit"
         variant="contained"
-        className={styles.submitButton}
+        className={authStyles.submitButton}
         disabled={isSubmitting || success}
       >
         {isSubmitting ? "Сохранение..." : "Изменить пароль"}
       </Button>
 
-      <Link href="/auth/login" className={styles.forgotPassword}>
+      <Link href="/auth/login" className={linkStyles.forgotPassword}>
         Вернуться ко входу
       </Link>
     </Stack>

@@ -1,17 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Alert, Button, IconButton, InputAdornment, Stack, TextField } from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 import { loginSchema } from "@/shared/lib/validation/login";
 import { AuthApiError, login } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { loginTexts } from "@/features/auth/model/auth-texts";
+import { AuthForm } from "@/features/auth/ui/AuthForm";
 import type { LoginFormValues } from "../model/login.types";
 import styles from "./LoginForm.module.css";
 
@@ -22,7 +21,6 @@ export function LoginForm() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
-  const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState("");
 
   useEffect(() => {
@@ -76,57 +74,25 @@ export function LoginForm() {
   };
 
   return (
-    <Stack component="form" onSubmit={handleSubmit(onSubmit)} noValidate className={styles.form}>
-      {serverError && (
-        <Alert severity="error" className={styles.serverError}>
-          {serverError}
-        </Alert>
-      )}
-
-      <TextField
-        {...register("email")}
-        label={loginTexts.email}
-        type="email"
-        autoComplete="email"
-        error={!!errors.email}
-        helperText={errors.email?.message}
-        fullWidth
-        className={styles.field}
-      />
-
-      <TextField
-        {...register("password")}
-        label={loginTexts.password}
-        type={showPassword ? "text" : "password"}
-        autoComplete="current-password"
-        error={!!errors.password}
-        helperText={errors.password?.message}
-        fullWidth
-        className={styles.field}
-        slotProps={{
-          input: {
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  edge="end"
-                  aria-label={showPassword ? loginTexts.hidePassword : loginTexts.showPassword}
-                >
-                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                </IconButton>
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
-
-      <Button type="submit" disabled={isSubmitting} className={styles.submitButton}>
-        {isSubmitting ? loginTexts.submitting : loginTexts.submit}
-      </Button>
-
+    <AuthForm
+      onSubmit={handleSubmit(onSubmit)}
+      emailRegister={register("email")}
+      passwordRegister={register("password")}
+      emailError={errors.email?.message}
+      passwordError={errors.password?.message}
+      serverError={serverError}
+      isSubmitting={isSubmitting}
+      emailLabel={loginTexts.email}
+      passwordLabel={loginTexts.password}
+      submitLabel={loginTexts.submit}
+      submittingLabel={loginTexts.submitting}
+      showPasswordLabel={loginTexts.showPassword}
+      hidePasswordLabel={loginTexts.hidePassword}
+      passwordAutoComplete="current-password"
+    >
       <Link href="/auth/forgot-password" className={styles.forgotPassword}>
         {loginTexts.forgotPassword}
       </Link>
-    </Stack>
+    </AuthForm>
   );
 }
