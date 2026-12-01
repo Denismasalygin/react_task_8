@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Запуск модуля аутентификации 
 
-## Getting Started
+1. Клонирование репозитория
 
-First, run the development server:
+git clone <URL_РЕПОЗИТОРИЯ>
+cd react_task_8
+git switch feature/auth
 
-```bash
+2. Установка зависимостей Frontend
+
+В корне проекта:
+
+npm install
+
+3. Настройка Frontend
+
+Создать .env.local в корне проекта:
+
+NEXT_PUBLIC_API_URL=http://localhost:3001/api/auth
+
+4. Установка зависимостей Backend
+
+cd backend
+npm install
+
+5. Настройка Backend
+
+Создать backend/.env:
+
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="your-secret-key"
+
+6. Подготовка базы данных
+
+В папке backend:
+
+npx prisma generate
+npx prisma db push
+
+7. Запуск Backend
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Не закрывать терминал.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+8. Запуск Frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Открыть второй терминал, перейти в корень проекта:
 
-## Learn More
+cd ..
+npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+9. Открыть приложение
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+http://localhost:3000
