@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LoginForm } from "./LoginForm";
-import { login } from "@/features/auth/api/auth.api";
+import { login } from "@/features/auth/api/login.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useRouter } from "next/navigation";
 

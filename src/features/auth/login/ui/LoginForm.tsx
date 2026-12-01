@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { loginSchema } from "@/shared/lib/validation/login";
-import { login } from "@/features/auth/api/auth.api";
+import { login } from "@/features/auth/api/login.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { loginTexts } from "@/features/auth/model/auth-texts";

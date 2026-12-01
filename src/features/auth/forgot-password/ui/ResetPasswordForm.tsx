@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Alert, Button, Stack, TextField } from "@mui/material";
 
-import { resetPassword } from "@/features/auth/api/auth.api";
+import { resetPassword } from "@/features/auth/api/password.api";
 import { resetPasswordSchema } from "@/shared/lib/validation/password";
 
 import authStyles from "@/features/auth/ui/AuthForm.module.css";

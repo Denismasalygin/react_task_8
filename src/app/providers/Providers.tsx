@@ -6,7 +6,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 
 import theme from "./theme";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { getCurrentUser } from "@/features/auth/api/auth.api";
+import { getCurrentUser } from "@/features/auth/api/user.api";
 import { ProvidersProps } from "./providers.types";
 
 export default function Providers({ children }: ProvidersProps) {
