@@ -40,7 +40,7 @@ export function AuthForm({
         type="email"
         autoComplete="email"
         error={!!emailError}
-        helperText={emailError}
+        helperText={emailError || " "}
         fullWidth
         className={styles.field}
       />
@@ -51,7 +51,7 @@ export function AuthForm({
         type={showPassword ? "text" : "password"}
         autoComplete={passwordAutoComplete}
         error={!!passwordError}
-        helperText={passwordError}
+        helperText={passwordError || " "}
         fullWidth
         className={styles.field}
         slotProps={{

@@ -54,23 +54,21 @@ export function ForgotPasswordForm() {
       onSubmit={handleSubmit(onSubmit)}
       noValidate
     >
-      {serverError && (
-        <Alert severity="error" className={authStyles.serverError}>
-          {serverError}
-        </Alert>
-      )}
-
-      {!message && (
-        <Typography variant="body2" color="text.secondary">
-          Введите email, указанный при регистрации.
-        </Typography>
-      )}
-
-      {message && (
-        <Alert severity="success" className={authStyles.serverError}>
-          {message}
-        </Alert>
-      )}
+      <div className={authStyles.notificationSlot}>
+        {serverError ? (
+          <Alert severity="error" className={authStyles.serverError}>
+            {serverError}
+          </Alert>
+        ) : message ? (
+          <Alert severity="success" className={authStyles.serverError}>
+            {message}
+          </Alert>
+        ) : (
+          <Typography variant="body2" color="text.secondary">
+            Введите email, указанный при регистрации.
+          </Typography>
+        )}
+      </div>
 
       <TextField
         className={authStyles.field}
@@ -79,24 +77,26 @@ export function ForgotPasswordForm() {
         autoComplete="email"
         {...register("email")}
         error={Boolean(errors.email)}
-        helperText={errors.email?.message}
+        helperText={errors.email?.message || " "}
         disabled={Boolean(resetUrl)}
       />
 
-      {resetUrl ? (
-        <Link href={resetUrl} className={linkStyles.resetLink}>
-          Перейти к сбросу пароля
-        </Link>
-      ) : (
-        <Button
-          type="submit"
-          variant="contained"
-          className={authStyles.submitButton}
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Отправка..." : "Восстановить пароль"}
-        </Button>
-      )}
+      <div className={authStyles.actionSlot}>
+        {resetUrl ? (
+          <Link href={resetUrl} className={linkStyles.resetLink}>
+            Перейти к сбросу пароля
+          </Link>
+        ) : (
+          <Button
+            type="submit"
+            variant="contained"
+            className={authStyles.submitButton}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Отправка..." : "Восстановить пароль"}
+          </Button>
+        )}
+      </div>
 
       <Link href="/auth/login" className={linkStyles.forgotPassword}>
         Вернуться ко входу
