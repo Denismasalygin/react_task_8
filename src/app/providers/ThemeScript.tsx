@@ -1,12 +1,11 @@
-"use client";
-
+import Script from "next/script";
 import { themeInitScript } from "./themeInitScript";
 
 export default function ThemeScript() {
   return (
-    <script
-      type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
-      suppressHydrationWarning
+    <Script
+      id="theme-init"
+      strategy="beforeInteractive"
       dangerouslySetInnerHTML={{
         __html: themeInitScript,
       }}
