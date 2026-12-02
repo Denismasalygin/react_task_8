@@ -1,0 +1,36 @@
+.page {
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+}
+
+.homeLink {
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+  font-family: var(--font-family-roboto), sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  transition:
+    background-color var(--transition-normal),
+    transform var(--transition-normal);
+  border-radius: 10px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  display: inline-flex;
+
+  &:hover {
+    background-color: var(--color-action-hover);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:hover span {
+    transform: translateX(3px);
+  }
+}

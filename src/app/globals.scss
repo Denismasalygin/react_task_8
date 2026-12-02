@@ -24,6 +24,12 @@
   --color-background-hover-subtle: rgba(0, 0, 0, 0.06);
   --color-background-active: rgba(0, 0, 0, 0.1);
 
+  /* not-found styles */
+  --color-action: #2563eb;
+  --color-action-hover: #1d4ed8;
+  --color-on-action: #ffffff;
+  --color-focus: #93c5fd;
+
   /* Typography — font size */
   --font-size-xs: 12px;
   --font-size-sm: 14px;
@@ -55,7 +61,7 @@ html[data-theme="dark"] {
 
   /* Colors — text */
   --color-text-primary: #f5f5f5;
-  --color-text-secondary: #FFFFFFB2;
+  --color-text-secondary: #ffffffb2;
   --color-text-muted: rgba(255, 255, 255, 0.7);
   --color-text-badge: #f5f5f5;
 
@@ -72,7 +78,7 @@ html[data-theme="dark"] {
   --color-background-accent: #17324d;
 
   /* Colors — navigation */
-  --color-text-active: #FFFFFF;
+  --color-text-active: #ffffff;
   --color-background-hover-subtle: rgba(255, 255, 255, 0.08);
   --color-background-active: rgba(255, 255, 255, 0.16);
 
