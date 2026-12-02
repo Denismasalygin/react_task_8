@@ -34,3 +34,24 @@
     transform: translateX(3px);
   }
 }
+
+.localeLinks {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.localeLink {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal);
+
+  &:hover {
+    background-color: var(--color-background-hover);
+    border-color: var(--color-accent);
+  }
+}

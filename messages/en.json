@@ -23,6 +23,7 @@
   "NotFoundPage": {
     "title": "Page not found",
     "description": "The requested page does not exist or has been moved.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "availableLanguages": "Available languages:"
   }
 }
