@@ -3,8 +3,8 @@
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
+import type { BottomProps } from "./BottomProps.types";
 import styles from "../../Sidebar.module.scss";
-import { BottomProps } from "@/widgets/sidebar/ui/components/Bottom/BottomProps.types";
 
 export default function Bottom({ collapsed }: BottomProps) {
   const t = useTranslations("Profile");

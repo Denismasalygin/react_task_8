@@ -1,4 +1,4 @@
-import type { NavigationLink } from "@/widgets/sidebar/config/navigationLink.types";
+import type { NavigationLink } from "../config/navigationLink.types";
 
 export interface SidebarItemProps {
   item: NavigationLink;

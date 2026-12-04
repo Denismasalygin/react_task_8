@@ -1,4 +1,4 @@
-import { Theme } from "@/features/theme-switcher/model/theme.enum";
+import type { Theme } from "./theme.enum";
 
 export interface ThemeState {
   theme: Theme;

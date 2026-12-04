@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
-import Providers from "../providers/Providers";
-import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
-import { LocaleLayoutProps } from "@/app/[locale]/types/LocaleLayoutProps.types";
-import { getLocaleMetadata } from "./metadata";
 import { Roboto } from "next/font/google";
 import type { CSSProperties } from "react";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
+import type { LocaleLayoutProps } from "./types/LocaleLayoutProps.types";
+import { getLocaleMetadata } from "./metadata";
+import Providers from "../providers/Providers";
 import ThemeScript from "../providers/ThemeScript";
 import styles from "./layout.module.scss";
 import "../globals.scss";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
 
 const roboto = Roboto({
   weight: ["400", "500", "600", "700"],

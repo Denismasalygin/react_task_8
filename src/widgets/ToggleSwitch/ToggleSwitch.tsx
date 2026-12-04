@@ -1,5 +1,5 @@
 import { FormControlLabel, Switch } from "@mui/material";
-import { ToggleSwitchProps } from "@/widgets/ToggleSwitch/ToggleSwitchProps.types";
+import type { ToggleSwitchProps } from "./ToggleSwitchProps.types";
 
 export default function ToggleSwitch({
   label,

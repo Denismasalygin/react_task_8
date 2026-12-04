@@ -1,4 +1,4 @@
-import { SwipeStart } from "@/widgets/sidebar/ui/SwipeNavigation/SwipeStart.types";
+import type { SwipeStart } from "./SwipeStart.types";
 
 export type SwipeStartRef = {
   current: SwipeStart | null;

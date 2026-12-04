@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Theme } from "@/features/theme-switcher/model/theme.enum";
-import { useThemeStore } from "@/features/theme-switcher/model/theme.store";
+import { Theme } from "../model/theme.enum";
+import { useThemeStore } from "../model/theme.store";
 import ToggleSwitch from "@/widgets/ToggleSwitch/ToggleSwitch";
 
 export default function ThemeSwitch() {

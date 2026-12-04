@@ -1,9 +1,9 @@
 import { create } from "zustand";
-import { ThemeState } from "@/features/theme-switcher/model/ThemeState.types";
-import { applyTheme } from "@/features/theme-switcher/model/utils/applyTheme";
-import { saveTheme } from "@/features/theme-switcher/model/utils/saveTheme";
-import { Theme } from "@/features/theme-switcher/model/theme.enum";
-import { THEME_STORAGE_KEY } from "@/features/theme-switcher/model/constants";
+import type { ThemeState } from "./ThemeState.types";
+import { Theme } from "./theme.enum";
+import { THEME_STORAGE_KEY } from "./constants";
+import { applyTheme } from "./utils/applyTheme";
+import { saveTheme } from "./utils/saveTheme";
 
 export const useThemeStore = create<ThemeState>((set) => ({
   theme: Theme.Light,

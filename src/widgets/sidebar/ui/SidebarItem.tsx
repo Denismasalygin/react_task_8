@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import type { SidebarItemProps } from "@/widgets/sidebar/ui/SidebarItemProps.types";
+import type { SidebarItemProps } from "./SidebarItemProps.types";
 import styles from "./SidebarItem.module.scss";
 
 export default function SidebarItem({ item, translationKey, collapsed }: SidebarItemProps) {

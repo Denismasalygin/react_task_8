@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import styles from "../LanguageSwitcher.module.scss";
+import { renderLanguageSwitcher } from "./utils/renderLanguageSwitcher";
 import { Locale } from "@/i18n/locale.enum";
-import { renderLanguageSwitcher } from "@/features/language-switcher/ui/test/utils/renderLanguageSwitcher";
-import { handleToggle } from "@/features/language-switcher/ui/test/constant";
+import { handleToggle } from "./constant";
 
 describe("LanguageSwitcher", () => {
   beforeEach(() => {

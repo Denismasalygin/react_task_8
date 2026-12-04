@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { SidebarState } from "@/widgets/sidebar/model/SidebarState.types";
+import { SidebarState } from "./SidebarState.types";
 
 export const useSidebarStore = create<SidebarState>((set) => ({
   collapsed: false,

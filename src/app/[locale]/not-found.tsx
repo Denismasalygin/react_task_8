@@ -1,9 +1,9 @@
 "use client";
 
-import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { SUPPORTED_LOCALES } from "@/i18n/supported-locales";
+import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALE_NAMES } from "@/i18n/locale-names";
+import { SUPPORTED_LOCALES } from "@/i18n/supported-locales";
 import styles from "./not-found.module.scss";
 
 export default function NotFound() {

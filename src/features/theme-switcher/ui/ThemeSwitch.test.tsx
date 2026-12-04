@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import ThemeSwitch from "./ThemeSwitch";
-import { Theme } from "@/features/theme-switcher/model/theme.enum";
-import { useThemeStore } from "@/features/theme-switcher/model/theme.store";
-import { THEME_STORAGE_KEY } from "@/features/theme-switcher/model/constants";
+import { Theme } from "../model/theme.enum";
+import { useThemeStore } from "../model/theme.store";
+import { THEME_STORAGE_KEY } from "../model/constants";
 
 const messages = {
   ThemeSwitcher: {

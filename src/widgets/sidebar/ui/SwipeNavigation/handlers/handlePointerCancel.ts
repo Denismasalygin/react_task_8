@@ -1,5 +1,5 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { SwipeStartRef } from "@/widgets/sidebar/ui/SwipeNavigation/SwipeStartRef.types";
+import type { SwipeStartRef } from "../SwipeStartRef.types";
 
 export function handlePointerCancel(
   event: ReactPointerEvent<HTMLDivElement>,

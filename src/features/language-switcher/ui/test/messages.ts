@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/locale.enum";
-import type { IntlMessages } from "@/features/language-switcher/ui/test/utils/renderWithIntl/IntlMessages";
+import type { IntlMessages } from "./utils/renderWithIntl/IntlMessages";
 
 export const testMessages: Record<Locale, IntlMessages> = {
   [Locale.Ru]: {

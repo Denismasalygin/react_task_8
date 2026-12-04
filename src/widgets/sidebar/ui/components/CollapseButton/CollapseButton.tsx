@@ -3,8 +3,8 @@
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { ChevronIcon } from "@/shared/ui/icons";
+import type { CollapseButtonProps } from "./CollapseButtonProps.types";
 import styles from "../../Sidebar.module.scss";
-import type { CollapseButtonProps } from "@/widgets/sidebar/ui/components/CollapseButton/CollapseButtonProps.types";
 
 export default function CollapseButton({ collapsed, onToggle }: CollapseButtonProps) {
   const t = useTranslations("Sidebar");

@@ -2,7 +2,7 @@
 
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { Locale } from "@/i18n/locale.enum";
+import type { Locale } from "@/i18n/locale.enum";
 import { NEXT_LOCALE } from "@/i18n/next-locale";
 
 export default function useLanguageSwitcher() {

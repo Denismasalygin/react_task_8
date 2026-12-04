@@ -1,7 +1,7 @@
 "use client";
 
-import { SwipeNavigationProps } from "@/widgets/sidebar/ui/SwipeNavigation/SwipeNavigationProps.types";
-import useSwipeNavigation from "@/widgets/sidebar/ui/SwipeNavigation/hooks/useSwipeNavigation";
+import type { SwipeNavigationProps } from "./SwipeNavigationProps.types";
+import useSwipeNavigation from "./hooks/useSwipeNavigation";
 
 export default function SwipeNavigation({ children, className }: SwipeNavigationProps) {
   const { handlePointerDown, handlePointerUp, handlePointerCancel } = useSwipeNavigation();
