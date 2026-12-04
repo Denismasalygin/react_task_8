@@ -1,5 +1,5 @@
 import type { RoutePath } from "../../RoutePath.types";
-import { SWIPE_THRESHOLD } from "../../constantSwipe";
+import { SWIPE_DIRECTION_RATIO, SWIPE_THRESHOLD } from "../../constantSwipe";
 import { routePaths } from "../../utils/routePaths";
 import { HandlePointerUpParams } from "@/widgets/sidebar/ui/SwipeNavigation/handlers/HandlePointerUp/HandlePointerUpParams.types";
 
@@ -16,7 +16,8 @@ export function handlePointerUp({ event, touchStart, pathname, navigate }: Handl
   const deltaY = event.clientY - start.y;
 
   const isHorizontalSwipe =
-    Math.abs(deltaX) >= SWIPE_THRESHOLD && Math.abs(deltaX) >= Math.abs(deltaY) * 1.3;
+    Math.abs(deltaX) >= SWIPE_THRESHOLD &&
+    Math.abs(deltaX) >= Math.abs(deltaY) * SWIPE_DIRECTION_RATIO;
 
   if (!isHorizontalSwipe) return;
 

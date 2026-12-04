@@ -1,7 +1,7 @@
 import { navigationLinks } from "../../../config/navigation";
 import SidebarItem from "../../SidebarItem";
 import styles from "../../Sidebar.module.scss";
-import { NavigationProps } from "@/widgets/sidebar/ui/components/Navigation/NavigationProps.types";
+import { NavigationProps } from "./NavigationProps.types";
 
 export default function Navigation({ collapsed }: NavigationProps) {
   return (

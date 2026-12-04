@@ -1,3 +1,5 @@
+"use client";
+
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
@@ -11,16 +13,14 @@ export default function Bottom({ collapsed }: BottomProps) {
     <div className={styles.bottom}>
       <LanguageSwitcher collapsed={collapsed} />
 
-      <div className={styles.profile}>
+      <div
+        className={clsx(styles.profile, {
+          [styles.profileCollapsed]: collapsed,
+        })}
+      >
         <div className={styles.avatar}>П</div>
 
-        <span
-          className={clsx(styles.profileLabel, {
-            [styles.profileLabelHidden]: collapsed,
-          })}
-        >
-          {t("title")}
-        </span>
+        <span className={styles.profileLabel}>{t("title")}</span>
       </div>
     </div>
   );

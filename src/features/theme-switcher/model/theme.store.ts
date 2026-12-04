@@ -5,22 +5,13 @@ import { saveTheme } from "@/features/theme-switcher/model/utils/saveTheme";
 import { Theme } from "@/features/theme-switcher/model/theme.enum";
 import { THEME_STORAGE_KEY } from "@/features/theme-switcher/model/constants";
 
-export const useThemeStore = create<ThemeState>((set, get) => ({
+export const useThemeStore = create<ThemeState>((set) => ({
   theme: Theme.Light,
 
   setTheme: (theme) => {
     applyTheme(theme);
     saveTheme(theme);
     set({ theme });
-  },
-
-  toggleTheme: () => {
-    const currentTheme = get().theme;
-    const nextTheme = currentTheme === Theme.Light ? Theme.Dark : Theme.Light;
-
-    applyTheme(nextTheme);
-    saveTheme(nextTheme);
-    set({ theme: nextTheme });
   },
 
   syncTheme: () => {
@@ -32,7 +23,9 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
       if (savedTheme === Theme.Dark || savedTheme === Theme.Light) {
         theme = savedTheme;
       }
-    } catch {}
+    } catch (error) {
+      console.warn("Не удалось прочитать тему из localStorage:", error);
+    }
 
     applyTheme(theme);
     set({ theme });

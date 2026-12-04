@@ -13,7 +13,9 @@ export default function LanguageSwitcher({ collapsed }: LanguageSwitcherProps) {
 
   return (
     <Button
-      className={styles.trigger}
+      className={clsx(styles.trigger, {
+        [styles.triggerCollapsed]: collapsed,
+      })}
       onClick={handleToggle}
       aria-label={`${t("label")}: ${t(locale)}`}
       title={t(locale)}

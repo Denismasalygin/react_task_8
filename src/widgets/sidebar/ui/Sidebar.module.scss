@@ -5,7 +5,7 @@
   min-height: 100vh;
   transition: width var(--transition-normal);
   font-size: var(--font-size-md);
-  font-family: var(--font-family-roboto);
+  font-family: var(--font-family-roboto), sans-serif;
   font-weight: var(--font-weight-small);
   letter-spacing: var(--font-letter-spacing-sidebar);
 }
@@ -46,8 +46,20 @@
   align-items: center;
   column-gap: 16px;
   min-height: 56px;
+  width: 100%;
+  min-width: 0;
   padding: 16px;
-  overflow: hidden;
+
+  transition:
+    grid-template-columns var(--transition-normal),
+    column-gap var(--transition-normal),
+    padding var(--transition-normal);
+}
+
+.profileCollapsed {
+  grid-template-columns: 36px minmax(0, 0fr);
+  column-gap: 0;
+  padding-inline: 12px;
 }
 
 .avatar {
@@ -63,12 +75,11 @@
 }
 
 .profileLabel {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: var(--font-size-md);
   color: var(--color-text-secondary);
-}
-
-.profileLabelHidden {
-  opacity: 0;
 }
 
 .chevron {
@@ -115,8 +126,7 @@
     display: flex;
   }
 
-  .profileLabel,
-  .profileLabelHidden {
+  .profileLabel {
     display: none;
   }
 }

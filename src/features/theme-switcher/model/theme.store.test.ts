@@ -22,26 +22,6 @@ describe("useThemeStore", () => {
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe(Theme.Dark);
   });
 
-  it("toggles from light theme to dark", () => {
-    useThemeStore.getState().toggleTheme();
-
-    expect(useThemeStore.getState().theme).toBe(Theme.Dark);
-    expect(document.documentElement.dataset.theme).toBe(Theme.Dark);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe(Theme.Dark);
-  });
-
-  it("toggles from dark theme to light", () => {
-    useThemeStore.setState({
-      theme: Theme.Dark,
-    });
-
-    useThemeStore.getState().toggleTheme();
-
-    expect(useThemeStore.getState().theme).toBe(Theme.Light);
-    expect(document.documentElement.dataset.theme).toBe(Theme.Light);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe(Theme.Light);
-  });
-
   it("restores dark theme from localStorage", () => {
     document.documentElement.dataset.theme = Theme.Light;
     localStorage.setItem(THEME_STORAGE_KEY, Theme.Dark);

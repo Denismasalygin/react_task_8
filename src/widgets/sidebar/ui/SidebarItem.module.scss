@@ -9,8 +9,10 @@
   text-decoration: none;
   transition: background-color var(--transition-normal);
   -webkit-tap-highlight-color: transparent;
+}
 
-  &:hover {
+@media (hover: hover) and (pointer: fine) {
+  .item:hover:not(.active) {
     background-color: var(--color-background-hover-subtle);
   }
 }
@@ -37,12 +39,7 @@
     position: relative;
   }
 
-  .item:hover {
-    background: transparent;
-  }
-
-  .item.active,
-  .item.active:hover {
+  .item.active {
     background-color: var(--color-background-active);
   }
 
@@ -70,6 +67,7 @@
 
   .active .label,
   .active .labelCollapsed {
+    display: block;
     visibility: visible;
   }
 }

@@ -1,6 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { SCREEN_EDGE_THRESHOLD } from "../../constantSwipe";
-import { SwipeStartRef } from "@/widgets/sidebar/ui/SwipeNavigation/SwipeStartRef.types";
+import type { SwipeStartRef } from "@/widgets/sidebar/ui/SwipeNavigation/SwipeStartRef.types";
 import { INTERACTIVE_SELECTOR } from "@/widgets/sidebar/ui/SwipeNavigation/handlers/HandlePointerDown/handlePointerDownConstant";
 
 export function handlePointerDown(
@@ -28,6 +28,4 @@ export function handlePointerDown(
     x: event.clientX,
     y: event.clientY,
   };
-
-  event.currentTarget.setPointerCapture(event.pointerId);
 }

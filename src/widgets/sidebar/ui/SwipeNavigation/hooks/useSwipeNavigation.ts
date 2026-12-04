@@ -23,7 +23,7 @@ export default function useSwipeNavigation() {
         event,
         touchStart,
         pathname,
-        navigate: (path) => router.push(path),
+        navigate: (path) => router.replace(path),
       });
     },
     [pathname, router],

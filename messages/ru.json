@@ -5,6 +5,10 @@
     "languages": "Языки",
     "resume": "Резюме"
   },
+  "Sidebar": {
+    "expand": "Развернуть меню",
+    "collapse": "Свернуть меню"
+  },
   "Profile": {
     "title": "Профиль"
   },

@@ -5,6 +5,10 @@
     "languages": "Languages",
     "resume": "CVs"
   },
+  "Sidebar": {
+    "expand": "Expand menu",
+    "collapse": "Collapse menu"
+  },
   "Profile": {
     "title": "Profile"
   },
