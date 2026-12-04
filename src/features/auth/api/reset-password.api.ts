@@ -1,22 +1,5 @@
-import { ForgotPasswordResponse, ResetPasswordCredentials } from "./auth.types";
+import { ResetPasswordCredentials } from "./types/reset-password-credentials.types";
 import { API_URL } from "./api.config";
-
-export async function forgotPassword(email: string): Promise<ForgotPasswordResponse> {
-  const response = await fetch(`${API_URL}/forgot-password`, {
-    method: "POST",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email }),
-  });
-
-  if (!response.ok) {
-    throw new Error("Password reset request failed");
-  }
-
-  return response.json();
-}
 
 export async function resetPassword(credentials: ResetPasswordCredentials): Promise<void> {
   const response = await fetch(`${API_URL}/reset-password`, {

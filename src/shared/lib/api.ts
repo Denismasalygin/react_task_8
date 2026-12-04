@@ -1,23 +1,5 @@
-const API_BASE_URL = "http://localhost:3001/api";
-const AUTH_URL = `${API_BASE_URL}/auth`;
-
-let refreshPromise: Promise<boolean> | null = null;
-
-async function refreshAccessToken(): Promise<boolean> {
-  if (!refreshPromise) {
-    refreshPromise = fetch(`${AUTH_URL}/refresh`, {
-      method: "POST",
-      credentials: "include",
-    })
-      .then((response) => response.ok)
-      .catch(() => false)
-      .finally(() => {
-        refreshPromise = null;
-      });
-  }
-
-  return refreshPromise;
-}
+import { API_BASE_URL } from "@/shared/lib/apiConfig";
+import { refreshAccessToken } from "@/shared/lib/refreshAccessToken";
 
 export async function apiFetch(endpoint: string, options: RequestInit = {}): Promise<Response> {
   const request = () =>
