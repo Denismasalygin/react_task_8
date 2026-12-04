@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import styles from "../LanguageSwitcher.module.scss";
+import { Locale } from "@/i18n/locale.enum";
 import { renderLanguageSwitcher } from "@/features/language-switcher/ui/test/utils/renderLanguageSwitcher";
 import { handleToggle } from "@/features/language-switcher/ui/test/constant";
 
@@ -11,7 +12,7 @@ describe("LanguageSwitcher", () => {
   });
 
   it("displays the Russian language", () => {
-    renderLanguageSwitcher("ru");
+    renderLanguageSwitcher(Locale.Ru);
 
     expect(screen.getByRole("button", { name: "Язык: Русский" })).toBeInTheDocument();
 
@@ -20,18 +21,18 @@ describe("LanguageSwitcher", () => {
   });
 
   it("displays the English language", () => {
-    renderLanguageSwitcher("en");
+    renderLanguageSwitcher(Locale.En);
 
-    expect(screen.getByRole("button", { name: "Язык: Английский" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Language: English" })).toBeInTheDocument();
 
     expect(screen.getByText("EN")).toBeInTheDocument();
-    expect(screen.getByText("Английский")).toBeInTheDocument();
+    expect(screen.getByText("English")).toBeInTheDocument();
   });
 
   it("calls handleToggle when the button is clicked", async () => {
     const user = userEvent.setup();
 
-    renderLanguageSwitcher("ru");
+    renderLanguageSwitcher(Locale.Ru);
 
     const button = screen.getByRole("button", {
       name: "Язык: Русский",
@@ -43,7 +44,7 @@ describe("LanguageSwitcher", () => {
   });
 
   it("hides the language label when collapsed", () => {
-    renderLanguageSwitcher("ru", true);
+    renderLanguageSwitcher(Locale.Ru, true);
 
     const label = screen.getByText("Русский");
 
