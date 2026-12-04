@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Система управления сотрудниками
 
-## Getting Started
+Веб-приложение для управления информацией о сотрудниках, созданное на Next.js. Интерфейс поддерживает русский и английский языки, адаптивную навигацию, переключение светлой и тёмной темы.
 
-First, run the development server:
+## Возможности
+
+- **Два языка интерфейса** — русский и английский. Локаль включена в адрес страницы (`/ru` и `/en`); переключение языка сохраняет текущий раздел.
+- **Адаптивная боковая панель** — на больших экранах панель можно сворачивать, а на мобильных устройствах навигация располагается внизу экрана.
+- **Навигация жестами** — на мобильных устройствах между основными разделами можно перемещаться горизонтальными свайпами.
+- **Светлая и тёмная темы** — выбранная тема сохраняется в `localStorage` и восстанавливается при следующем посещении.
+- **Локализованная страница 404** — сообщение об ошибке и ссылки на доступные языки отображаются на выбранном языке.
+- **Доступность навигации** — элементы меню и переключатели имеют необходимые доступные названия, а текущий раздел обозначается через `aria-current`.
+
+## Разделы приложения
+
+| Маршрут               | Раздел     |
+| --------------------- | ---------- |
+| `/[locale]/employees` | Сотрудники |
+| `/[locale]/skills`    | Навыки     |
+| `/[locale]/languages` | Языки      |
+| `/[locale]/resume`    | Резюме     |
+
+Поддерживаемые локали: `ru` и `en`.
+
+## Используемые технологии
+
+- [Next.js](https://nextjs.org/) — React-фреймворк и App Router.
+- [React](https://react.dev/) — библиотека для построения пользовательского интерфейса.
+- [TypeScript](https://www.typescriptlang.org/) — статическая типизация.
+- [MUI](https://mui.com/) — компоненты интерфейса.
+- [next-intl](https://next-intl.dev/) — локализация и навигация с учётом выбранного языка.
+- [Zustand](https://zustand.docs.pmnd.rs/) — управление состоянием темы.
+- **SCSS Modules** — стилизация компонентов с изоляцией CSS-классов.
+- [Vitest](https://vitest.dev/) и [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — модульные и компонентные тесты.
+- [Playwright](https://playwright.dev/) — сквозное (E2E) тестирование.
+
+## Запуск проекта
+
+### Требования
+
+- Node.js версии, совместимой с используемой в проекте версией Next.js.
+- npm.
+
+Для запуска E2E-тестов также требуется установленный Google Chrome.
+
+### Установка зависимостей
+
+npm install
+
+### Запуск в режиме разработки
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+После запуска откройте [http://localhost:3000](http://localhost:3000). Для русского интерфейса используйте адрес `/ru`, для английского — `/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Команды проекта
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Команда               | Назначение                                                 |
+| --------------------- | ---------------------------------------------------------- |
+| `npm run dev`         | Запуск сервера разработки Next.js.                         |
+| `npm run build`       | Сборка приложения для production.                          |
+| `npm run lint`        | Проверка кода с помощью ESLint.                            |
+| `npm run test`        | Запуск Vitest в режиме наблюдения.                         |
+| `npm run test:run`    | Однократный запуск модульных и компонентных тестов Vitest. |
+| `npm run test:e2e`    | Запуск E2E-тестов Playwright.                              |
+| `npm run test:e2e:ui` | Запуск Playwright в интерактивном UI-режиме.               |
 
-## Learn More
+## Тестирование
 
-To learn more about Next.js, take a look at the following resources:
+### Модульные и компонентные тесты
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Для однократного запуска всех тестов Vitest выполните:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run test:run
+```
 
-## Deploy on Vercel
+Тесты проверяют работу компонентов и логики приложения, в том числе переключение языка и темы, сохранение выбранной темы и вспомогательные функции управления темой.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Сквозные тесты (E2E)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Для запуска E2E-тестов выполните:
+
+```bash
+npm run test:e2e
+```
+
+Тесты проверяют основные пользовательские сценарии: отображение страницы сотрудников, переходы между разделами боковой панели и мобильную навигацию с помощью жестов.
+
+В конфигурации Playwright используется установленный в системе Google Chrome (`channel: "chrome"`). Перед запуском E2E-тестов убедитесь, что браузер установлен. Если локальный сервер уже запущен, конфигурация может использовать его повторно; иначе Playwright запускает сервер разработки автоматически.
+
+## Структура проекта
+
+Исходный код организован по принципам Feature-Sliced Design (FSD):
+
+```text
+src/
+├── app/          # Маршруты Next.js, layout и провайдеры приложения
+├── features/     # Пользовательские функции, например переключение языка и темы
+├── widgets/      # Крупные блоки интерфейса, включая Sidebar и SwipeNavigation
+├── shared/       # Общие UI-компоненты, утилиты и переиспользуемый код
+└── i18n/         # Конфигурация локалей и локализованная навигация
+
+tests/
+└── e2e/          # E2E-тесты Playwright
+```
+
+Модульные и компонентные тесты размещаются рядом с соответствующими функциями и компонентами.
+
+## Работа с темой
+
+Выбранная тема сохраняется в `localStorage` под ключом `app-theme`. Скрипт ранней инициализации применяет сохранённую тему к HTML-документу до гидратации React, чтобы уменьшить вероятность кратковременного отображения темы по умолчанию. После запуска приложения Zustand синхронизирует своё состояние с темой, установленной в документе, и сохранённым предпочтением.
+
+При переключении темы приложение обновляет атрибут `data-theme`, состояние Zustand и сохранённое значение в `localStorage`.
+
+## Локализация
+
+Переводы хранятся отдельно для каждой локали. Поддерживаемые языки и настройки маршрутизации определены в `src/i18n`. Для внутренних переходов используются локализованные средства навигации `next-intl`, которые учитывают текущую локаль.
