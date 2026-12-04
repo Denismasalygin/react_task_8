@@ -1,0 +1,150 @@
+.field {
+  width: 100%;
+  height: 48px;
+}
+
+.field :global(.MuiOutlinedInput-root) {
+  height: 48px;
+  border-radius: 4px;
+  background-color: transparent;
+  font-size: 15px;
+  color: #222222;
+}
+
+.field :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: #dcdcdc;
+}
+
+.field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: #bdbdbd;
+}
+
+.field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: #c62828;
+  border-width: 1px;
+}
+
+.form {
+  width: 100%;
+  max-width: 720px;
+  margin: 32px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.profileInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 4px;
+}
+
+.uploadButton {
+  color: #c62828 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+.fileHint {
+  color: #757575;
+  font-size: 12px !important;
+  text-align: center;
+}
+
+.userName {
+  margin-top: 16px !important;
+  color: #222222;
+  font-weight: 600 !important;
+  text-align: center;
+}
+
+.userEmail,
+.memberSince {
+  color: #757575;
+  font-size: 14px !important;
+  text-align: center;
+}
+
+.memberSince {
+  margin-top: 2px;
+}
+
+.fieldsGrid {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px !important;
+}
+
+.updateButton {
+  align-self: flex-end;
+  min-width: 160px;
+  height: 44px;
+  border-radius: 999px !important;
+  background-color: #c62828 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.6px;
+}
+
+.updateButton:hover {
+  background-color: #b71c1c !important;
+}
+
+@media (max-width: 600px) {
+  .form {
+    margin-top: 24px;
+  }
+
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .updateButton {
+    align-self: center;
+  }
+}
+.avatarUploadSection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.uploadInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+
+.fileHint {
+  color: #757575;
+  font-size: 12px !important;
+  text-align: left;
+}
+.errorContainer {
+  min-height: 18px;
+}
+
+.avatarError {
+  color: #c62828;
+  font-size: 12px;
+}

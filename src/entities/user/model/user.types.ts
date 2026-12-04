@@ -3,6 +3,17 @@ export interface User {
   email: string;
   createdAt?: string;
   role?: string;
+
+  department?: {
+    id: string;
+    name: string;
+  } | null;
+
+  position?: {
+    id: string;
+    name: string;
+  } | null;
+
   profile?: {
     first_name: string;
     last_name: string;

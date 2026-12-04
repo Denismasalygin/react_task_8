@@ -1,0 +1,151 @@
+.languagesPage {
+  color: var(--languages-text);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.content {
+  padding: 20px 20px 40px 175px;
+  max-width: 1000px;
+}
+
+.languageList {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: 56px;
+  row-gap: 14px;
+  padding-left: 12px;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 162px;
+}
+
+.languageName {
+  color: var(--languages-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.proficiency {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.levelBeginner {
+  color: #3986d7;
+}
+
+.levelIntermediate {
+  color: #399b65;
+}
+
+.levelAdvanced {
+  color: #d6a51c;
+}
+
+.levelNative {
+  color: #b03a3e;
+}
+
+.selectedLanguage {
+  opacity: 0.45;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 62px;
+  padding-left: 366px;
+}
+
+.actionButton,
+.deleteButton {
+  min-width: 150px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.actionButton {
+  color: var(--languages-muted);
+  border: 1px solid var(--languages-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+.actionButton:hover {
+  color: var(--languages-text);
+  border-color: var(--languages-text);
+  background: var(--languages-track);
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  background: #b03a3e;
+  border: 1px solid #b03a3e;
+  box-shadow: none;
+}
+
+.deleteButton:hover {
+  color: #fff;
+  background: #922f33;
+  border-color: #922f33;
+}
+
+.deleteButton:disabled {
+  color: #fff;
+  background: #b03a3e;
+  border-color: #b03a3e;
+  opacity: 0.45;
+}
+
+.deleteCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px 20px;
+}
+
+@media (max-width: 760px) {
+  .content {
+    padding: 20px 16px 40px;
+  }
+
+  .languageList {
+    column-gap: 24px;
+  }
+
+  .actions {
+    gap: 16px;
+    margin-top: 32px;
+    padding-left: 12px;
+  }
+}
