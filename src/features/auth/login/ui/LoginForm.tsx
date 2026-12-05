@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { loginSchema } from "@/shared/lib/validation/login";
-import { login } from "@/features/auth/api/login.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
+import { login } from "@/features/auth/api/login.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { loginTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
+import { loginSchema } from "@/shared/lib/validation/login";
 import type { LoginFormValues } from "../model/login.types";
 import styles from "./LoginForm.module.css";
 

@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Roboto } from "next/font/google";
+import type { Metadata } from "next";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import type { ReactNode } from "react";
 
 import Providers from "./providers/Providers";
 import "./globals.scss";

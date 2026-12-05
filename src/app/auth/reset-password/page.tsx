@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
-import { ResetPasswordForm } from "@/features/auth/forgot-password/ui/ResetPasswordForm";
 import { AuthPageLayout } from "@/features/auth/ui/AuthPageLayout";
+import { ResetPasswordForm } from "@/features/auth/forgot-password/ui/ResetPasswordForm";
 
 export default function ResetPasswordPage() {
   return (

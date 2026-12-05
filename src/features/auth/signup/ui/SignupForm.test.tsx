@@ -1,15 +1,17 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SignupForm } from "./SignupForm";
+import { useRouter } from "next/navigation";
+
 import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { useRouter } from "next/navigation";
+
+import { SignupForm } from "./SignupForm";
 
 jest.mock("next/navigation", () => ({
   useRouter: jest.fn(),
 }));
 
-jest.mock("@/features/auth/api/auth.api", () => ({
+jest.mock("@/features/auth/api/signup.api", () => ({
   signup: jest.fn(),
   AuthApiError: class AuthApiError extends Error {
     code: string;

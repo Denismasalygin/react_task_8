@@ -1,9 +1,9 @@
+import clsx from "clsx";
 import Link from "next/link";
 
 import { authTabs } from "../model/auth-texts";
 import styles from "./AuthPageLayout.module.css";
 import type { AuthPageLayoutProps } from "./AuthPageLayout.types";
-import clsx from "clsx";
 
 export function AuthPageLayout({
   activeTab,

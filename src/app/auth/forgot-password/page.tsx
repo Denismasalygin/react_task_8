@@ -1,5 +1,5 @@
-import { ForgotPasswordForm } from "@/features/auth/forgot-password/ui/ForgotPasswordForm";
 import { AuthPageLayout } from "@/features/auth/ui/AuthPageLayout";
+import { ForgotPasswordForm } from "@/features/auth/forgot-password/ui/ForgotPasswordForm";
 
 export default function ForgotPasswordPage() {
   return (

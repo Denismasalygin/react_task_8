@@ -9,9 +9,9 @@ import { Alert, Button, Stack, TextField } from "@mui/material";
 
 import { resetPassword } from "@/features/auth/api/reset-password.api";
 import { resetPasswordSchema } from "@/shared/lib/validation/password";
-
 import authStyles from "@/features/auth/ui/AuthForm.module.css";
-import linkStyles from "../../login/ui/LoginForm.module.css";
+import linkStyles from "@/features/auth/login/ui/LoginForm.module.css";
+
 import type { ResetPasswordFormValues } from "../model/reset-password.types";
 
 export function ResetPasswordForm() {
