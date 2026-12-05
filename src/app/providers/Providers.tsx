@@ -3,10 +3,6 @@
 import type { ProvidersProps } from "./ProvidersProps.types";
 import ThemeInitializer from "./ThemeInitializer";
 import { useEffect } from "react";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-
-import theme from "./theme";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getCurrentUser } from "@/features/auth/api/user.api";
 
