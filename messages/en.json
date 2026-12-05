@@ -29,5 +29,25 @@
     "description": "The requested page does not exist or has been moved.",
     "backHome": "Back to home",
     "availableLanguages": "Available languages:"
+  },
+  "Employees": {
+    "searchPlaceholder": "Search by name or email",
+    "addEmployee": "Add employee",
+    "avatar": "Avatar",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "department": "Department",
+    "position": "Position",
+    "actions": "Actions",
+    "viewDetails": "View employee",
+    "edit": "Edit",
+    "editProfile": "Edit profile",
+    "delete": "Delete",
+    "rowsPerPage": "Rows per page",
+    "empty": "No employees found",
+    "loadError": "Failed to load employees",
+    "retry": "Retry",
+    "close": "Close"
   }
 }

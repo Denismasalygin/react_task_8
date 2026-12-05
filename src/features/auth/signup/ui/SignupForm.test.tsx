@@ -1,51 +1,64 @@
+
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SignupForm } from "./SignupForm";
-import { signup } from "@/features/auth/api/signup.api";
-import { useAuthStore } from "@/features/auth/model/auth.store";
+import {
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { useRouter } from "next/navigation";
 
-jest.mock("next/navigation", () => ({
-  useRouter: jest.fn(),
+import { SignupForm } from "./SignupForm";
+import { signup } from "@/features/auth/api/signup.api";
+import { AuthApiError } from "@/features/auth/api/auth.errors";
+import { useAuthStore } from "@/features/auth/model/auth.store";
+
+import type { AuthState } from "@/features/auth/model/auth.store.types";
+import type { User } from "@/entities/user/model/user.types";
+
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
 }));
 
-jest.mock("@/features/auth/api/auth.api", () => ({
-  signup: jest.fn(),
-  AuthApiError: class AuthApiError extends Error {
-    code: string;
-
-    constructor(code: string) {
-      super(code);
-      this.code = code;
-    }
-  },
+vi.mock("@/features/auth/api/signup.api", () => ({
+  signup: vi.fn(),
 }));
 
-jest.mock("@/features/auth/model/auth.store", () => ({
-  useAuthStore: jest.fn(),
+vi.mock("@/features/auth/model/auth.store", () => ({
+  useAuthStore: vi.fn(),
 }));
 
-const mockReplace = jest.fn();
-const mockSetUser = jest.fn();
+const mockReplace = vi.fn();
+const mockSetUser = vi.fn();
 
-const mockUser = {
+const mockUser: User = {
   id: "1",
   email: "test@example.com",
 };
 
+const mockAuthState: AuthState = {
+  user: null,
+  isAuthenticated: false,
+  isAuthChecked: false,
+  setUser: mockSetUser,
+  logout: vi.fn(),
+  setAuthChecked: vi.fn(),
+};
+
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 
-  (useRouter as jest.Mock).mockReturnValue({
+  vi.mocked(signup).mockReset();
+
+  vi.mocked(useRouter).mockReturnValue({
     replace: mockReplace,
-  });
+  } as unknown as ReturnType<typeof useRouter>);
 
-  (useAuthStore as unknown as jest.Mock).mockImplementation((selector) =>
-    selector({
-      setUser: mockSetUser,
-      isAuthenticated: false,
-      isAuthChecked: false,
-    }),
+  vi.mocked(useAuthStore).mockImplementation(
+      ((selector: (state: AuthState) => unknown) =>
+          selector(mockAuthState)) as typeof useAuthStore,
   );
 });
 
@@ -55,7 +68,9 @@ describe("SignupForm", () => {
 
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Зарегистрироваться" })).toBeInTheDocument();
+    expect(
+        screen.getByRole("button", { name: "Зарегистрироваться" }),
+    ).toBeInTheDocument();
   });
 
   it("shows validation errors when submitting empty fields", async () => {
@@ -63,7 +78,9 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(
+        screen.getByRole("button", { name: "Зарегистрироваться" }),
+    );
 
     expect(await screen.findByText("Введите email")).toBeInTheDocument();
     expect(screen.getByText("Введите пароль")).toBeInTheDocument();
@@ -79,10 +96,12 @@ describe("SignupForm", () => {
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "1234567");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(
+        screen.getByRole("button", { name: "Зарегистрироваться" }),
+    );
 
     expect(
-      await screen.findByText("Пароль должен содержать минимум 8 символов"),
+        await screen.findByText("Пароль должен содержать минимум 8 символов"),
     ).toBeInTheDocument();
 
     expect(signup).not.toHaveBeenCalled();
@@ -97,11 +116,15 @@ describe("SignupForm", () => {
 
     expect(passwordInput).toHaveAttribute("type", "password");
 
-    await user.click(screen.getByRole("button", { name: "Показать пароль" }));
+    await user.click(
+        screen.getByRole("button", { name: "Показать пароль" }),
+    );
 
     expect(passwordInput).toHaveAttribute("type", "text");
 
-    await user.click(screen.getByRole("button", { name: "Скрыть пароль" }));
+    await user.click(
+        screen.getByRole("button", { name: "Скрыть пароль" }),
+    );
 
     expect(passwordInput).toHaveAttribute("type", "password");
   });
@@ -109,16 +132,18 @@ describe("SignupForm", () => {
   it("registers successfully and redirects to home page", async () => {
     const user = userEvent.setup();
 
-    (signup as jest.Mock).mockResolvedValue({
+    vi.mocked(signup).mockResolvedValue({
       user: mockUser,
-    });
+    } as Awaited<ReturnType<typeof signup>>);
 
     render(<SignupForm />);
 
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(
+        screen.getByRole("button", { name: "Зарегистрироваться" }),
+    );
 
     await waitFor(() => {
       expect(signup).toHaveBeenCalledWith({
@@ -134,17 +159,21 @@ describe("SignupForm", () => {
   it("shows error when email is already used", async () => {
     const user = userEvent.setup();
 
-    const { AuthApiError } = jest.requireMock("@/features/auth/api/auth.api");
-
-    (signup as jest.Mock).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
+    vi.mocked(signup).mockRejectedValue(
+        new AuthApiError("EMAIL_ALREADY_USED"),
+    );
 
     render(<SignupForm />);
 
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(
+        screen.getByRole("button", { name: "Зарегистрироваться" }),
+    );
 
-    expect(await screen.findByText("Этот email уже используется")).toBeInTheDocument();
+    expect(
+        await screen.findByText("Этот email уже используется"),
+    ).toBeInTheDocument();
   });
 });
