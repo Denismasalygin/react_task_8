@@ -1,10 +1,8 @@
-.avatarCell {
-  width: 64px;
-  min-width: 64px;
+.avatarCell,
+.actionsCell {
+  white-space: nowrap;
 }
 
 .actionsCell {
-  width: 64px;
-  min-width: 64px;
   text-align: center;
 }
