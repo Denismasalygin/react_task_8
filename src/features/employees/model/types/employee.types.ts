@@ -1,11 +1,5 @@
-import type { User } from "@/entities/user/model/user.types";
-
-export interface EmployeeRelation {
-  id: string;
-  name: string;
-}
-
-export type EmployeeProfile = NonNullable<User["profile"]>;
+import { EmployeeRelation } from "./EmployeeRelation.types";
+import { EmployeeProfile } from "./EmployeeProfile.types";
 
 export interface Employee {
   id: string;

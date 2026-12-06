@@ -36,19 +36,17 @@ import {
 } from "@mui/icons-material";
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { getEmployees } from "@/features/employees/api/employees.api";
+import { getEmployees } from "@/features/employees/api/getEmployees";
 
 import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
 
 import type { Employee } from "@/features/employees/model/types/employee.types";
-import type {
-  GetEmployeesResponse,
-  SortOrder,
-} from "@/features/employees/model/types/employees-query.types";
 
 import type { EmployeesTableProps } from "../model/EmployeesTableProps.types";
 
 import styles from "./EmployeesTable.module.scss";
+import { GetEmployeesResponse } from "@/features/employees/model/types/GetEmployeesResponse.types";
+import { SortOrder } from "@/features/employees/model/SortOrder.enum";
 
 const DEFAULT_PAGE = 0;
 const DEFAULT_ROWS_PER_PAGE = 10;

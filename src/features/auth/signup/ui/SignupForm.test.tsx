@@ -2,12 +2,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useRouter } from "next/navigation";
-
 import { SignupForm } from "./SignupForm";
 import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-
 import type { AuthState } from "@/features/auth/model/auth.store.types";
 import type { User } from "@/entities/user/model/user.types";
 

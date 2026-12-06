@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { useTranslations } from "next-intl";
-
 import type { Employee } from "@/features/employees/model/types/employee.types";
 import EmployeesTable from "./EmployeesTable";
 
