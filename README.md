@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Profile — профиль пользователя
 
-## Getting Started
+В этой части проекта реализованы просмотр и редактирование профиля пользователя, управление его навыками и языками.
 
-First, run the development server:
+## Реализованный функционал
+
+### Profile
+- Просмотр основной информации пользователя.
+- Редактирование имени и фамилии.
+- Выбор отдела и должности.
+- Загрузка аватара с проверкой формата и размера изображения.
+
+### Skills
+- Просмотр навыков пользователя.
+- Добавление и изменение навыков.
+- Уровни владения: Novice, Advanced, Competent, Expert, Master.
+- Цветовая индикация уровня владения.
+- Удаление выбранных навыков.
+
+### Languages
+- Просмотр добавленных языков.
+- Добавление и изменение уровня владения.
+- Удаление выбранных языков.
+- Уровни владения: A1, A2, B1, B2, C1, C2, Native.
+
+## Маршрут
+
+Страница профиля пользователя:
+
+```text
+/users/[userId]/profile
+```
+
+Пример:
+
+```text
+http://localhost:3000/users/123/profile
+```
+
+Страница содержит три вкладки: Profile, Skills и Languages. Переключение между вкладками не изменяет URL.
+
+Владелец профиля может редактировать свои данные, навыки и языки. При просмотре чужого профиля доступен только просмотр.
+
+## Запуск проекта
+
+Перейдите в корневую директорию проекта и установите зависимости:
+
+```bash
+npm install
+```
+
+Запустите приложение:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение будет доступно по адресу:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Проверка
 
-## Learn More
+Запуск unit-тестов:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run test:unit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Проверка TypeScript:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx tsc --noEmit
+```
 
-## Deploy on Vercel
+## Используемые технологии
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js
+- React
+- TypeScript
+- Material UI
+- CSS Modules
+- Zustand
+- React Hook Form
+- Zod
+- Vitest
+- React Testing Library
