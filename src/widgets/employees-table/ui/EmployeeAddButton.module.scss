@@ -1,0 +1,10 @@
+.addButton {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .addButton {
+    align-self: flex-end;
+  }
+}

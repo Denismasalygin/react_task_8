@@ -1,0 +1,9 @@
+.search {
+  width: min(100%, 420px);
+}
+
+@media (max-width: 600px) {
+  .search {
+    width: 100%;
+  }
+}
