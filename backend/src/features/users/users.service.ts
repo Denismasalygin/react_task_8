@@ -35,8 +35,8 @@ const isSortField = (value: string): value is SortField => {
 };
 
 const getOrderBy = (
-    sortField: SortField,
-    sortOrder: "asc" | "desc",
+  sortField: SortField,
+  sortOrder: "asc" | "desc",
 ): Prisma.UserOrderByWithRelationInput => {
   switch (sortField) {
     case "full_name":
@@ -65,32 +65,21 @@ const getOrderBy = (
   }
 };
 
-export const getUsers = async ({
-                                 search,
-                                 sortBy,
-                                 order,
-                                 page,
-                                 limit,
-                               }: GetUsersParams) => {
-  const sortField: SortField =
-      sortBy && isSortField(sortBy) ? sortBy : "created_at";
+export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersParams) => {
+  const sortField: SortField = sortBy && isSortField(sortBy) ? sortBy : "created_at";
 
   const sortOrder = order === "asc" ? "asc" : "desc";
 
   const currentPage =
-      Number.isSafeInteger(page) && page! > 0
-          ? Math.min(page!, 1_000_000)
-          : DEFAULT_PAGE;
+    Number.isSafeInteger(page) && page! > 0 ? Math.min(page!, 1_000_000) : DEFAULT_PAGE;
 
   const pageSize =
-      Number.isSafeInteger(limit) && limit! > 0
-          ? Math.min(limit!, MAX_LIMIT)
-          : DEFAULT_LIMIT;
+    Number.isSafeInteger(limit) && limit! > 0 ? Math.min(limit!, MAX_LIMIT) : DEFAULT_LIMIT;
 
   const normalizedSearch = search?.trim().slice(0, 100);
 
   const where: Prisma.UserWhereInput = normalizedSearch
-      ? {
+    ? {
         OR: [
           {
             email: {
@@ -110,15 +99,12 @@ export const getUsers = async ({
           },
         ],
       }
-      : {};
+    : {};
 
   const [users, total] = await Promise.all([
     prisma.user.findMany({
       where,
-      orderBy: [
-        getOrderBy(sortField, sortOrder),
-        { id: "asc" },
-      ],
+      orderBy: [getOrderBy(sortField, sortOrder), { id: "asc" }],
       skip: (currentPage - 1) * pageSize,
       take: pageSize,
       select: {
@@ -200,7 +186,6 @@ export const getUserById = async (id: string) => {
   });
 };
 
-
 export const createUser = async (data: CreateUserInput) => {
   const passwordHash = await bcrypt.hash(data.password, 12);
 
@@ -211,16 +196,16 @@ export const createUser = async (data: CreateUserInput) => {
       role: data.role,
 
       department: data.department_id
-          ? {
+        ? {
             connect: { id: data.department_id },
           }
-          : undefined,
+        : undefined,
 
       position: data.position_id
-          ? {
+        ? {
             connect: { id: data.position_id },
           }
-          : undefined,
+        : undefined,
 
       profile: {
         create: {
@@ -263,14 +248,8 @@ export const createUser = async (data: CreateUserInput) => {
   });
 };
 
-
-export const updateUser = async (
-    id: string,
-    data: UpdateUserInput,
-) => {
-  const passwordHash = data.password
-      ? await bcrypt.hash(data.password, 12)
-      : undefined;
+export const updateUser = async (id: string, data: UpdateUserInput) => {
+  const passwordHash = data.password ? await bcrypt.hash(data.password, 12) : undefined;
 
   return prisma.$transaction(async (tx) => {
     const existingUser = await tx.user.findUnique({
@@ -306,14 +285,14 @@ export const updateUser = async (
 
     if (data.department_id !== undefined) {
       userData.department = data.department_id
-          ? { connect: { id: data.department_id } }
-          : { disconnect: true };
+        ? { connect: { id: data.department_id } }
+        : { disconnect: true };
     }
 
     if (data.position_id !== undefined) {
       userData.position = data.position_id
-          ? { connect: { id: data.position_id } }
-          : { disconnect: true };
+        ? { connect: { id: data.position_id } }
+        : { disconnect: true };
     }
 
     if (Object.keys(userData).length > 0) {
@@ -323,18 +302,12 @@ export const updateUser = async (
       });
     }
 
-    const hasProfileChanges =
-        data.first_name !== undefined ||
-        data.last_name !== undefined;
+    const hasProfileChanges = data.first_name !== undefined || data.last_name !== undefined;
 
     if (hasProfileChanges) {
-      const firstName =
-          data.first_name?.trim() ??
-          existingUser.profile?.first_name;
+      const firstName = data.first_name?.trim() ?? existingUser.profile?.first_name;
 
-      const lastName =
-          data.last_name?.trim() ??
-          existingUser.profile?.last_name;
+      const lastName = data.last_name?.trim() ?? existingUser.profile?.last_name;
 
       if (!firstName || !lastName) {
         throw new Error("PROFILE_FIELDS_REQUIRED");
@@ -394,7 +367,6 @@ export const updateUser = async (
     });
   });
 };
-
 
 export const deleteUser = async (id: string) => {
   await prisma.$transaction(async (tx) => {

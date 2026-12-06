@@ -1,21 +1,20 @@
-
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { LocalePageProps } from "../types/next.types";
 
 import EmployeesTableContainer from "@/widgets/employees-table/ui/EmployeesTableContainer";
 
 export default async function EmployeesPage({ params }: LocalePageProps) {
-    const { locale } = await params;
+  const { locale } = await params;
 
-    setRequestLocale(locale);
+  setRequestLocale(locale);
 
-    const t = await getTranslations("Navigation");
+  const t = await getTranslations("Navigation");
 
-    return (
-        <main>
-            <h1>{t("employees")}</h1>
+  return (
+    <main>
+      <h1>{t("employees")}</h1>
 
-            <EmployeesTableContainer />
-        </main>
-    );
+      <EmployeesTableContainer />
+    </main>
+  );
 }

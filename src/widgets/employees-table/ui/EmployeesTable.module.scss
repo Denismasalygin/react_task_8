@@ -1,3 +1,63 @@
+.table {
+  width: 100%;
+  min-width: 1008px;
+  table-layout: fixed;
+}
+
+.avatarColumn {
+  width: 64px;
+}
+
+.firstNameColumn {
+  width: 140px;
+}
+
+.lastNameColumn {
+  width: 140px;
+}
+
+.emailColumn {
+  width: 240px;
+}
+
+.departmentColumn {
+  width: 170px;
+}
+
+.positionColumn {
+  width: 190px;
+}
+
+.actionsColumn {
+  width: 64px;
+}
+
+.table th,
+.table td {
+  box-sizing: border-box;
+  height: 56px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.placeholderRow td {
+  height: 56px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.statusCell {
+  padding: 0;
+  text-align: center;
+}
+
+.statusContent {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .container {
   width: 100%;
@@ -22,11 +82,27 @@
 }
 
 .paper {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   overflow: hidden;
 }
 
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(106, 106, 106, 0.14);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
 .tableContainer {
+  position: relative;
   width: 100%;
   overflow-x: auto;
 }

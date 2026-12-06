@@ -1,10 +1,11 @@
-
 import { Router } from "express";
 
 import {
-    createUserController, deleteUserController,
-    getUserByIdController,
-    getUsersController, updateUserController,
+  createUserController,
+  deleteUserController,
+  getUserByIdController,
+  getUsersController,
+  updateUserController,
 } from "./users.controller";
 
 import { authMiddleware } from "../../middlewares/auth.middleware";

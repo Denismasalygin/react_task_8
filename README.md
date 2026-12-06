@@ -84,7 +84,6 @@ npm run dev
 
 **Frontend:** http://localhost:3000
 
-
 Для однократного запуска всех тестов Vitest выполните:
 
 ```bash

@@ -1,13 +1,6 @@
-
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useRouter } from "next/navigation";
 
 import { SignupForm } from "./SignupForm";
@@ -56,10 +49,8 @@ beforeEach(() => {
     replace: mockReplace,
   } as unknown as ReturnType<typeof useRouter>);
 
-  vi.mocked(useAuthStore).mockImplementation(
-      ((selector: (state: AuthState) => unknown) =>
-          selector(mockAuthState)) as typeof useAuthStore,
-  );
+  vi.mocked(useAuthStore).mockImplementation(((selector: (state: AuthState) => unknown) =>
+    selector(mockAuthState)) as typeof useAuthStore);
 });
 
 describe("SignupForm", () => {
@@ -68,9 +59,7 @@ describe("SignupForm", () => {
 
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
-    expect(
-        screen.getByRole("button", { name: "Зарегистрироваться" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Зарегистрироваться" })).toBeInTheDocument();
   });
 
   it("shows validation errors when submitting empty fields", async () => {
@@ -78,9 +67,7 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.click(
-        screen.getByRole("button", { name: "Зарегистрироваться" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
 
     expect(await screen.findByText("Введите email")).toBeInTheDocument();
     expect(screen.getByText("Введите пароль")).toBeInTheDocument();
@@ -96,12 +83,10 @@ describe("SignupForm", () => {
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "1234567");
 
-    await user.click(
-        screen.getByRole("button", { name: "Зарегистрироваться" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
 
     expect(
-        await screen.findByText("Пароль должен содержать минимум 8 символов"),
+      await screen.findByText("Пароль должен содержать минимум 8 символов"),
     ).toBeInTheDocument();
 
     expect(signup).not.toHaveBeenCalled();
@@ -116,15 +101,11 @@ describe("SignupForm", () => {
 
     expect(passwordInput).toHaveAttribute("type", "password");
 
-    await user.click(
-        screen.getByRole("button", { name: "Показать пароль" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Показать пароль" }));
 
     expect(passwordInput).toHaveAttribute("type", "text");
 
-    await user.click(
-        screen.getByRole("button", { name: "Скрыть пароль" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Скрыть пароль" }));
 
     expect(passwordInput).toHaveAttribute("type", "password");
   });
@@ -141,9 +122,7 @@ describe("SignupForm", () => {
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(
-        screen.getByRole("button", { name: "Зарегистрироваться" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
 
     await waitFor(() => {
       expect(signup).toHaveBeenCalledWith({
@@ -159,21 +138,15 @@ describe("SignupForm", () => {
   it("shows error when email is already used", async () => {
     const user = userEvent.setup();
 
-    vi.mocked(signup).mockRejectedValue(
-        new AuthApiError("EMAIL_ALREADY_USED"),
-    );
+    vi.mocked(signup).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
 
     render(<SignupForm />);
 
     await user.type(screen.getByLabelText("Email"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(
-        screen.getByRole("button", { name: "Зарегистрироваться" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
 
-    expect(
-        await screen.findByText("Этот email уже используется"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Этот email уже используется")).toBeInTheDocument();
   });
 });

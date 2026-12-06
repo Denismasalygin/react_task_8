@@ -1,13 +1,6 @@
-
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useRouter } from "next/navigation";
 
 import { LoginForm } from "./LoginForm";
@@ -56,10 +49,8 @@ beforeEach(() => {
     replace: mockReplace,
   } as unknown as ReturnType<typeof useRouter>);
 
-  vi.mocked(useAuthStore).mockImplementation(
-      ((selector: (state: AuthState) => unknown) =>
-          selector(mockAuthState)) as typeof useAuthStore,
-  );
+  vi.mocked(useAuthStore).mockImplementation(((selector: (state: AuthState) => unknown) =>
+    selector(mockAuthState)) as typeof useAuthStore);
 });
 
 describe("LoginForm", () => {
@@ -68,9 +59,7 @@ describe("LoginForm", () => {
 
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
-    expect(
-        screen.getByRole("button", { name: "Войти" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Войти" })).toBeInTheDocument();
   });
 
   it("shows validation errors when submitting empty fields", async () => {
@@ -95,15 +84,11 @@ describe("LoginForm", () => {
 
     expect(passwordInput).toHaveAttribute("type", "password");
 
-    await user.click(
-        screen.getByRole("button", { name: "Показать пароль" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Показать пароль" }));
 
     expect(passwordInput).toHaveAttribute("type", "text");
 
-    await user.click(
-        screen.getByRole("button", { name: "Скрыть пароль" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Скрыть пароль" }));
 
     expect(passwordInput).toHaveAttribute("type", "password");
   });
@@ -136,9 +121,7 @@ describe("LoginForm", () => {
   it("shows error when credentials are invalid", async () => {
     const user = userEvent.setup();
 
-    vi.mocked(login).mockRejectedValue(
-        new AuthApiError("INVALID_CREDENTIALS"),
-    );
+    vi.mocked(login).mockRejectedValue(new AuthApiError("INVALID_CREDENTIALS"));
 
     render(<LoginForm />);
 
@@ -147,30 +130,21 @@ describe("LoginForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
 
-    expect(
-        await screen.findByText("Неверный email или пароль"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Неверный email или пароль")).toBeInTheDocument();
   });
 
   it("shows error when user is not found", async () => {
     const user = userEvent.setup();
 
-    vi.mocked(login).mockRejectedValue(
-        new AuthApiError("USER_NOT_FOUND"),
-    );
+    vi.mocked(login).mockRejectedValue(new AuthApiError("USER_NOT_FOUND"));
 
     render(<LoginForm />);
 
-    await user.type(
-        screen.getByLabelText("Email"),
-        "unknown@example.com",
-    );
+    await user.type(screen.getByLabelText("Email"), "unknown@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
 
-    expect(
-        await screen.findByText("Пользователь с таким email не найден"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Пользователь с таким email не найден")).toBeInTheDocument();
   });
 });

@@ -2,13 +2,7 @@ import type { Request, Response } from "express";
 import { Prisma } from "@prisma/client";
 import { USER_ROLE } from "../../constants/user-roles";
 import type { UpdateUserInput } from "./users.types";
-import {
-  createUser,
-  deleteUser,
-  getUserById,
-  getUsers,
-  updateUser,
-} from "./users.service";
+import { createUser, deleteUser, getUserById, getUsers, updateUser } from "./users.service";
 
 const getStringQuery = (value: unknown): string | undefined => {
   return typeof value === "string" ? value : undefined;
@@ -43,9 +37,7 @@ export const getUsersController = async (req: Request, res: Response) => {
 
 export const getUserByIdController = async (req: Request, res: Response) => {
   try {
-    const userId = Array.isArray(req.params.id)
-        ? req.params.id[0]
-        : req.params.id;
+    const userId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
 
     const user = await getUserById(userId);
 
@@ -65,23 +57,15 @@ const isNonEmptyString = (value: unknown): value is string => {
   return typeof value === "string" && value.trim().length > 0;
 };
 
-const isOptionalId = (
-    value: unknown,
-): value is string | null | undefined => {
+const isOptionalId = (value: unknown): value is string | null | undefined => {
   return (
-      value === undefined ||
-      value === null ||
-      (typeof value === "string" && value.trim().length > 0)
+    value === undefined || value === null || (typeof value === "string" && value.trim().length > 0)
   );
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
-export const createUserController = async (
-    req: Request,
-    res: Response,
-) => {
+export const createUserController = async (req: Request, res: Response) => {
   const body = req.body as Record<string, unknown> | null;
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -89,27 +73,20 @@ export const createUserController = async (
     return;
   }
 
-  const {
-    email,
-    password,
-    first_name,
-    last_name,
-    department_id,
-    position_id,
-  } = body;
+  const { email, password, first_name, last_name, department_id, position_id } = body;
 
   const role = body.role;
 
   if (
-      !isNonEmptyString(email) ||
-      !EMAIL_REGEX.test(email.trim()) ||
-      !isNonEmptyString(password) ||
-      password.length < 8 ||
-      !isNonEmptyString(first_name) ||
-      !isNonEmptyString(last_name) ||
-      !isOptionalId(department_id) ||
-      !isOptionalId(position_id) ||
-      (role !== USER_ROLE.Admin && role !== USER_ROLE.Employee)
+    !isNonEmptyString(email) ||
+    !EMAIL_REGEX.test(email.trim()) ||
+    !isNonEmptyString(password) ||
+    password.length < 8 ||
+    !isNonEmptyString(first_name) ||
+    !isNonEmptyString(last_name) ||
+    !isOptionalId(department_id) ||
+    !isOptionalId(position_id) ||
+    (role !== USER_ROLE.Admin && role !== USER_ROLE.Employee)
   ) {
     res.status(400).json({
       message: "Invalid user data",
@@ -123,14 +100,8 @@ export const createUserController = async (
       password,
       first_name: first_name.trim(),
       last_name: last_name.trim(),
-      department_id:
-          typeof department_id === "string"
-              ? department_id.trim()
-              : null,
-      position_id:
-          typeof position_id === "string"
-              ? position_id.trim()
-              : null,
+      department_id: typeof department_id === "string" ? department_id.trim() : null,
+      position_id: typeof position_id === "string" ? position_id.trim() : null,
       role,
     });
 
@@ -160,11 +131,7 @@ export const createUserController = async (
   }
 };
 
-
-export const updateUserController = async (
-    req: Request,
-    res: Response,
-) => {
+export const updateUserController = async (req: Request, res: Response) => {
   const body = req.body as Record<string, unknown> | null;
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -172,84 +139,47 @@ export const updateUserController = async (
     return;
   }
 
-  const {
-    email,
-    password,
-    first_name,
-    last_name,
-    department_id,
-    position_id,
-    role,
-  } = body;
+  const { email, password, first_name, last_name, department_id, position_id, role } = body;
 
-  const values = [
-    email,
-    password,
-    first_name,
-    last_name,
-    department_id,
-    position_id,
-    role,
-  ];
+  const values = [email, password, first_name, last_name, department_id, position_id, role];
 
   if (values.every((value) => value === undefined)) {
     res.status(400).json({ message: "No fields to update" });
     return;
   }
 
-  if (
-      email !== undefined &&
-      (!isNonEmptyString(email) || !EMAIL_REGEX.test(email.trim()))
-  ) {
+  if (email !== undefined && (!isNonEmptyString(email) || !EMAIL_REGEX.test(email.trim()))) {
     res.status(400).json({ message: "Invalid email" });
     return;
   }
 
-  if (
-      password !== undefined &&
-      (!isNonEmptyString(password) || password.length < 8)
-  ) {
+  if (password !== undefined && (!isNonEmptyString(password) || password.length < 8)) {
     res.status(400).json({ message: "Invalid password" });
     return;
   }
 
-  if (
-      first_name !== undefined &&
-      !isNonEmptyString(first_name)
-  ) {
+  if (first_name !== undefined && !isNonEmptyString(first_name)) {
     res.status(400).json({ message: "Invalid first name" });
     return;
   }
 
-  if (
-      last_name !== undefined &&
-      !isNonEmptyString(last_name)
-  ) {
+  if (last_name !== undefined && !isNonEmptyString(last_name)) {
     res.status(400).json({ message: "Invalid last name" });
     return;
   }
 
-  if (
-      !isOptionalId(department_id) ||
-      !isOptionalId(position_id)
-  ) {
+  if (!isOptionalId(department_id) || !isOptionalId(position_id)) {
     res.status(400).json({ message: "Invalid department or position" });
     return;
   }
 
-  if (
-      role !== undefined &&
-      role !== USER_ROLE.Admin &&
-      role !== USER_ROLE.Employee
-  ) {
+  if (role !== undefined && role !== USER_ROLE.Admin && role !== USER_ROLE.Employee) {
     res.status(400).json({ message: "Invalid role" });
     return;
   }
 
   try {
-    const userId = Array.isArray(req.params.id)
-        ? req.params.id[0]
-        : req.params.id;
+    const userId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
 
     const data: UpdateUserInput = {};
 
@@ -270,17 +200,11 @@ export const updateUserController = async (
     }
 
     if (department_id !== undefined) {
-      data.department_id =
-          typeof department_id === "string"
-              ? department_id.trim()
-              : null;
+      data.department_id = typeof department_id === "string" ? department_id.trim() : null;
     }
 
     if (position_id !== undefined) {
-      data.position_id =
-          typeof position_id === "string"
-              ? position_id.trim()
-              : null;
+      data.position_id = typeof position_id === "string" ? position_id.trim() : null;
     }
 
     if (role !== undefined) {
@@ -324,15 +248,9 @@ export const updateUserController = async (
   }
 };
 
-
-export const deleteUserController = async (
-    req: Request,
-    res: Response,
-) => {
+export const deleteUserController = async (req: Request, res: Response) => {
   try {
-    const userId = Array.isArray(req.params.id)
-        ? req.params.id[0]
-        : req.params.id;
+    const userId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
 
     if (userId === req.userId) {
       res.status(400).json({
