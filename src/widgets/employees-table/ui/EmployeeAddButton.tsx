@@ -12,7 +12,13 @@ export default function EmployeeAddButton({ isAdmin, onClick }: EmployeeAddButto
   if (!isAdmin) return null;
 
   return (
-    <Button variant="contained" startIcon={<Add />} onClick={onClick} className={styles.addButton}>
+    <Button
+      variant="text"
+      disableRipple
+      startIcon={<Add />}
+      onClick={onClick}
+      className={styles.addButton}
+    >
       {t("addEmployee")}
     </Button>
   );

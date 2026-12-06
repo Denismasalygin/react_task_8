@@ -32,7 +32,7 @@
   },
   "Employees": {
     "searchPlaceholder": "Поиск по имени или почте",
-    "addEmployee": "Добавить сотрудника",
+    "addEmployee": "СОЗДАТЬ СОТРУДНИКА",
     "avatar": "Аватар",
     "firstName": "Имя",
     "lastName": "Фамилия",

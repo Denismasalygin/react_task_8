@@ -32,7 +32,7 @@
   },
   "Employees": {
     "searchPlaceholder": "Search by name or email",
-    "addEmployee": "Add employee",
+    "addEmployee": "CREATE EMPLOYEE",
     "avatar": "Avatar",
     "firstName": "First name",
     "lastName": "Last name",

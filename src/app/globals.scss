@@ -55,6 +55,11 @@
   --color-background-hover-subtle: rgba(0, 0, 0, 0.06);
   --color-background-active: rgba(0, 0, 0, 0.1);
 
+  /* Employee add button */
+  --color-employee-add-button: var(--color-accent);
+  --color-employee-add-button-hover: #1565c0;
+  --color-employee-add-button-active: #0d47a1;
+
   /* Not-found */
   --color-action: #2563eb;
   --color-action-hover: #1d4ed8;
@@ -131,6 +136,11 @@ html[data-theme="dark"] {
   --color-background-hover-subtle: rgba(255, 255, 255, 0.08);
   --color-background-active: rgba(255, 255, 255, 0.16);
 
+  /* Employee add button */
+  --color-employee-add-button: #f65d25;
+  --color-employee-add-button-hover: #f87040;
+  --color-employee-add-button-active: #d35a30;
+
   /* Shadow */
   --shadow-sidebar: 0 -2px 12px rgba(0, 0, 0, 0.28);
 }
@@ -146,7 +156,7 @@ body {
   min-height: 100vh;
   color: var(--color-text-primary);
   background: var(--color-background);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-family-base), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

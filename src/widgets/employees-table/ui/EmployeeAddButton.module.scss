@@ -1,10 +1,27 @@
-.addButton {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
+.addButton:global(.MuiButton-root) {
+  padding: 6px 8px;
+  border: none;
 
-@media (max-width: 600px) {
-  .addButton {
-    align-self: flex-end;
+  background-color: transparent;
+  color: var(--color-employee-add-button);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-base);
+
+  &:hover {
+    color: var(--color-employee-add-button-hover);
+  }
+
+  &:active {
+    color: var(--color-employee-add-button-active);
+  }
+
+  :global(.MuiButton-startIcon) {
+    margin-right: 6px;
+  }
+
+  :global(.MuiSvgIcon-root) {
+    font-size: 24px;
   }
 }
