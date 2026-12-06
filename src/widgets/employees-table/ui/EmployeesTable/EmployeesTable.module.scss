@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
 }
 
 .paper {
@@ -16,6 +16,10 @@
   isolation: isolate;
   width: 100%;
   overflow: hidden;
+
+  border: none;
+  box-shadow: none;
+  background-color: var(--color-background);
 }
 
 .tableContainer {
@@ -27,15 +31,31 @@
 .table {
   width: 100%;
   table-layout: auto;
-}
 
-.table th,
-.table td {
-  box-sizing: border-box;
-  height: 56px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  vertical-align: middle;
+  :global(.MuiTableCell-root) {
+    box-sizing: border-box;
+    height: 56px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+
+    color: var(--color-text-table);
+    font-size: var(--font-size-sm);
+  }
+
+  :global(.MuiTableCell-head) {
+    font-weight: var(--font-weight-medium);
+  }
+
+  :global(.MuiTableCell-body) {
+    font-weight: var(--font-weight-small);
+  }
+
+  :global(.MuiTableSortLabel-root),
+  :global(.MuiTableSortLabel-root.Mui-active) {
+    color: inherit;
+    font: inherit;
+  }
 }
 
 .loadingOverlay {

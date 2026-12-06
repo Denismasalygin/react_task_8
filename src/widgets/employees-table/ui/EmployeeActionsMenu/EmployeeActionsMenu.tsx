@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Box, Menu, MenuItem } from "@mui/material";
 import { DeleteOutlined, EditOutlined } from "@mui/icons-material";
-import type { EmployeeActionsMenuProps } from "../model/EmployeeActionsMenuProps.types";
+import type { EmployeeActionsMenuProps } from "../../model/EmployeeActionsMenuProps.types";
 import styles from "./EmployeeActionsMenu.module.scss";
 
 export default function EmployeeActionsMenu({

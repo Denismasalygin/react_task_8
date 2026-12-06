@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import EmployeesTable from "./EmployeesTable";
-import { ActiveDialog } from "../model/ActiveDialog.types";
-import { EmployeeAction } from "../model/employee-action.enum";
-import EmployeeDialog from "./EmployeeDialog";
+import EmployeesTable from "../EmployeesTable/EmployeesTable";
+import { ActiveDialog } from "../../model/ActiveDialog.types";
+import { EmployeeAction } from "../../model/employee-action.enum";
+import EmployeeDialog from "../EmployeeDialog/EmployeeDialog";
 import type { Employee } from "@/features/employees/model/types/employee.types";
 
 export default function EmployeesTableContainer() {

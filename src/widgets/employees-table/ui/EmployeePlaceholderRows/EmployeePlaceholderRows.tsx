@@ -1,7 +1,7 @@
 "use client";
 
 import { TableCell, TableRow } from "@mui/material";
-import type { EmployeePlaceholderRowsProps } from "../model/EmployeePlaceholderRowsProps.types";
+import type { EmployeePlaceholderRowsProps } from "../../model/EmployeePlaceholderRowsProps.types";
 import styles from "./EmployeePlaceholderRows.module.scss";
 
 export default function EmployeePlaceholderRows({ count }: EmployeePlaceholderRowsProps) {

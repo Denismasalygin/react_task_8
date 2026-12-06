@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { TableCell, TableHead, TableRow } from "@mui/material";
 import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
-import type { EmployeeTableHeadProps } from "../model/EmployeeTableHeadProps.types";
-import EmployeeSortLabel from "./EmployeeSortLabel";
-import styles from "./EmployeeTableRow.module.scss";
+import type { EmployeeTableHeadProps } from "../../model/EmployeeTableHeadProps.types";
+import EmployeeSortLabel from "../EmployeeSortLabel/EmployeeSortLabel";
+import styles from "../EmployeeTableRow/EmployeeTableRow.module.scss";
 
 export default function EmployeeTableHead({ sortBy, order, onSortClick }: EmployeeTableHeadProps) {
   const t = useTranslations("Employees");

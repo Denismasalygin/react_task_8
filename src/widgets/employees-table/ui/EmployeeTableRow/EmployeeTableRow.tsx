@@ -4,7 +4,7 @@ import type { MouseEvent } from "react";
 import { Avatar, IconButton, TableCell, TableRow, Tooltip } from "@mui/material";
 import { ChevronRight, MoreVert } from "@mui/icons-material";
 import { useTranslations } from "next-intl";
-import type { EmployeeTableRowProps } from "../model/EmployeeTableRowProps.types";
+import type { EmployeeTableRowProps } from "../../model/EmployeeTableRowProps.types";
 import styles from "./EmployeeTableRow.module.scss";
 
 export default function EmployeeTableRow({

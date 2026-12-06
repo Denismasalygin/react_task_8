@@ -1,6 +1,6 @@
 "use client";
 
-import type { EmployeeTableRowsProps } from "../model/EmployeeTableRowsProps.types";
+import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.types";
 import EmployeeTableRow from "./EmployeeTableRow";
 
 export default function EmployeeTableRows({

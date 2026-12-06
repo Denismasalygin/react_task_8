@@ -15,18 +15,18 @@ import {
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { EmployeeRole } from "@/features/employees/model/employee-role.enum";
 import type { Employee } from "@/features/employees/model/types/employee.types";
-import { useEmployeesTable } from "../hooks/useEmployeesTable";
-import { isEmployeeSortField } from "../utils/isEmployeeSortField";
-import type { EmployeesTableProps } from "../model/EmployeesTableProps.types";
-import EmployeeSearch from "./EmployeeSearch/EmployeeSearch";
-import EmployeeAddButton from "./EmployeeAddButton";
-import EmployeeLoadError from "./EmployeeLoadError";
-import EmployeePlaceholderRows from "./EmployeePlaceholderRows";
-import EmployeeTableRows from "./EmployeeTableRows";
+import { useEmployeesTable } from "../../hooks/useEmployeesTable";
+import { isEmployeeSortField } from "../../utils/isEmployeeSortField";
+import type { EmployeesTableProps } from "../../model/EmployeesTableProps.types";
+import EmployeeSearch from "../EmployeeSearch/EmployeeSearch";
+import EmployeeAddButton from "../EmployeeAddButton/EmployeeAddButton";
+import EmployeeLoadError from "../EmployeeLoadError/EmployeeLoadError";
+import EmployeePlaceholderRows from "../EmployeePlaceholderRows/EmployeePlaceholderRows";
+import EmployeeTableRows from "../EmployeeTableRow/EmployeeTableRows";
 import styles from "./EmployeesTable.module.scss";
-import EmployeeTableHead from "./EmployeeTableHead";
-import EmployeeActionsMenu from "./EmployeeActionsMenu";
-import EmployeeTableStatusRow from "./EmployeeTableStatusRow";
+import EmployeeTableHead from "../EmployeeTableHead/EmployeeTableHead";
+import EmployeeActionsMenu from "../EmployeeActionsMenu/EmployeeActionsMenu";
+import EmployeeTableStatusRow from "../EmployeeTableStatusRow/EmployeeTableStatusRow";
 
 export default function EmployeesTable({
   onAddEmployee,

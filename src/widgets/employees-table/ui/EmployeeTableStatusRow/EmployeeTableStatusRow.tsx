@@ -1,5 +1,5 @@
 import { Box, TableCell, TableRow } from "@mui/material";
-import type { EmployeeTableStatusRowProps } from "../model/EmployeeTableStatusRowProps.types";
+import type { EmployeeTableStatusRowProps } from "../../model/EmployeeTableStatusRowProps.types";
 import styles from "./EmployeeTableStatusRow.module.scss";
 
 export default function EmployeeTableStatusRow({ message, height }: EmployeeTableStatusRowProps) {
