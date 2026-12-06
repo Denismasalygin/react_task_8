@@ -5,12 +5,12 @@
 }
 
 .link {
-  color: var(--text-secondary);
-  font-family: var(--font-family-roboto), sans-serif;
-  font-size: var(--font-size-small);
+  color: var(--auth-color-link);
+  font-family: var(--font-family-base);
+  font-size: var(--auth-font-size-small);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-button);
-  letter-spacing: var(--letter-spacing-button);
+  line-height: var(--auth-line-height-button);
+  letter-spacing: var(--auth-letter-spacing-button);
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
@@ -18,5 +18,5 @@
 }
 
 .link:hover {
-  color: var(--color-error);
+  color: var(--auth-color-error);
 }

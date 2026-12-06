@@ -38,19 +38,6 @@
   vertical-align: middle;
 }
 
-.statusCell {
-  height: 160px;
-  padding: 0;
-  text-align: center;
-}
-
-.statusContent {
-  min-height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .loadingOverlay {
   position: absolute;
   inset: 0;

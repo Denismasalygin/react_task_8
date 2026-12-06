@@ -15,27 +15,27 @@
 .field :global(.MuiOutlinedInput-root) {
   height: 48px;
   border-radius: 4px;
-  background-color: var(--color-transparent);
+  background-color: var(--auth-color-transparent);
   font-family: var(--font-family-base);
-  font-size: var(--font-size-medium);
-  color: var(--color-text-primary);
+  font-size: var(--auth-font-size-medium);
+  color: var(--auth-color-text-primary);
 }
 
 .field :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-border);
+  border-color: var(--auth-color-border);
 }
 
 .field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-border-hover);
+  border-color: var(--auth-color-border-hover);
 }
 
 .field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-accent);
+  border-color: var(--auth-color-accent);
   border-width: 1px;
 }
 
 .field :global(.MuiInputLabel-root) {
-  color: var(--color-text-secondary);
+  color: var(--auth-color-text-secondary);
   font-family: var(--font-family-base);
 }
 
@@ -48,10 +48,10 @@
 .field :global(input:-webkit-autofill:focus),
 .field :global(input:-webkit-autofill:active) {
   -webkit-box-shadow: 0 0 0 1000px var(--auth-field-background) inset !important;
-  -webkit-text-fill-color: var(--color-text-primary) !important;
-  caret-color: var(--color-text-primary) !important;
-  background-color: var(--color-transparent) !important;
-  transition: var(--transition-autofill);
+  -webkit-text-fill-color: var(--auth-color-text-primary) !important;
+  caret-color: var(--auth-color-text-primary) !important;
+  background-color: var(--auth-color-transparent) !important;
+  transition: var(--auth-transition-autofill);
 }
 
 .field :global(.MuiFormHelperText-root) {
@@ -65,18 +65,18 @@
   height: 44px;
   margin-top: 4px;
   border-radius: 999px;
-  background-color: var(--color-accent) !important;
-  color: var(--color-white) !important;
+  background-color: var(--auth-color-accent) !important;
+  color: var(--auth-color-white) !important;
   font-family: var(--font-family-base);
-  font-size: var(--font-size-button);
+  font-size: var(--auth-font-size-button);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-button-wide);
-  box-shadow: var(--shadow-auth-button);
-  transition: var(--transition-auth-button);
+  letter-spacing: var(--auth-letter-spacing-button-wide);
+  box-shadow: var(--auth-shadow-button);
+  transition: var(--auth-transition-button);
 }
 
 .submitButton:hover {
-  background-color: var(--color-accent-hover) !important;
+  background-color: var(--auth-color-accent-hover) !important;
 }
 
 .submitButton:active {

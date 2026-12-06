@@ -18,7 +18,7 @@ import type { Employee } from "@/features/employees/model/types/employee.types";
 import { useEmployeesTable } from "../hooks/useEmployeesTable";
 import { isEmployeeSortField } from "../utils/isEmployeeSortField";
 import type { EmployeesTableProps } from "../model/EmployeesTableProps.types";
-import EmployeeSearch from "./EmployeeSearch";
+import EmployeeSearch from "./EmployeeSearch/EmployeeSearch";
 import EmployeeAddButton from "./EmployeeAddButton";
 import EmployeeLoadError from "./EmployeeLoadError";
 import EmployeePlaceholderRows from "./EmployeePlaceholderRows";
