@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Box,
   Button,
@@ -19,189 +18,54 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTheme } from "@mui/material/styles";
+
+import { MASTERY_LEVELS, MASTERY_OPTIONS } from "../model/skills.constants";
+import { useSkillsSection } from "../model/useSkillsSection";
+import type { SkillsSectionProps, SkillMastery } from "../model/skills.types";
+
 import styles from "./skillsSection.module.css";
-
-interface ProfileSkill {
-  id: string;
-  name: string;
-  mastery: string;
-}
-
-interface SkillGroup {
-  id: string;
-  title: string;
-  skills: ProfileSkill[];
-}
-
-interface SkillCatalogItem {
-  id: string;
-  name: string;
-  categoryId: string;
-}
-
-interface SkillsSectionProps {
-  isEditable: boolean;
-}
-
-const masteryOptions = ["Novice", "Advanced", "Competent", "Expert", "Master"];
-
-const masteryLevels: Record<string, number> = {
-  Novice: 20,
-  Advanced: 40,
-  Competent: 60,
-  Expert: 80,
-  Master: 100,
-};
-
-const skillCatalog: SkillCatalogItem[] = [
-  { id: "js", name: "JavaScript", categoryId: "programming" },
-  { id: "ts", name: "TypeScript", categoryId: "programming" },
-  { id: "python", name: "Python", categoryId: "programming" },
-  { id: "html", name: "HTML5", categoryId: "frontend" },
-  { id: "css", name: "CSS3", categoryId: "frontend" },
-  { id: "react", name: "React", categoryId: "frontend" },
-  { id: "next", name: "Next.js", categoryId: "frontend" },
-];
-
-const initialGroups: SkillGroup[] = [
-  {
-    id: "programming",
-    title: "Programming languages",
-    skills: [
-      { id: "1", name: "JavaScript", mastery: "Master" },
-      { id: "2", name: "TypeScript", mastery: "Expert" },
-    ],
-  },
-  {
-    id: "frontend",
-    title: "Frontend",
-    skills: [
-      { id: "3", name: "HTML5", mastery: "Master" },
-      { id: "4", name: "CSS3", mastery: "Master" },
-      { id: "5", name: "React", mastery: "Master" },
-    ],
-  },
-];
-
-type ModalMode = "add" | "update" | null;
 
 export function SkillsSection({ isEditable }: SkillsSectionProps) {
   const theme = useTheme();
 
-  const [groups, setGroups] = useState(initialGroups);
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
-  const [selectedSkillId, setSelectedSkillId] = useState("");
-  const [selectedMastery, setSelectedMastery] = useState("");
-  const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
+  const {
+    groups,
+    modalMode,
+    selectedSkillId,
+    selectedMastery,
+    editingSkill,
+    availableSkills,
+    isRemoving,
+    selectedForRemoval,
+    canConfirm,
+    handleAdd,
+    handleEdit,
+    handleClose,
+    handleConfirm,
+    handleStartRemoving,
+    handleCancelRemoving,
+    handleToggleRemoval,
+    handleDelete,
+    setSelectedSkillId,
+    setSelectedMastery,
+  } = useSkillsSection(isEditable);
 
-  const [isRemoving, setIsRemoving] = useState(false);
-  const [selectedForRemoval, setSelectedForRemoval] = useState<string[]>([]);
-
-  const allSkills = groups.flatMap((group) => group.skills);
-
-  const availableSkills = skillCatalog.filter(
-    (catalogSkill) => !allSkills.some((skill) => skill.name === catalogSkill.name),
-  );
-
-  const editingSkill = allSkills.find((skill) => skill.id === editingSkillId);
-
-  const handleAdd = () => {
-    setSelectedSkillId("");
-    setSelectedMastery("");
-    setEditingSkillId(null);
-    setModalMode("add");
-  };
-
-  const handleEdit = (skill: ProfileSkill) => {
-    if (!isEditable || isRemoving) return;
-
-    setEditingSkillId(skill.id);
-    setSelectedSkillId(skill.name);
-    setSelectedMastery(skill.mastery);
-    setModalMode("update");
-  };
-
-  const handleClose = () => {
-    setModalMode(null);
-    setEditingSkillId(null);
-  };
-
-  const handleConfirm = () => {
-    if (modalMode === "add") {
-      const catalogSkill = skillCatalog.find((skill) => skill.name === selectedSkillId);
-
-      if (!catalogSkill || !selectedMastery) return;
-
-      setGroups((previousGroups) =>
-        previousGroups.map((group) =>
-          group.id === catalogSkill.categoryId
-            ? {
-                ...group,
-                skills: [
-                  ...group.skills,
-                  {
-                    id: `skill-${Date.now()}`,
-                    name: catalogSkill.name,
-                    mastery: selectedMastery,
-                  },
-                ],
-              }
-            : group,
-        ),
-      );
+  const getMasteryClass = (mastery: SkillMastery) => {
+    switch (mastery) {
+      case "Novice":
+        return styles.progressBarNovice;
+      case "Advanced":
+        return styles.progressBarAdvanced;
+      case "Competent":
+        return styles.progressBarCompetent;
+      case "Expert":
+        return styles.progressBarExpert;
+      case "Master":
+        return styles.progressBarMaster;
+      default:
+        return styles.progressBarEmpty;
     }
-
-    if (modalMode === "update" && editingSkillId) {
-      setGroups((previousGroups) =>
-        previousGroups.map((group) => ({
-          ...group,
-          skills: group.skills.map((skill) =>
-            skill.id === editingSkillId ? { ...skill, mastery: selectedMastery } : skill,
-          ),
-        })),
-      );
-    }
-
-    handleClose();
   };
-
-  const handleStartRemoving = () => {
-    setIsRemoving(true);
-    setSelectedForRemoval([]);
-  };
-
-  const handleCancelRemoving = () => {
-    setIsRemoving(false);
-    setSelectedForRemoval([]);
-  };
-
-  const handleToggleRemoval = (skillId: string) => {
-    setSelectedForRemoval((previous) =>
-      previous.includes(skillId) ? previous.filter((id) => id !== skillId) : [...previous, skillId],
-    );
-  };
-
-  const handleDelete = () => {
-    if (selectedForRemoval.length === 0) return;
-
-    setGroups((previousGroups) =>
-      previousGroups.map((group) => ({
-        ...group,
-        skills: group.skills.filter((skill) => !selectedForRemoval.includes(skill.id)),
-      })),
-    );
-
-    setSelectedForRemoval([]);
-    setIsRemoving(false);
-  };
-
-  const isUpdateChanged =
-    modalMode === "update" &&
-    editingSkill !== undefined &&
-    selectedMastery !== editingSkill.mastery;
-
-  const canConfirm =
-    modalMode === "add" ? Boolean(selectedSkillId && selectedMastery) : Boolean(isUpdateChanged);
 
   return (
     <Box
@@ -222,7 +86,7 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
             <Stack className={styles.skillList}>
               {group.skills.map((skill) => {
                 const isSelected = selectedForRemoval.includes(skill.id);
-                const level = isSelected ? 0 : (masteryLevels[skill.mastery] ?? 0);
+                const level = isSelected ? 0 : (MASTERY_LEVELS[skill.mastery] ?? 0);
 
                 return (
                   <ButtonBase
@@ -246,12 +110,7 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
                       value={level}
                       className={styles.progress}
                       classes={{
-                        bar:
-                          level === 0
-                            ? styles.progressBarEmpty
-                            : level === 100
-                              ? styles.progressBarFull
-                              : styles.progressBarPartial,
+                        bar: isSelected ? styles.progressBarEmpty : getMasteryClass(skill.mastery),
                       }}
                       aria-label={`${skill.name}: ${skill.mastery}`}
                     />
@@ -328,9 +187,9 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
                 labelId="mastery-label"
                 value={selectedMastery}
                 label="Skill mastery"
-                onChange={(event) => setSelectedMastery(event.target.value)}
+                onChange={(event) => setSelectedMastery(event.target.value as SkillMastery | "")}
               >
-                {masteryOptions.map((mastery) => (
+                {MASTERY_OPTIONS.map((mastery) => (
                   <MenuItem key={mastery} value={mastery}>
                     {mastery}
                   </MenuItem>

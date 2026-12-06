@@ -1,7 +1,9 @@
 .skillsPage {
-  --skills-red: #b03a3e;
+  --skills-green: #4caf50;
+  --skills-blue: #2196f3;
   --skills-yellow: #e8b830;
-
+  --skills-orange: #ed8b25;
+  --skills-red: #b03a3e;
   color: var(--skills-text);
   font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -55,12 +57,24 @@
   border-radius: 0;
 }
 
-.progressBarFull {
-  background-color: var(--skills-red);
+.progressBarNovice {
+  background-color: var(--skills-green);
 }
 
-.progressBarPartial {
+.progressBarAdvanced {
+  background-color: var(--skills-blue);
+}
+
+.progressBarCompetent {
   background-color: var(--skills-yellow);
+}
+
+.progressBarExpert {
+  background-color: var(--skills-orange);
+}
+
+.progressBarMaster {
+  background-color: var(--skills-red);
 }
 
 .progressBarEmpty {

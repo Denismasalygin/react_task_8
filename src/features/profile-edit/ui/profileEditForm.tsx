@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Avatar,
   Box,
@@ -14,53 +13,28 @@ import {
   Typography,
 } from "@mui/material";
 import { CloudUploadOutlined, Close } from "@mui/icons-material";
+
+import { DEPARTMENTS, POSITIONS } from "../model/profileEdit.constants";
+import { useProfileEdit } from "../model/useProfileEdit";
+import type { ProfileEditFormProps } from "../model/profileEdit.types";
+
 import styles from "./profileEditForm.module.css";
 
-interface ProfileEditFormProps {
-  isEditable: boolean;
-}
-
 export function ProfileEditForm({ isEditable }: ProfileEditFormProps) {
-  const [firstName, setFirstName] = useState("Konstantin");
-  const [lastName, setLastName] = useState("Melnikov");
-  const [department, setDepartment] = useState("Engineering");
-  const [position, setPosition] = useState("Frontend Developer");
-  const [avatar, setAvatar] = useState<string | null>(null);
-  const [avatarError, setAvatarError] = useState("");
-
-  const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
-    const allowedTypes = ["image/png", "image/jpeg", "image/gif"];
-    const maxSize = 500 * 1024;
-
-    if (!allowedTypes.includes(file.type)) {
-      setAvatarError("Only PNG, JPEG and GIF images are allowed.");
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > maxSize) {
-      setAvatarError("Image size must not exceed 500 KB.");
-      event.target.value = "";
-      return;
-    }
-
-    setAvatarError("");
-    setAvatar(URL.createObjectURL(file));
-  };
-
-  const handleUpdate = () => {
-    console.log({
-      firstName,
-      lastName,
-      department,
-      position,
-      avatar,
-    });
-  };
+  const {
+    firstName,
+    lastName,
+    department,
+    position,
+    avatar,
+    avatarError,
+    setFirstName,
+    setLastName,
+    setDepartment,
+    setPosition,
+    handleAvatarChange,
+    handleUpdate,
+  } = useProfileEdit();
 
   return (
     <Box className={styles.form}>
@@ -137,10 +111,11 @@ export function ProfileEditForm({ isEditable }: ProfileEditFormProps) {
               label="Department"
               onChange={(event) => setDepartment(event.target.value)}
             >
-              <MenuItem value="Engineering">Engineering</MenuItem>
-              <MenuItem value="Design">Design</MenuItem>
-              <MenuItem value="Human Resources">Human Resources</MenuItem>
-              <MenuItem value="Marketing">Marketing</MenuItem>
+              {DEPARTMENTS.map((item) => (
+                <MenuItem key={item} value={item}>
+                  {item}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         ) : (
@@ -162,10 +137,11 @@ export function ProfileEditForm({ isEditable }: ProfileEditFormProps) {
               label="Position"
               onChange={(event) => setPosition(event.target.value)}
             >
-              <MenuItem value="Frontend Developer">Frontend Developer</MenuItem>
-              <MenuItem value="Backend Developer">Backend Developer</MenuItem>
-              <MenuItem value="UI/UX Designer">UI/UX Designer</MenuItem>
-              <MenuItem value="Project Manager">Project Manager</MenuItem>
+              {POSITIONS.map((item) => (
+                <MenuItem key={item} value={item}>
+                  {item}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         ) : (
