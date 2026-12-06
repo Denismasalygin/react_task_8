@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-
 import {
   Alert,
   Avatar,
@@ -25,7 +24,6 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-
 import {
   Add,
   ChevronRight,
@@ -34,23 +32,16 @@ import {
   MoreVert,
   Search,
 } from "@mui/icons-material";
-
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getEmployees } from "@/features/employees/api/getEmployees";
-
+import { EmployeeRole } from "@/features/employees/model/employee-role.enum";
 import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
-
-import type { Employee } from "@/features/employees/model/types/employee.types";
-
-import type { EmployeesTableProps } from "../model/EmployeesTableProps.types";
-
-import styles from "./EmployeesTable.module.scss";
-import { GetEmployeesResponse } from "@/features/employees/model/types/GetEmployeesResponse.types";
 import { SortOrder } from "@/features/employees/model/SortOrder.enum";
-
-const DEFAULT_PAGE = 0;
-const DEFAULT_ROWS_PER_PAGE = 10;
-const SEARCH_DEBOUNCE_DELAY = 350;
+import type { Employee } from "@/features/employees/model/types/employee.types";
+import type { GetEmployeesResponse } from "@/features/employees/model/types/GetEmployeesResponse.types";
+import { DEFAULT_PAGE, DEFAULT_ROWS_PER_PAGE, SEARCH_DEBOUNCE_DELAY } from "../constants";
+import type { EmployeesTableProps } from "../model/EmployeesTableProps.types";
+import styles from "./EmployeesTable.module.scss";
 
 export default function EmployeesTable({
   onAddEmployee,
@@ -62,7 +53,7 @@ export default function EmployeesTable({
 
   const user = useAuthStore((state) => state.user);
 
-  const isAdmin = user?.role === "Admin";
+  const isAdmin = user?.role === EmployeeRole.Admin;
 
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [pagination, setPagination] = useState<GetEmployeesResponse["pagination"]>({
@@ -80,7 +71,7 @@ export default function EmployeesTable({
   const [requestedPage, setRequestedPage] = useState(0);
 
   const [sortBy, setSortBy] = useState<EmployeeSortField>(EmployeeSortField.FirstName);
-  const [order, setOrder] = useState<SortOrder>("asc");
+  const [order, setOrder] = useState<SortOrder>(SortOrder.Asc);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -144,7 +135,7 @@ export default function EmployeesTable({
     return () => {
       cancelled = true;
     };
-  }, [search, sortBy, order, requestedPage, rowsPerPage, reloadKey]);
+  }, [search, sortBy, order, requestedPage, rowsPerPage, reloadKey, t]);
 
   const handleSearchChange = (value: string) => {
     setSearchInput(value);
@@ -154,11 +145,9 @@ export default function EmployeesTable({
   const handleSort = (field: EmployeeSortField) => {
     const isSameField = sortBy === field;
 
-    setOrder(isSameField && order === "asc" ? "desc" : "asc");
-
-    if (!isSameField) {
-      setOrder("asc");
-    }
+    setOrder(
+      isSameField ? (order === SortOrder.Asc ? SortOrder.Desc : SortOrder.Asc) : SortOrder.Asc,
+    );
 
     setSortBy(field);
     setRequestedPage(DEFAULT_PAGE);
@@ -217,7 +206,7 @@ export default function EmployeesTable({
   const renderSortLabel = (label: string, field: EmployeeSortField) => (
     <TableSortLabel
       active={sortBy === field}
-      direction={sortBy === field ? order : "asc"}
+      direction={sortBy === field ? order : SortOrder.Asc}
       onClick={() => handleSort(field)}
     >
       {label}
