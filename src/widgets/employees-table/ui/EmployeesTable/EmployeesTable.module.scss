@@ -52,9 +52,18 @@
   }
 
   :global(.MuiTableSortLabel-root),
+  :global(.MuiTableSortLabel-root:hover),
   :global(.MuiTableSortLabel-root.Mui-active) {
-    color: inherit;
-    font: inherit;
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiTableSortLabel-icon) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiSvgIcon-root),
+  :global(.MuiIconButton-root) {
+    color: var(--color-text-primary);
   }
 }
 
@@ -74,6 +83,35 @@
 
 .pagination {
   border-top: 1px solid var(--mui-palette-divider);
+  color: var(--color-text-primary);
+
+  :global(.MuiTablePagination-selectLabel),
+  :global(.MuiTablePagination-displayedRows) {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+  }
+
+  :global(.MuiTablePagination-select) {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+  }
+
+  :global(.MuiSelect-icon) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiIconButton-root) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiIconButton-root.Mui-disabled) {
+    color: var(--color-text-primary);
+    opacity: 0.35;
+  }
+
+  :global(.MuiSvgIcon-root) {
+    color: var(--color-text-primary);
+  }
 }
 
 @media (max-width: 600px) {

@@ -11,10 +11,11 @@
 
   :global(.MuiOutlinedInput-notchedOutline) {
     transition: border-color var(--transition-base);
+    border-color: var(--color-border-search);
   }
 
   :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-    border-color: var(--color-text-secondary);
+    border-color: var(--color-border-search);
   }
 
   :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
@@ -35,11 +36,16 @@
     opacity: 1;
   }
 
-  :global(.MuiOutlinedInput-root:hover .MuiInputAdornment-root) {
+  :global(.MuiInputAdornment-root svg) {
+    color: var(--color-text-primary);
+    transition: color var(--transition-base);
+  }
+
+  :global(.MuiOutlinedInput-root:hover .MuiInputAdornment-root svg) {
     color: var(--color-text-secondary);
   }
 
-  :global(.MuiOutlinedInput-root.Mui-focused .MuiInputAdornment-root) {
+  :global(.MuiOutlinedInput-root.Mui-focused .MuiInputAdornment-root svg) {
     color: var(--color-accent);
   }
 }

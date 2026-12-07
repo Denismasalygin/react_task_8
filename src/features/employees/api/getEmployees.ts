@@ -11,11 +11,10 @@ export async function getEmployees(params: GetEmployeesParams): Promise<GetEmplo
   }
 
   if (params.sortBy) {
-    searchParams.set(EmployeeQueryParam.SortBy, params.sortBy);
-  }
-
-  if (params.order) {
-    searchParams.set(EmployeeQueryParam.Order, params.order);
+    searchParams.set("sortBy", params.sortBy);
+    if (params.order) {
+      searchParams.set("order", params.order);
+    }
   }
 
   searchParams.set(EmployeeQueryParam.Page, String(params.page));
