@@ -1,0 +1,107 @@
+import { test, expect } from "@playwright/test";
+import { performSwipe } from "./helpers/performSwipe";
+import { cancelTouch } from "./helpers/cancelTouch";
+
+test.describe("Mobile navigation", () => {
+  test.use({
+    viewport: {
+      width: 390,
+      height: 844,
+    },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/ru/employees");
+  });
+
+  test("displays navigation at the bottom of the screen", async ({ page }) => {
+    const navigation = page.getByRole("navigation");
+
+    await expect(navigation).toBeVisible();
+
+    await expect(navigation.getByRole("link")).toHaveCount(4);
+
+    const box = await navigation.boundingBox();
+    const viewport = page.viewportSize();
+
+    expect(box).not.toBeNull();
+    expect(viewport).not.toBeNull();
+
+    expect(box!.y).toBeGreaterThan(viewport!.height / 2);
+  });
+
+  test("navigates to skills when a navigation item is clicked", async ({ page }) => {
+    const navigation = page.getByRole("navigation");
+
+    await navigation.getByRole("link", { name: "Навыки" }).click();
+
+    await expect(page).toHaveURL(/\/ru\/skills$/);
+
+    await expect(navigation.getByRole("link", { name: "Навыки" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  test("navigates to the next page when swiping left", async ({ page }) => {
+    await performSwipe(page, { x: 300, y: 400 }, { x: 170, y: 400 });
+
+    await expect(page).toHaveURL(/\/ru\/skills$/);
+  });
+
+  test("navigates to the previous page when swiping right", async ({ page }) => {
+    await page.goto("/ru/skills");
+
+    const main = page.locator("main");
+    const box = await main.boundingBox();
+
+    if (!box) {
+      throw new Error("Main element has no bounding box");
+    }
+
+    const centerX = box.x + box.width / 2;
+    const centerY = box.y + box.height / 2;
+
+    const start = {
+      x: centerX - 70,
+      y: centerY,
+    };
+
+    const end = {
+      x: centerX + 70,
+      y: centerY,
+    };
+
+    await performSwipe(page, start, end);
+
+    await expect(page).toHaveURL(/\/ru\/employees$/);
+  });
+
+  test("ignores a swipe shorter than the threshold", async ({ page }) => {
+    await performSwipe(page, { x: 300, y: 400 }, { x: 250, y: 400 });
+
+    await expect(page).toHaveURL(/\/ru\/employees$/);
+  });
+
+  test("ignores a predominantly vertical swipe", async ({ page }) => {
+    await performSwipe(page, { x: 300, y: 300 }, { x: 190, y: 410 });
+
+    await expect(page).toHaveURL(/\/ru\/employees$/);
+  });
+
+  test("ignores a swipe starting at the screen edge", async ({ page }) => {
+    await page.goto("/ru/skills");
+
+    await performSwipe(page, { x: 10, y: 400 }, { x: 150, y: 400 });
+
+    await expect(page).toHaveURL(/\/ru\/skills$/);
+  });
+
+  test("does not navigate when a touch gesture is cancelled", async ({ page }) => {
+    await cancelTouch(page, { x: 300, y: 400 });
+
+    await expect(page).toHaveURL(/\/ru\/employees$/);
+  });
+});

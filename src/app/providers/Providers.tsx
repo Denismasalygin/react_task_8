@@ -1,20 +1,13 @@
 "use client";
 
-import { ReactNode } from "react";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-
-import theme from "./theme";
-
-interface ProvidersProps {
-  children: ReactNode;
-}
+import type { ProvidersProps } from "./ProvidersProps.types";
+import ThemeInitializer from "./ThemeInitializer";
 
 export default function Providers({ children }: ProvidersProps) {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <>
+      <ThemeInitializer />
       {children}
-    </ThemeProvider>
+    </>
   );
 }
