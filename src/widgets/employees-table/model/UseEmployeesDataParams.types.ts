@@ -3,7 +3,7 @@ import type { SortOrder } from "@/features/employees/model/SortOrder.enum";
 
 export interface UseEmployeesDataParams {
   search: string;
-  sortBy: EmployeeSortField;
+  sortBy: EmployeeSortField | null;
   order: SortOrder;
   requestedPage: number;
   rowsPerPage: number;

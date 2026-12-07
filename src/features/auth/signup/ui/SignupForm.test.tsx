@@ -55,9 +55,9 @@ describe("SignupForm", () => {
   it("renders email, password and submit button", () => {
     render(<SignupForm />);
 
-    expect(screen.getByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByLabelText("Почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Зарегистрироваться" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Создать аккаунт" })).toBeInTheDocument();
   });
 
   it("shows validation errors when submitting empty fields", async () => {
@@ -65,7 +65,7 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
     expect(await screen.findByText("Введите email")).toBeInTheDocument();
     expect(screen.getByText("Введите пароль")).toBeInTheDocument();
@@ -78,10 +78,10 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "1234567");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
     expect(
       await screen.findByText("Пароль должен содержать минимум 8 символов"),
@@ -117,10 +117,10 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
     await waitFor(() => {
       expect(signup).toHaveBeenCalledWith({
@@ -140,10 +140,10 @@ describe("SignupForm", () => {
 
     render(<SignupForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
-    await user.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
+    await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
     expect(await screen.findByText("Этот email уже используется")).toBeInTheDocument();
   });

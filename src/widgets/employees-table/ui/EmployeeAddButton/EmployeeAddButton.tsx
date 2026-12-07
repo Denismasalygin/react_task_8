@@ -18,6 +18,7 @@ export default function EmployeeAddButton({ isAdmin, onClick }: EmployeeAddButto
       startIcon={<Add />}
       onClick={onClick}
       className={styles.addButton}
+      data-testid="employee-add-button"
     >
       {t("addEmployee")}
     </Button>

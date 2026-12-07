@@ -55,7 +55,7 @@ describe("LoginForm", () => {
   it("renders email, password and submit button", () => {
     render(<LoginForm />);
 
-    expect(screen.getByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByLabelText("Электронная почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Войти" })).toBeInTheDocument();
   });
@@ -100,7 +100,7 @@ describe("LoginForm", () => {
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
@@ -123,7 +123,7 @@ describe("LoginForm", () => {
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "wrongpassword");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
@@ -138,7 +138,7 @@ describe("LoginForm", () => {
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "unknown@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "unknown@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));

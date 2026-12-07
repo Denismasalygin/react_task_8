@@ -40,7 +40,7 @@ export function useEmployeesData({
       try {
         const response = await getEmployees({
           search,
-          sortBy,
+          sortBy: sortBy ?? undefined,
           order,
           page: requestedPage + 1,
           limit: rowsPerPage,

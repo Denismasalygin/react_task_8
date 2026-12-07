@@ -3,7 +3,7 @@ import type { EmployeeSortField } from "@/features/employees/model/employee-sort
 import type { SortOrder } from "@/features/employees/model/SortOrder.enum";
 
 export interface EmployeeTableHeadProps {
-  sortBy: EmployeeSortField;
+  sortBy: EmployeeSortField | null;
   order: SortOrder;
   onSortClick: MouseEventHandler<HTMLElement>;
 }

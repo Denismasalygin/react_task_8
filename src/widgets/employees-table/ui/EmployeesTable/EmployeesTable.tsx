@@ -100,7 +100,7 @@ export default function EmployeesTable({
       {error && <EmployeeLoadError message={error} onRetry={handleRetry} />}
 
       <Paper variant="outlined" className={styles.paper}>
-        <TableContainer className={styles.tableContainer}>
+        <TableContainer className={styles.tableContainer} data-testid="employees-table-container">
           <Table className={styles.table}>
             <EmployeeTableHead sortBy={sortBy} order={order} onSortClick={handleSortClick} />
 

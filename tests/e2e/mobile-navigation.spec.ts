@@ -46,7 +46,29 @@ test.describe("Mobile navigation", () => {
   });
 
   test("navigates to the next page when swiping left", async ({ page }) => {
-    await performSwipe(page, { x: 300, y: 400 }, { x: 170, y: 400 });
+    const heading = page.getByRole("heading", { name: "Сотрудники" });
+
+    await expect(heading).toBeVisible();
+
+    const headingBox = await heading.boundingBox();
+    const viewport = page.viewportSize();
+
+    if (!headingBox || !viewport) {
+      throw new Error("Cannot determine heading or viewport dimensions");
+    }
+
+    // Начинаем жест в области заголовка, вне прокручиваемой таблицы.
+    const start = {
+      x: Math.round(viewport.width * 0.65),
+      y: Math.round(headingBox.y + headingBox.height / 2),
+    };
+
+    const end = {
+      x: start.x - 130,
+      y: start.y,
+    };
+
+    await performSwipe(page, start, end);
 
     await expect(page).toHaveURL(/\/ru\/skills$/);
   });
