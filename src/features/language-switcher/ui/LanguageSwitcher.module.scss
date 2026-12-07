@@ -54,6 +54,8 @@
     height: 64px;
     padding: 0;
     display: flex;
+    background-color: var(--color-background);
+    border-radius: 0;
   }
 
   .label {

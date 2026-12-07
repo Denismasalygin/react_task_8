@@ -1,0 +1,11 @@
+.main {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}

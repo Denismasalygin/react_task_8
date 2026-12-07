@@ -25,7 +25,10 @@
 .tableContainer {
   position: relative;
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table {
@@ -114,9 +117,30 @@
   }
 }
 
-@media (max-width: 600px) {
-  .toolbar {
-    align-items: stretch;
-    flex-direction: column;
+@media (max-width: 768px) {
+  .table {
+    min-width: 920px;
+
+    :global(.MuiTableCell-root) {
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    :global(.MuiTableCell-root) {
+      font-size: var(--font-size-xs);
+    }
+
+    :global(.MuiSvgIcon-root),
+    :global(.MuiIconButton-root) {
+      font-size: var(--font-size-md);
+    }
+  }
+
+  .pagination {
+    :global(.MuiTablePagination-selectLabel),
+    :global(.MuiTablePagination-displayedRows),
+    :global(.MuiTablePagination-select) {
+      font-size: var(--font-size-xs);
+    }
   }
 }
