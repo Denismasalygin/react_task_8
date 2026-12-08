@@ -77,18 +77,26 @@ export function LoginForm() {
   return (
     <AuthForm
       onSubmit={handleSubmit(onSubmit)}
-      emailRegister={register("email")}
-      passwordRegister={register("password")}
-      emailError={errors.email?.message}
-      passwordError={errors.password?.message}
+      fields={{
+        email: {
+          register: register("email"),
+          label: loginTexts.email,
+          error: errors.email?.message,
+        },
+        password: {
+          register: register("password"),
+          label: loginTexts.password,
+          error: errors.password?.message,
+        },
+      }}
+      texts={{
+        submit: loginTexts.submit,
+        submitting: loginTexts.submitting,
+        showPassword: loginTexts.showPassword,
+        hidePassword: loginTexts.hidePassword,
+      }}
       serverError={serverError}
       isSubmitting={isSubmitting}
-      emailLabel={loginTexts.email}
-      passwordLabel={loginTexts.password}
-      submitLabel={loginTexts.submit}
-      submittingLabel={loginTexts.submitting}
-      showPasswordLabel={loginTexts.showPassword}
-      hidePasswordLabel={loginTexts.hidePassword}
       passwordAutoComplete="current-password"
     >
       <Link href="/auth/forgot-password" className={styles.forgotPassword}>

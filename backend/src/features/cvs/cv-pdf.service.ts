@@ -4,7 +4,14 @@ import { PDFDocument, rgb } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { getCvPreview } from "./cv-preview.service";
 
-export const exportCvPdf = async (userId: string, cvId: string) => {
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+
+export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer> => {
   const cv = await getCvPreview(userId, cvId);
 
   const pdf = await PDFDocument.create();
@@ -19,13 +26,14 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
   const pageHeight = 841.89;
   const margin = 50;
   const fontSize = 10;
-  const lineHeight = 15;
+
+  const getLineHeight = (size: number) => size * 1.4;
 
   let page = pdf.addPage([pageWidth, pageHeight]);
   let y = pageHeight - margin;
 
-  const addPageIfNeeded = () => {
-    if (y < margin + lineHeight) {
+  const addPageIfNeeded = (requiredHeight = getLineHeight(fontSize)) => {
+    if (y - requiredHeight < margin) {
       page = pdf.addPage([pageWidth, pageHeight]);
       y = pageHeight - margin;
     }
@@ -34,6 +42,7 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
   const addText = (text: string, bold = false, size = fontSize) => {
     const font = bold ? boldFont : regularFont;
     const maxWidth = pageWidth - margin * 2;
+    const lineHeight = getLineHeight(size);
     const words = text.split(/\s+/);
     let line = "";
 
@@ -41,7 +50,7 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
       const candidate = line ? `${line} ${word}` : word;
 
       if (font.widthOfTextAtSize(candidate, size) > maxWidth && line) {
-        addPageIfNeeded();
+        addPageIfNeeded(lineHeight);
 
         page.drawText(line, {
           x: margin,
@@ -59,7 +68,7 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
     }
 
     if (line) {
-      addPageIfNeeded();
+      addPageIfNeeded(lineHeight);
 
       page.drawText(line, {
         x: margin,
@@ -74,8 +83,12 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
   };
 
   const addSection = (title: string) => {
+    const sectionTitleLineHeight = getLineHeight(13);
+    const contentLineHeight = getLineHeight(fontSize);
+
+    addPageIfNeeded(10 + sectionTitleLineHeight + 5 + contentLineHeight);
+
     y -= 10;
-    addPageIfNeeded();
     addText(title, true, 13);
     y -= 5;
   };
@@ -119,12 +132,18 @@ export const exportCvPdf = async (userId: string, cvId: string) => {
       addText(project.name, true);
       addText(project.domain);
       addText(project.description);
-      addText(`${project.start_date} — ${project.end_date || "Present"}`);
+
+      addText(
+        `${formatDate(project.start_date)} — ${
+          project.end_date ? formatDate(project.end_date) : "Present"
+        }`,
+      );
+
       y -= 5;
     }
   }
 
   const pdfBytes = await pdf.save();
 
-  return Buffer.from(pdfBytes).toString("base64");
+  return Buffer.from(pdfBytes);
 };

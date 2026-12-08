@@ -1,18 +1,40 @@
 import type { Request, Response } from "express";
-import { createCv, deleteCv, getCvById, getCvs, updateCv } from "./cvs.service";
+
+import {
+  allowedCvSortFields,
+  createCv,
+  deleteCv,
+  getCvById,
+  getCvs,
+  updateCv,
+  type CvSortField,
+  type CvSortOrder,
+} from "./cvs.service";
 
 const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0] : value);
 
+const isCvSortField = (value: unknown): value is CvSortField =>
+  typeof value === "string" && allowedCvSortFields.some((field) => field === value);
+
+const isCvSortOrder = (value: unknown): value is CvSortOrder => value === "asc" || value === "desc";
+
 export const getCvsController = async (req: Request, res: Response) => {
   try {
-    const search = typeof req.query.search === "string" ? req.query.search : undefined;
+    const { search, sortBy, order } = req.query;
 
-    const sortBy = typeof req.query.sortBy === "string" ? req.query.sortBy : undefined;
+    const isValidSearch = search === undefined || typeof search === "string";
 
-    const order = typeof req.query.order === "string" ? req.query.order : undefined;
+    const isValidSortBy = sortBy === undefined || isCvSortField(sortBy);
+
+    const isValidOrder = order === undefined || isCvSortOrder(order);
+
+    if (!isValidSearch || !isValidSortBy || !isValidOrder) {
+      res.status(400).json({ message: "Invalid query parameters" });
+      return;
+    }
 
     const cvs = await getCvs(req.userId!, {
-      search,
+      search: typeof search === "string" ? search.trim() || undefined : undefined,
       sortBy,
       order,
     });

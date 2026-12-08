@@ -9,18 +9,10 @@ import styles from "./AuthForm.module.css";
 
 export function AuthForm({
   onSubmit,
-  emailRegister,
-  passwordRegister,
-  emailError,
-  passwordError,
+  fields,
+  texts,
   serverError,
   isSubmitting,
-  emailLabel,
-  passwordLabel,
-  submitLabel,
-  submittingLabel,
-  showPasswordLabel,
-  hidePasswordLabel,
   passwordAutoComplete,
   children,
 }: AuthFormProps) {
@@ -35,23 +27,23 @@ export function AuthForm({
       )}
 
       <TextField
-        {...emailRegister}
-        label={emailLabel}
+        {...fields.email.register}
+        label={fields.email.label}
         type="email"
         autoComplete="email"
-        error={!!emailError}
-        helperText={emailError || " "}
+        error={!!fields.email.error}
+        helperText={fields.email.error || " "}
         fullWidth
         className={styles.field}
       />
 
       <TextField
-        {...passwordRegister}
-        label={passwordLabel}
+        {...fields.password.register}
+        label={fields.password.label}
         type={showPassword ? "text" : "password"}
         autoComplete={passwordAutoComplete}
-        error={!!passwordError}
-        helperText={passwordError || " "}
+        error={!!fields.password.error}
+        helperText={fields.password.error || " "}
         fullWidth
         className={styles.field}
         slotProps={{
@@ -62,7 +54,7 @@ export function AuthForm({
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   edge="end"
-                  aria-label={showPassword ? hidePasswordLabel : showPasswordLabel}
+                  aria-label={showPassword ? texts.hidePassword : texts.showPassword}
                 >
                   {showPassword ? <VisibilityOff /> : <Visibility />}
                 </IconButton>
@@ -73,7 +65,7 @@ export function AuthForm({
       />
 
       <Button type="submit" disabled={isSubmitting} className={styles.submitButton}>
-        {isSubmitting ? submittingLabel : submitLabel}
+        {isSubmitting ? texts.submitting : texts.submit}
       </Button>
 
       {children}

@@ -1,22 +1,21 @@
 import { prisma } from "../../lib/prisma";
 
+export const allowedSortFields = ["email", "created_at", "role"] as const;
+
+export type SortField = (typeof allowedSortFields)[number];
+export type SortOrder = "asc" | "desc";
+
 interface GetUsersParams {
   search?: string;
-  sortBy?: string;
-  order?: string;
+  sortBy?: SortField;
+  order?: SortOrder;
 }
 
-const allowedSortFields = ["email", "created_at", "role"] as const;
-
-type SortField = (typeof allowedSortFields)[number];
-
-export const getUsers = async ({ search, sortBy, order }: GetUsersParams) => {
-  const sortField: SortField = allowedSortFields.includes(sortBy as SortField)
-    ? (sortBy as SortField)
-    : "created_at";
-
-  const sortOrder = order === "asc" ? "asc" : "desc";
-
+export const getUsers = async ({
+  search,
+  sortBy = "created_at",
+  order = "desc",
+}: GetUsersParams) => {
   return prisma.user.findMany({
     where: search
       ? {
@@ -33,7 +32,7 @@ export const getUsers = async ({ search, sortBy, order }: GetUsersParams) => {
         }
       : undefined,
     orderBy: {
-      [sortField]: sortOrder,
+      [sortBy]: order,
     },
     select: {
       id: true,

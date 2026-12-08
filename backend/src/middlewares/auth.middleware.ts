@@ -1,14 +1,15 @@
 import type { Request, Response, NextFunction } from "express";
-import type {} from "express-serve-static-core";
 import jwt from "jsonwebtoken";
 
 interface JwtPayload {
   userId: string;
+  role: string;
 }
 
 declare module "express-serve-static-core" {
   interface Request {
     userId?: string;
+    userRole?: string;
   }
 }
 
@@ -31,6 +32,8 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     const payload = jwt.verify(token, secret) as JwtPayload;
 
     req.userId = payload.userId;
+    req.userRole = payload.role;
+
     next();
   } catch {
     res.status(401).json({ message: "Invalid or expired token" });
