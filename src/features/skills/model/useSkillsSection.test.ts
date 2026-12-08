@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { SkillMastery } from "./skills.types";
 import { INITIAL_GROUPS_MOCK } from "./skills.mock";
 import { useSkillsSection } from "./useSkillsSection";
 
@@ -38,7 +39,7 @@ describe("useSkillsSection", () => {
     act(() => {
       result.current.handleAdd();
       result.current.setSelectedSkillId("Python");
-      result.current.setSelectedMastery("Expert");
+      result.current.setSelectedMastery(SkillMastery.Expert);
     });
 
     expect(result.current.canConfirm).toBe(true);
@@ -52,7 +53,7 @@ describe("useSkillsSection", () => {
     expect(programmingGroup?.skills).toContainEqual(
       expect.objectContaining({
         name: "Python",
-        mastery: "Expert",
+        mastery: SkillMastery.Expert,
       }),
     );
     expect(result.current.modalMode).toBeNull();
@@ -70,7 +71,7 @@ describe("useSkillsSection", () => {
     expect(result.current.canConfirm).toBe(false);
 
     act(() => {
-      result.current.setSelectedMastery("Competent");
+      result.current.setSelectedMastery(SkillMastery.Competent);
     });
 
     expect(result.current.canConfirm).toBe(true);
@@ -81,7 +82,7 @@ describe("useSkillsSection", () => {
 
     const updatedSkill = result.current.groups[0].skills.find((item) => item.id === skill.id);
 
-    expect(updatedSkill?.mastery).toBe("Competent");
+    expect(updatedSkill?.mastery).toBe(SkillMastery.Competent);
     expect(result.current.modalMode).toBeNull();
   });
 

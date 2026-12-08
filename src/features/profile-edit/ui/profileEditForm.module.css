@@ -7,20 +7,20 @@
   height: 48px;
   border-radius: 4px;
   background-color: transparent;
-  font-size: 15px;
-  color: #222222;
+  font-size: var(--font-size-input);
+  color: var(--color-text-primary);
 }
 
 .field :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: #dcdcdc;
+  border-color: var(--color-border);
 }
 
 .field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: #bdbdbd;
+  border-color: var(--color-border-hover);
 }
 
 .field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-  border-color: #c62828;
+  border-color: var(--color-link);
   border-width: 1px;
 }
 
@@ -42,36 +42,51 @@
   gap: 8px;
 }
 
+.avatarUploadSection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
 .avatar {
   width: 112px;
   height: 112px;
   margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.uploadInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .uploadButton {
-  color: #c62828 !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
+  color: var(--color-link) !important;
+  font-size: var(--font-size-small) !important;
+  font-weight: var(--font-weight-medium) !important;
   text-transform: none !important;
 }
 
 .fileHint {
-  color: #757575;
-  font-size: 12px !important;
-  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption) !important;
+  text-align: left;
 }
 
 .userName {
   margin-top: 16px !important;
-  color: #222222;
-  font-weight: 600 !important;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold) !important;
   text-align: center;
 }
 
 .userEmail,
 .memberSince {
-  color: #757575;
-  font-size: 14px !important;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small) !important;
   text-align: center;
 }
 
@@ -91,15 +106,24 @@
   min-width: 160px;
   height: 44px;
   border-radius: 999px !important;
-  background-color: #c62828 !important;
-  color: #ffffff !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
+  background-color: var(--color-link) !important;
+  color: var(--color-white) !important;
+  font-size: var(--font-size-button) !important;
+  font-weight: var(--font-weight-medium) !important;
   letter-spacing: 0.6px;
 }
 
 .updateButton:hover {
-  background-color: #b71c1c !important;
+  background-color: var(--color-link-hover) !important;
+}
+
+.errorContainer {
+  min-height: 18px;
+}
+
+.avatarError {
+  color: var(--color-link);
+  font-size: var(--font-size-caption);
 }
 
 @media (max-width: 600px) {
@@ -114,37 +138,4 @@
   .updateButton {
     align-self: center;
   }
-}
-.avatarUploadSection {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-}
-
-.uploadInfo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.avatar {
-  width: 112px;
-  height: 112px;
-  flex-shrink: 0;
-}
-
-.fileHint {
-  color: #757575;
-  font-size: 12px !important;
-  text-align: left;
-}
-.errorContainer {
-  min-height: 18px;
-}
-
-.avatarError {
-  color: #c62828;
-  font-size: 12px;
 }

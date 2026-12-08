@@ -50,6 +50,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/positions", positionsRoutes);
 app.use("/api/departments", departmentsRoutes);
 app.use("/api/users", usersRoutes);
+
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
@@ -65,7 +66,6 @@ app.get("/api/auth/me", authMiddleware, async (req, res) => {
         select: {
           first_name: true,
           last_name: true,
-          full_name: true,
           avatar: true,
         },
       },
@@ -77,7 +77,17 @@ app.get("/api/auth/me", authMiddleware, async (req, res) => {
     return;
   }
 
-  res.json({ user });
+  res.json({
+    user: {
+      ...user,
+      profile: user.profile
+        ? {
+            ...user.profile,
+            full_name: [user.profile.first_name, user.profile.last_name].filter(Boolean).join(" "),
+          }
+        : null,
+    },
+  });
 });
 
 app.use("/api/auth", authRoutes);

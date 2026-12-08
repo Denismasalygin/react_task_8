@@ -1,3 +1,4 @@
+import { Proficiency } from "./languages.types";
 import type { ProfileLanguage } from "./languages.types";
 
 export const LANGUAGE_CATALOG_MOCK = [
@@ -12,7 +13,7 @@ export const LANGUAGE_CATALOG_MOCK = [
 ];
 
 export const INITIAL_LANGUAGES_MOCK: ProfileLanguage[] = [
-  { id: "1", name: "Russian", proficiency: "Native" },
-  { id: "2", name: "English", proficiency: "B2" },
-  { id: "3", name: "German", proficiency: "A1" },
+  { id: "1", name: "Russian", proficiency: Proficiency.Native },
+  { id: "2", name: "English", proficiency: Proficiency.B2 },
+  { id: "3", name: "German", proficiency: Proficiency.A1 },
 ];

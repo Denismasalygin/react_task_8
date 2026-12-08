@@ -1,4 +1,10 @@
-export type SkillMastery = "Novice" | "Advanced" | "Competent" | "Expert" | "Master";
+export enum SkillMastery {
+  Novice = "Novice",
+  Competent = "Competent",
+  Advanced = "Advanced",
+  Expert = "Expert",
+  Master = "Master",
+}
 
 export type ModalMode = "add" | "update" | null;
 

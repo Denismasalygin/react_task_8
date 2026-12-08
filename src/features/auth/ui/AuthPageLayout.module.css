@@ -27,23 +27,21 @@
   align-items: center;
   justify-content: center;
   padding: 0 8px;
-  color: #757575;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--font-size-link);
+  font-weight: var(--font-weight-medium);
   border-bottom: 2px solid transparent;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition: var(--transition-tab);
 }
 
 .tab:hover {
-  color: #c62828;
+  color: var(--color-link);
 }
 
 .activeTab {
-  color: #c62828;
-  border-bottom-color: #c62828;
+  color: var(--color-link);
+  border-bottom-color: var(--color-link);
 }
 
 .main {
@@ -72,17 +70,17 @@
 
 .title {
   margin: 0;
-  color: #222222;
-  font-size: 32px;
-  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.2;
   text-align: center;
 }
 
 .subtitle {
   margin: 0;
-  color: #757575;
-  font-size: 15px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-link);
   line-height: 1.5;
   text-align: center;
 }
@@ -93,7 +91,7 @@
   }
 
   .tab {
-    font-size: 14px;
+    font-size: var(--font-size-small);
   }
 
   .main {
@@ -101,7 +99,7 @@
   }
 
   .title {
-    font-size: 26px;
+    font-size: var(--font-size-heading-mobile);
   }
 
   .heading {

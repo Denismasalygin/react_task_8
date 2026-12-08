@@ -16,25 +16,25 @@
   height: 48px;
   border-radius: 4px;
   background-color: transparent;
-  font-size: 15px;
-  color: #222222;
+  font-size: var(--font-size-input);
+  color: var(--color-text-primary);
 }
 
 .field :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: #dcdcdc;
+  border-color: var(--color-border);
 }
 
 .field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: #bdbdbd;
+  border-color: var(--color-border-hover);
 }
 
 .field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-  border-color: #c62828;
+  border-color: var(--color-link);
   border-width: 1px;
 }
 
 .field :global(.MuiInputLabel-root) {
-  color: #757575;
+  color: var(--color-text-secondary);
 }
 
 .field :global(.MuiOutlinedInput-root:has(input:-webkit-autofill)) {
@@ -46,10 +46,10 @@
 .field :global(input:-webkit-autofill:focus),
 .field :global(input:-webkit-autofill:active) {
   -webkit-box-shadow: 0 0 0 1000px var(--auth-field-background) inset !important;
-  -webkit-text-fill-color: #222222 !important;
-  caret-color: #222222 !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  caret-color: var(--color-text-primary) !important;
   background-color: transparent !important;
-  transition: background-color 99999s ease-in-out 0s;
+  transition: var(--transition-autofill);
 }
 
 .field :global(.MuiFormHelperText-root) {
@@ -63,19 +63,17 @@
   height: 44px;
   margin-top: 4px;
   border-radius: 999px;
-  background-color: #c62828 !important;
-  color: #ffffff !important;
-  font-size: 13px;
-  font-weight: 500;
+  background-color: var(--color-link) !important;
+  color: var(--color-white) !important;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.6px;
-  box-shadow: 0 3px 6px rgba(198, 40, 40, 0.25);
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  box-shadow: 0 3px 6px var(--color-primary-shadow);
+  transition: var(--transition-button);
 }
 
 .submitButton:hover {
-  background-color: #b71c1c !important;
+  background-color: var(--color-link-hover) !important;
 }
 
 .submitButton:active {

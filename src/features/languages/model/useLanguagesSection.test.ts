@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { Proficiency } from "./languages.types";
 import { INITIAL_LANGUAGES_MOCK } from "./languages.mock";
 import { useLanguagesSection } from "./useLanguagesSection";
 
@@ -18,14 +19,14 @@ describe("useLanguagesSection", () => {
 
     act(() => {
       result.current.setLanguageName("French");
-      result.current.setProficiency("B2");
+      result.current.setProficiency(Proficiency.B2);
       result.current.openAddModal();
     });
 
     expect(result.current.modalOpen).toBe(true);
     expect(result.current.modalMode).toBe("add");
     expect(result.current.languageName).toBe("");
-    expect(result.current.proficiency).toBe("A1");
+    expect(result.current.proficiency).toBe(Proficiency.A1);
   });
 
   it("adds a new language", () => {
@@ -36,7 +37,7 @@ describe("useLanguagesSection", () => {
     act(() => {
       result.current.openAddModal();
       result.current.setLanguageName("French");
-      result.current.setProficiency("B2");
+      result.current.setProficiency(Proficiency.B2);
     });
 
     expect(result.current.canConfirm).toBe(true);
@@ -48,7 +49,7 @@ describe("useLanguagesSection", () => {
     expect(result.current.languages).toContainEqual({
       id: "new-language-id",
       name: "French",
-      proficiency: "B2",
+      proficiency: Proficiency.B2,
     });
     expect(result.current.modalOpen).toBe(false);
 
@@ -66,7 +67,7 @@ describe("useLanguagesSection", () => {
     expect(result.current.languageName).toBe("English");
 
     act(() => {
-      result.current.setProficiency("C1");
+      result.current.setProficiency(Proficiency.C1);
     });
 
     expect(result.current.canConfirm).toBe(true);
@@ -77,7 +78,7 @@ describe("useLanguagesSection", () => {
 
     expect(result.current.languages).toContainEqual({
       ...INITIAL_LANGUAGES_MOCK[1],
-      proficiency: "C1",
+      proficiency: Proficiency.C1,
     });
     expect(result.current.modalOpen).toBe(false);
   });

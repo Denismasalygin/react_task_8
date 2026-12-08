@@ -1,24 +1,19 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { LoginForm } from "./LoginForm";
+
 import { login } from "@/features/auth/api/login.api";
+import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useRouter } from "next/navigation";
+
+import { LoginForm } from "./LoginForm";
 
 jest.mock("next/navigation", () => ({
   useRouter: jest.fn(),
 }));
 
-jest.mock("@/features/auth/api/auth.api", () => ({
+jest.mock("@/features/auth/api/login.api", () => ({
   login: jest.fn(),
-  AuthApiError: class AuthApiError extends Error {
-    code: string;
-
-    constructor(code: string) {
-      super(code);
-      this.code = code;
-    }
-  },
 }));
 
 jest.mock("@/features/auth/model/auth.store", () => ({
@@ -53,7 +48,7 @@ describe("LoginForm", () => {
   it("renders email, password and submit button", () => {
     render(<LoginForm />);
 
-    expect(screen.getByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByLabelText("Электронная почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Войти" })).toBeInTheDocument();
   });
@@ -98,7 +93,7 @@ describe("LoginForm", () => {
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
@@ -113,16 +108,15 @@ describe("LoginForm", () => {
       expect(mockReplace).toHaveBeenCalledWith("/");
     });
   });
+
   it("shows error when credentials are invalid", async () => {
     const user = userEvent.setup();
-
-    const { AuthApiError } = jest.requireMock("@/features/auth/api/auth.api");
 
     (login as jest.Mock).mockRejectedValue(new AuthApiError("INVALID_CREDENTIALS"));
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "wrongpassword");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
@@ -133,13 +127,11 @@ describe("LoginForm", () => {
   it("shows error when user is not found", async () => {
     const user = userEvent.setup();
 
-    const { AuthApiError } = jest.requireMock("@/features/auth/api/auth.api");
-
     (login as jest.Mock).mockRejectedValue(new AuthApiError("USER_NOT_FOUND"));
 
     render(<LoginForm />);
 
-    await user.type(screen.getByLabelText("Email"), "unknown@example.com");
+    await user.type(screen.getByLabelText("Электронная почта"), "unknown@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
 
     await user.click(screen.getByRole("button", { name: "Войти" }));

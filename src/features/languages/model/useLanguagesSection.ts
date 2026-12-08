@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { INITIAL_LANGUAGES_MOCK, LANGUAGE_CATALOG_MOCK } from "./languages.mock";
-import type { ProfileLanguage, Proficiency } from "./languages.types";
+import { Proficiency, type ProfileLanguage } from "./languages.types";
 
 type ModalMode = "add" | "update";
 
@@ -13,7 +13,7 @@ export function useLanguagesSection(isEditable: boolean) {
   const [selectedLanguage, setSelectedLanguage] = useState<ProfileLanguage | null>(null);
 
   const [languageName, setLanguageName] = useState("");
-  const [proficiency, setProficiency] = useState<Proficiency>("A1");
+  const [proficiency, setProficiency] = useState<Proficiency>(Proficiency.A1);
 
   const [deleteMode, setDeleteMode] = useState(false);
   const [selectedForDeletion, setSelectedForDeletion] = useState<string[]>([]);
@@ -32,7 +32,7 @@ export function useLanguagesSection(isEditable: boolean) {
 
     setModalMode("add");
     setLanguageName("");
-    setProficiency("A1");
+    setProficiency(Proficiency.A1);
     setSelectedLanguage(null);
     setModalOpen(true);
   };

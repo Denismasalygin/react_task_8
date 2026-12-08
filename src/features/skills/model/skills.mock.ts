@@ -1,3 +1,4 @@
+import { SkillMastery } from "./skills.types";
 import type { SkillCatalogItem, SkillGroup } from "./skills.types";
 
 export const SKILL_CATALOG_MOCK: SkillCatalogItem[] = [
@@ -15,17 +16,17 @@ export const INITIAL_GROUPS_MOCK: SkillGroup[] = [
     id: "programming",
     title: "Programming languages",
     skills: [
-      { id: "1", name: "JavaScript", mastery: "Master" },
-      { id: "2", name: "TypeScript", mastery: "Expert" },
+      { id: "1", name: "JavaScript", mastery: SkillMastery.Master },
+      { id: "2", name: "TypeScript", mastery: SkillMastery.Expert },
     ],
   },
   {
     id: "frontend",
     title: "Frontend",
     skills: [
-      { id: "3", name: "HTML5", mastery: "Master" },
-      { id: "4", name: "CSS3", mastery: "Master" },
-      { id: "5", name: "React", mastery: "Master" },
+      { id: "3", name: "HTML5", mastery: SkillMastery.Master },
+      { id: "4", name: "CSS3", mastery: SkillMastery.Master },
+      { id: "5", name: "React", mastery: SkillMastery.Master },
     ],
   },
 ];

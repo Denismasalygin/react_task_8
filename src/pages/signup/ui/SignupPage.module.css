@@ -5,10 +5,9 @@
 }
 
 .link {
-  color: #767676;
-  font-family: Roboto, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
   line-height: 24.5px;
   letter-spacing: 0.4px;
   text-align: center;
@@ -18,5 +17,5 @@
 }
 
 .link:hover {
-  color: #c62828;
+  color: var(--color-link);
 }

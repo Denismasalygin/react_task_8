@@ -11,6 +11,11 @@ const config: Config = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
+  testMatch: [
+    "<rootDir>/src/features/auth/**/*.test.ts",
+    "<rootDir>/src/features/auth/**/*.test.tsx",
+    "<rootDir>/src/shared/lib/validation/auth.test.ts",
+  ],
   testPathIgnorePatterns: ["/node_modules/", "<rootDir>/e2e/"],
 };
 

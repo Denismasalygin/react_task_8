@@ -1,17 +1,17 @@
-import type { SkillMastery } from "./skills.types";
+import { SkillMastery } from "./skills.types";
 
 export const MASTERY_OPTIONS: SkillMastery[] = [
-  "Novice",
-  "Advanced",
-  "Competent",
-  "Expert",
-  "Master",
+  SkillMastery.Novice,
+  SkillMastery.Advanced,
+  SkillMastery.Competent,
+  SkillMastery.Expert,
+  SkillMastery.Master,
 ];
 
 export const MASTERY_LEVELS: Record<SkillMastery, number> = {
-  Novice: 20,
-  Advanced: 40,
-  Competent: 60,
-  Expert: 80,
-  Master: 100,
+  [SkillMastery.Novice]: 20,
+  [SkillMastery.Advanced]: 40,
+  [SkillMastery.Competent]: 60,
+  [SkillMastery.Expert]: 80,
+  [SkillMastery.Master]: 100,
 };

@@ -51,6 +51,10 @@ const createTokenPair = async (userId: string) => {
   return { token, refreshToken };
 };
 
+const getFullName = (firstName: string | null, lastName: string | null) => {
+  return [firstName, lastName].filter(Boolean).join(" ");
+};
+
 export const signup = async (email: string, password: string) => {
   const existingUser = await prisma.user.findUnique({
     where: { email },
@@ -75,7 +79,6 @@ export const signup = async (email: string, password: string) => {
         select: {
           first_name: true,
           last_name: true,
-          full_name: true,
           avatar: true,
         },
       },
@@ -84,7 +87,18 @@ export const signup = async (email: string, password: string) => {
 
   const tokens = await createTokenPair(user.id);
 
-  return { user, ...tokens };
+  return {
+    user: {
+      ...user,
+      profile: user.profile
+        ? {
+            ...user.profile,
+            full_name: getFullName(user.profile.first_name, user.profile.last_name),
+          }
+        : null,
+    },
+    ...tokens,
+  };
 };
 
 export const login = async (email: string, password: string) => {
@@ -114,7 +128,7 @@ export const login = async (email: string, password: string) => {
         ? {
             first_name: user.profile.first_name,
             last_name: user.profile.last_name,
-            full_name: user.profile.full_name,
+            full_name: getFullName(user.profile.first_name, user.profile.last_name),
             avatar: user.profile.avatar,
           }
         : null,

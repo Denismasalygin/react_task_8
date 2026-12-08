@@ -17,7 +17,7 @@ import { useTheme } from "@mui/material/styles";
 
 import { PROFICIENCY_OPTIONS } from "../model/languages.constants";
 import { useLanguagesSection } from "../model/useLanguagesSection";
-import type { LanguagesSectionProps, Proficiency } from "../model/languages.types";
+import { Proficiency, type LanguagesSectionProps } from "../model/languages.types";
 
 import styles from "./languagesSection.module.css";
 
@@ -47,16 +47,16 @@ export function LanguagesSection({ isEditable }: LanguagesSectionProps) {
 
   const getProficiencyClass = (level: Proficiency) => {
     switch (level) {
-      case "A1":
-      case "A2":
+      case Proficiency.A1:
+      case Proficiency.A2:
         return styles.levelBeginner;
-      case "B1":
-      case "B2":
+      case Proficiency.B1:
+      case Proficiency.B2:
         return styles.levelIntermediate;
-      case "C1":
+      case Proficiency.C1:
         return styles.levelAdvanced;
-      case "C2":
-      case "Native":
+      case Proficiency.C2:
+      case Proficiency.Native:
         return styles.levelNative;
     }
   };

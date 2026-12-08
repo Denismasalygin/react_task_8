@@ -21,7 +21,8 @@ import { useTheme } from "@mui/material/styles";
 
 import { MASTERY_LEVELS, MASTERY_OPTIONS } from "../model/skills.constants";
 import { useSkillsSection } from "../model/useSkillsSection";
-import type { SkillsSectionProps, SkillMastery } from "../model/skills.types";
+import { SkillMastery } from "../model/skills.types";
+import type { SkillsSectionProps } from "../model/skills.types";
 
 import styles from "./skillsSection.module.css";
 
@@ -52,21 +53,40 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
 
   const getMasteryClass = (mastery: SkillMastery) => {
     switch (mastery) {
-      case "Novice":
+      case SkillMastery.Novice:
         return styles.progressBarNovice;
-      case "Advanced":
+      case SkillMastery.Advanced:
         return styles.progressBarAdvanced;
-      case "Competent":
+      case SkillMastery.Competent:
         return styles.progressBarCompetent;
-      case "Expert":
+      case SkillMastery.Expert:
         return styles.progressBarExpert;
-      case "Master":
+      case SkillMastery.Master:
         return styles.progressBarMaster;
       default:
         return styles.progressBarEmpty;
     }
   };
-
+  const confirmButtonSx = {
+    minWidth: 120,
+    height: 40,
+    borderRadius: "20px",
+    fontSize: "11px",
+    fontWeight: 600,
+    letterSpacing: "0.06em",
+    color: "#fff",
+    backgroundColor: "#b03a3e",
+    boxShadow: "none",
+    "&:hover": {
+      backgroundColor: "#922f33",
+      boxShadow: "none",
+    },
+    "&.Mui-disabled": {
+      color: "#fff",
+      backgroundColor: "#b03a3e",
+      opacity: 0.45,
+    },
+  };
   return (
     <Box
       className={styles.skillsPage}
@@ -228,26 +248,7 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
             variant="contained"
             onClick={handleConfirm}
             disabled={!canConfirm}
-            sx={{
-              minWidth: 120,
-              height: 40,
-              borderRadius: "20px",
-              fontSize: "11px",
-              fontWeight: 600,
-              letterSpacing: "0.06em",
-              color: "#fff",
-              backgroundColor: "#b03a3e",
-              boxShadow: "none",
-              "&:hover": {
-                backgroundColor: "#922f33",
-                boxShadow: "none",
-              },
-              "&.Mui-disabled": {
-                color: "#fff",
-                backgroundColor: "#b03a3e",
-                opacity: 0.45,
-              },
-            }}
+            sx={confirmButtonSx}
           >
             {modalMode === "add" ? "Confirm" : "Update"}
           </Button>

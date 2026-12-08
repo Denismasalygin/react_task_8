@@ -1,16 +1,8 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { authTabs } from "../model/auth-texts";
 import styles from "./AuthPageLayout.module.css";
-
-interface AuthPageLayoutProps {
-  activeTab: "login" | "signup";
-  title: string;
-  subtitle: string;
-  children: ReactNode;
-  showTabs?: boolean;
-}
+import { AuthPageLayoutProps } from "./AuthPageLayout.types";
 
 export function AuthPageLayout({
   activeTab,
