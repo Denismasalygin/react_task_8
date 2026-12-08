@@ -1,6 +1,57 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --auth-field-background: #ffffff;
+
+  --color-link: #c62828;
+  --color-link-hover: #b71c1c;
+  --color-text-primary: #222222;
+  --color-text-secondary: #757575;
+  --color-border: #dcdcdc;
+  --color-border-hover: #bdbdbd;
+  --color-white: #ffffff;
+  --color-primary-shadow: rgba(198, 40, 40, 0.25);
+
+  --color-level-beginner: #3986d7;
+  --color-level-intermediate: #399b65;
+  --color-level-advanced: #d6a51c;
+  --color-level-native: #b03a3e;
+
+  --color-border-tabs: #e0e0e0;
+
+  --color-skill-novice: #4caf50;
+  --color-skill-advanced: #2196f3;
+  --color-skill-competent: #e8b830;
+  --color-skill-expert: #ed8b25;
+  --color-skill-master: #b03a3e;
+
+  --color-danger: #b03a3e;
+  --color-danger-hover: #922f33;
+
+  --font-size-tab: 17px;
+  --font-size-language: 14px;
+  --font-size-proficiency: 14px;
+  --font-size-button-small: 11px;
+  --font-size-counter: 11px;
+
+  --font-size-small: 14px;
+  --font-size-link: 15px;
+  --font-size-input: 15px;
+  --font-size-button: 13px;
+  --font-size-heading: 32px;
+  --font-size-heading-mobile: 26px;
+  --font-size-caption: 12px;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --transition-all: all 0.2s ease;
+  --transition-color: color 0.2s ease;
+  --transition-button: background-color 0.2s ease, transform 0.2s ease;
+  --transition-autofill: background-color 99999s ease-in-out 0s;
+
+  --transition-tab: color 0.2s ease, border-color 0.2s ease;
 }
 
 html,
@@ -18,7 +69,7 @@ body {
   margin: 0;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-family: var(--font-roboto), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

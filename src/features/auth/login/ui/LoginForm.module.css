@@ -1,0 +1,26 @@
+.forgotPassword {
+  margin-top: -8px;
+  color: var(--color-link);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+  transition: var(--transition-color);
+}
+
+.forgotPassword:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+.resetLink {
+  margin-top: 4px;
+  color: var(--color-link);
+  font-size: var(--font-size-link);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: var(--transition-color);
+}
+
+.resetLink:hover {
+  color: var(--color-link-hover);
+}

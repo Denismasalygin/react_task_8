@@ -1,0 +1,150 @@
+.languagesPage {
+  color: var(--languages-text);
+}
+
+.content {
+  padding: 20px 20px 40px 175px;
+  max-width: 1000px;
+}
+
+.languageList {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: 56px;
+  row-gap: 14px;
+  padding-left: 12px;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 162px;
+}
+
+.languageName {
+  color: var(--languages-muted);
+  font-size: var(--font-size-language);
+  font-weight: var(--font-weight-semibold);
+}
+
+.proficiency {
+  font-size: var(--font-size-proficiency);
+  font-weight: var(--font-weight-bold);
+}
+
+.levelBeginner {
+  color: var(--color-level-beginner);
+}
+
+.levelIntermediate {
+  color: var(--color-level-intermediate);
+}
+
+.levelAdvanced {
+  color: var(--color-level-advanced);
+}
+
+.levelNative {
+  color: var(--color-level-native);
+}
+
+.selectedLanguage {
+  opacity: 0.45;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 62px;
+  padding-left: 366px;
+}
+
+.actionButton,
+.deleteButton {
+  min-width: 150px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: var(--transition-all);
+}
+
+.actionButton {
+  color: var(--languages-muted);
+  border: 1px solid var(--languages-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+.actionButton:hover {
+  color: var(--languages-text);
+  border-color: var(--languages-text);
+  background: var(--languages-track);
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-white);
+  background: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  box-shadow: none;
+}
+
+.deleteButton:hover {
+  color: var(--color-white);
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.deleteButton:disabled {
+  color: var(--color-white);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  opacity: 0.45;
+}
+
+.deleteCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-counter);
+  font-weight: var(--font-weight-bold);
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px 20px;
+}
+
+@media (max-width: 760px) {
+  .content {
+    padding: 20px 16px 40px;
+  }
+
+  .languageList {
+    column-gap: 24px;
+  }
+
+  .actions {
+    gap: 16px;
+    margin-top: 32px;
+    padding-left: 12px;
+  }
+}

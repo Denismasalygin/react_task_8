@@ -1,0 +1,141 @@
+.field {
+  width: 100%;
+  height: 48px;
+}
+
+.field :global(.MuiOutlinedInput-root) {
+  height: 48px;
+  border-radius: 4px;
+  background-color: transparent;
+  font-size: var(--font-size-input);
+  color: var(--color-text-primary);
+}
+
+.field :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-link);
+  border-width: 1px;
+}
+
+.form {
+  width: 100%;
+  max-width: 720px;
+  margin: 32px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.profileInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatarUploadSection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.uploadInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.uploadButton {
+  color: var(--color-link) !important;
+  font-size: var(--font-size-small) !important;
+  font-weight: var(--font-weight-medium) !important;
+  text-transform: none !important;
+}
+
+.fileHint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption) !important;
+  text-align: left;
+}
+
+.userName {
+  margin-top: 16px !important;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold) !important;
+  text-align: center;
+}
+
+.userEmail,
+.memberSince {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small) !important;
+  text-align: center;
+}
+
+.memberSince {
+  margin-top: 2px;
+}
+
+.fieldsGrid {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px !important;
+}
+
+.updateButton {
+  align-self: flex-end;
+  min-width: 160px;
+  height: 44px;
+  border-radius: 999px !important;
+  background-color: var(--color-link) !important;
+  color: var(--color-white) !important;
+  font-size: var(--font-size-button) !important;
+  font-weight: var(--font-weight-medium) !important;
+  letter-spacing: 0.6px;
+}
+
+.updateButton:hover {
+  background-color: var(--color-link-hover) !important;
+}
+
+.errorContainer {
+  min-height: 18px;
+}
+
+.avatarError {
+  color: var(--color-link);
+  font-size: var(--font-size-caption);
+}
+
+@media (max-width: 600px) {
+  .form {
+    margin-top: 24px;
+  }
+
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .updateButton {
+    align-self: center;
+  }
+}
