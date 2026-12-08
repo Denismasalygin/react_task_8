@@ -15,7 +15,8 @@
 .field :global(.MuiOutlinedInput-root) {
   height: 48px;
   border-radius: 4px;
-  background-color: transparent;
+  background-color: var(--color-transparent);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-input);
   color: var(--color-text-primary);
 }
@@ -35,6 +36,7 @@
 
 .field :global(.MuiInputLabel-root) {
   color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
 }
 
 .field :global(.MuiOutlinedInput-root:has(input:-webkit-autofill)) {
@@ -48,7 +50,7 @@
   -webkit-box-shadow: 0 0 0 1000px var(--auth-field-background) inset !important;
   -webkit-text-fill-color: var(--color-text-primary) !important;
   caret-color: var(--color-text-primary) !important;
-  background-color: transparent !important;
+  background-color: var(--color-transparent) !important;
   transition: var(--transition-autofill);
 }
 
@@ -65,11 +67,12 @@
   border-radius: 999px;
   background-color: var(--color-link) !important;
   color: var(--color-white) !important;
+  font-family: var(--font-family-base);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
-  letter-spacing: 0.6px;
-  box-shadow: 0 3px 6px var(--color-primary-shadow);
-  transition: var(--transition-button);
+  letter-spacing: var(--letter-spacing-button-wide);
+  box-shadow: var(--shadow-auth-button);
+  transition: var(--transition-auth-button);
 }
 
 .submitButton:hover {

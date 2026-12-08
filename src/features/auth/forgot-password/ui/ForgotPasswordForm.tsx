@@ -6,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Alert, Button, Stack, TextField, Typography } from "@mui/material";
 
-import { forgotPassword } from "@/features/auth/api/password.api";
+import { forgotPassword } from "@/features/auth/api/forgot-password.api";
 import { forgotPasswordSchema } from "@/shared/lib/validation/password";
-
 import authStyles from "@/features/auth/ui/AuthForm.module.css";
-import linkStyles from "../../login/ui/LoginForm.module.css";
+import linkStyles from "@/features/auth/login/ui/LoginForm.module.css";
+
 import type { ForgotPasswordFormValues } from "../model/forgot-password.types";
 
 export function ForgotPasswordForm() {

@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { z } from "zod";
 import {
   login,
   signup,
@@ -7,6 +8,17 @@ import {
   requestPasswordReset,
   resetPassword,
 } from "./auth.service";
+
+const emailSchema = z.string().trim().email();
+
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_BYTES = 72;
+
+const isPasswordLengthValid = (password: string) => {
+  const passwordBytes = Buffer.byteLength(password, "utf8");
+
+  return password.length >= MIN_PASSWORD_LENGTH && passwordBytes <= MAX_PASSWORD_BYTES;
+};
 
 const ACCESS_COOKIE_OPTIONS = {
   httpOnly: true,
@@ -20,7 +32,7 @@ const REFRESH_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,
-  path: "/",
+  path: "/api/auth",
   maxAge: 30 * 24 * 60 * 60 * 1000,
 };
 
@@ -31,17 +43,13 @@ const setAuthCookies = (res: Response, accessToken: string, refreshToken: string
 
 const clearAuthCookies = (res: Response) => {
   res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
+    ...ACCESS_COOKIE_OPTIONS,
+    maxAge: undefined,
   });
 
   res.clearCookie("refreshToken", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
+    ...REFRESH_COOKIE_OPTIONS,
+    maxAge: undefined,
   });
 };
 
@@ -54,19 +62,26 @@ export const signupController = async (req: Request, res: Response) => {
       return;
     }
 
-    if (typeof email !== "string" || typeof password !== "string") {
+    if (typeof password !== "string") {
       res.status(400).json({ message: "Invalid input" });
       return;
     }
 
-    if (password.length < 8) {
+    const emailValidation = emailSchema.safeParse(email);
+
+    if (!emailValidation.success) {
+      res.status(400).json({ message: "Invalid email address" });
+      return;
+    }
+
+    if (!isPasswordLengthValid(password)) {
       res.status(400).json({
-        message: "Password must be at least 8 characters",
+        message: "Password must be at least 8 characters and no more than 72 bytes",
       });
       return;
     }
 
-    const result = await signup(email.trim().toLowerCase(), password);
+    const result = await signup(emailValidation.data.toLowerCase(), password);
 
     setAuthCookies(res, result.token, result.refreshToken);
     res.status(201).json({ user: result.user });
@@ -90,12 +105,19 @@ export const loginController = async (req: Request, res: Response) => {
       return;
     }
 
-    if (typeof email !== "string" || typeof password !== "string") {
+    if (typeof password !== "string") {
       res.status(400).json({ message: "Invalid input" });
       return;
     }
 
-    const result = await login(email.trim().toLowerCase(), password);
+    const emailValidation = emailSchema.safeParse(email);
+
+    if (!emailValidation.success) {
+      res.status(400).json({ message: "Invalid email address" });
+      return;
+    }
+
+    const result = await login(emailValidation.data.toLowerCase(), password);
 
     setAuthCookies(res, result.token, result.refreshToken);
     res.status(200).json({ user: result.user });
@@ -163,18 +185,20 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
   try {
     const { email } = req.body;
 
-    if (typeof email !== "string" || !email.trim()) {
+    const emailValidation = emailSchema.safeParse(email);
+
+    if (!emailValidation.success) {
       res.status(400).json({ message: "Valid email is required" });
       return;
     }
 
-    const token = await requestPasswordReset(email.trim().toLowerCase());
+    const token = await requestPasswordReset(emailValidation.data.toLowerCase());
 
     const response: {
       message: string;
       resetUrl?: string;
     } = {
-      message: "Если аккаунт с таким email существует, ссылка для сброса пароля сформирована.",
+      message: "If an account with this email exists, a password reset link has been generated.",
     };
 
     if (token && process.env.NODE_ENV !== "production") {
@@ -192,14 +216,16 @@ export const resetPasswordController = async (req: Request, res: Response) => {
   try {
     const { token, newPassword } = req.body;
 
-    if (
-      typeof token !== "string" ||
-      !token ||
-      typeof newPassword !== "string" ||
-      newPassword.length < 8
-    ) {
+    if (typeof token !== "string" || !token || typeof newPassword !== "string") {
       res.status(400).json({
-        message: "Valid token and password of at least 8 characters are required",
+        message: "Valid token and password are required",
+      });
+      return;
+    }
+
+    if (!isPasswordLengthValid(newPassword)) {
+      res.status(400).json({
+        message: "Password must be at least 8 characters and no more than 72 bytes",
       });
       return;
     }

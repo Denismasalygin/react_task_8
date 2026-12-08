@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Typography } from "@mui/material";
 
-import { SignupForm } from "@/features/auth/signup/ui/SignupForm";
 import { AuthPageLayout } from "@/features/auth/ui/AuthPageLayout";
+import { SignupForm } from "@/features/auth/signup/ui/SignupForm";
 import { signupTexts } from "@/features/auth/model/auth-texts";
+
 import styles from "./SignupPage.module.css";
 
 export default function SignupPage() {

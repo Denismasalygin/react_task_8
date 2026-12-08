@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
-import { signupSchema } from "@/shared/lib/validation/signup";
-import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
+import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { signupTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
+import { signupSchema } from "@/shared/lib/validation/signup";
 import type { SignupFormValues } from "../model/signup.types";
 
 export function SignupForm() {
@@ -60,18 +60,26 @@ export function SignupForm() {
   return (
     <AuthForm
       onSubmit={handleSubmit(onSubmit)}
-      emailRegister={register("email")}
-      passwordRegister={register("password")}
-      emailError={errors.email?.message}
-      passwordError={errors.password?.message}
+      fields={{
+        email: {
+          register: register("email"),
+          label: signupTexts.email,
+          error: errors.email?.message,
+        },
+        password: {
+          register: register("password"),
+          label: signupTexts.password,
+          error: errors.password?.message,
+        },
+      }}
+      texts={{
+        submit: signupTexts.submit,
+        submitting: signupTexts.submitting,
+        showPassword: signupTexts.showPassword,
+        hidePassword: signupTexts.hidePassword,
+      }}
       serverError={serverError}
       isSubmitting={isSubmitting}
-      emailLabel={signupTexts.email}
-      passwordLabel={signupTexts.password}
-      submitLabel={signupTexts.submit}
-      submittingLabel={signupTexts.submitting}
-      showPasswordLabel={signupTexts.showPassword}
-      hidePasswordLabel={signupTexts.hidePassword}
       passwordAutoComplete="new-password"
     />
   );

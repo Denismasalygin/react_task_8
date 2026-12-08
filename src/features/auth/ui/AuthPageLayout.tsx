@@ -1,8 +1,9 @@
+import clsx from "clsx";
 import Link from "next/link";
 
 import { authTabs } from "../model/auth-texts";
 import styles from "./AuthPageLayout.module.css";
-import { AuthPageLayoutProps } from "./AuthPageLayout.types";
+import type { AuthPageLayoutProps } from "./AuthPageLayout.types";
 
 export function AuthPageLayout({
   activeTab,
@@ -18,7 +19,9 @@ export function AuthPageLayout({
           <nav className={styles.tabs}>
             <Link
               href="/auth/login"
-              className={`${styles.tab} ${activeTab === "login" ? styles.activeTab : ""}`}
+              className={clsx(styles.tab, {
+                [styles.activeTab]: activeTab === "login",
+              })}
               aria-current={activeTab === "login" ? "page" : undefined}
             >
               {authTabs.login}
@@ -26,7 +29,9 @@ export function AuthPageLayout({
 
             <Link
               href="/auth/signup"
-              className={`${styles.tab} ${activeTab === "signup" ? styles.activeTab : ""}`}
+              className={clsx(styles.tab, {
+                [styles.activeTab]: activeTab === "signup",
+              })}
               aria-current={activeTab === "signup" ? "page" : undefined}
             >
               {authTabs.signup}

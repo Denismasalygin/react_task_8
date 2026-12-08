@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, Container, Paper, Stack, Typography } from "@mui/material";
-import { useAuthStore } from "@/features/auth/model/auth.store";
+
 import { logout as logoutRequest } from "@/features/auth/api/logout.api";
+import { useAuthStore } from "@/features/auth/model/auth.store";
 
 export default function HomePage() {
   const router = useRouter();

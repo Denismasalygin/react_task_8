@@ -6,10 +6,11 @@
 
 .link {
   color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
-  line-height: 24.5px;
-  letter-spacing: 0.4px;
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-button);
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;

@@ -1,4 +1,5 @@
 :root {
+  /* Base colors */
   --background: #ffffff;
   --foreground: #171717;
   --auth-field-background: #ffffff;
@@ -7,9 +8,14 @@
   --color-link-hover: #b71c1c;
   --color-text-primary: #222222;
   --color-text-secondary: #757575;
+  --text-secondary: #767676;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-accent: #c62828;
+  --color-error: #c62828;
+  --color-accent-hover: #b71c1c;
   --color-border: #dcdcdc;
   --color-border-hover: #bdbdbd;
-  --color-white: #ffffff;
   --color-primary-shadow: rgba(198, 40, 40, 0.25);
 
   --color-level-beginner: #3986d7;
@@ -28,30 +34,44 @@
   --color-danger: #b03a3e;
   --color-danger-hover: #922f33;
 
+  /* Typography */
+  --font-family-base: var(--font-roboto), Arial, sans-serif;
   --font-size-tab: 17px;
   --font-size-language: 14px;
   --font-size-proficiency: 14px;
   --font-size-button-small: 11px;
   --font-size-counter: 11px;
-
   --font-size-small: 14px;
+  --font-size-medium: 15px;
   --font-size-link: 15px;
   --font-size-input: 15px;
   --font-size-button: 13px;
   --font-size-heading: 32px;
   --font-size-heading-mobile: 26px;
   --font-size-caption: 12px;
+  --font-size-title: 32px;
+  --font-size-title-mobile: 26px;
 
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  --line-height-button: 24.5px;
+  --letter-spacing-button: 0.4px;
+  --letter-spacing-button-wide: 0.6px;
+
+  /* Shadows */
+  --shadow-auth-button: 0 3px 6px rgba(198, 40, 40, 0.25);
+
+  /* Transitions */
   --transition-all: all 0.2s ease;
   --transition-color: color 0.2s ease;
   --transition-button: background-color 0.2s ease, transform 0.2s ease;
   --transition-autofill: background-color 99999s ease-in-out 0s;
-
   --transition-tab: color 0.2s ease, border-color 0.2s ease;
+  --transition-auth-tab: color 0.2s ease, border-color 0.2s ease;
+  --transition-auth-button: background-color 0.2s ease, transform 0.2s ease;
+  --transition-auth-link: color 0.2s ease;
 }
 
 html,
@@ -69,7 +89,7 @@ body {
   margin: 0;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-roboto), Arial, sans-serif;
+  font-family: var(--font-family-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

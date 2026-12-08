@@ -17,7 +17,6 @@ export const getCvPreview = async (userId: string, cvId: string) => {
             select: {
               first_name: true,
               last_name: true,
-              full_name: true,
               avatar: true,
             },
           },

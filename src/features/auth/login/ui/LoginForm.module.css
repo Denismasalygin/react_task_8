@@ -1,6 +1,7 @@
 .forgotPassword {
   margin-top: -8px;
   color: var(--color-link);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-small);
   text-decoration: none;
   transition: var(--transition-color);
@@ -14,6 +15,7 @@
 .resetLink {
   margin-top: 4px;
   color: var(--color-link);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-link);
   font-weight: var(--font-weight-semibold);
   text-decoration: underline;

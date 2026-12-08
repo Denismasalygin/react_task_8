@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { loginSchema } from "@/shared/lib/validation/login";
-import { login } from "@/features/auth/api/login.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
+import { login } from "@/features/auth/api/login.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { loginTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
+import { loginSchema } from "@/shared/lib/validation/login";
 import type { LoginFormValues } from "../model/login.types";
 import styles from "./LoginForm.module.css";
 
@@ -77,18 +77,26 @@ export function LoginForm() {
   return (
     <AuthForm
       onSubmit={handleSubmit(onSubmit)}
-      emailRegister={register("email")}
-      passwordRegister={register("password")}
-      emailError={errors.email?.message}
-      passwordError={errors.password?.message}
+      fields={{
+        email: {
+          register: register("email"),
+          label: loginTexts.email,
+          error: errors.email?.message,
+        },
+        password: {
+          register: register("password"),
+          label: loginTexts.password,
+          error: errors.password?.message,
+        },
+      }}
+      texts={{
+        submit: loginTexts.submit,
+        submitting: loginTexts.submitting,
+        showPassword: loginTexts.showPassword,
+        hidePassword: loginTexts.hidePassword,
+      }}
       serverError={serverError}
       isSubmitting={isSubmitting}
-      emailLabel={loginTexts.email}
-      passwordLabel={loginTexts.password}
-      submitLabel={loginTexts.submit}
-      submittingLabel={loginTexts.submitting}
-      showPasswordLabel={loginTexts.showPassword}
-      hidePasswordLabel={loginTexts.hidePassword}
       passwordAutoComplete="current-password"
     >
       <Link href="/auth/forgot-password" className={styles.forgotPassword}>

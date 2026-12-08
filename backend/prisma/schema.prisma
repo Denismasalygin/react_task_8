@@ -1,3 +1,4 @@
+
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
@@ -14,7 +15,7 @@ generator client {
 model User {
   id            String      @id @default(uuid())
   email         String      @unique
-  password_hash String?
+  password_hash String
   role          String      @default("Employee")
   created_at    DateTime    @default(now())
 
@@ -27,7 +28,7 @@ model User {
   profile       Profile?
   cvs           Cv[]
 
-  refresh_tokens RefreshToken[]
+  refresh_tokens        RefreshToken[]
   password_reset_tokens PasswordResetToken[]
 
   @@map("users")
@@ -37,7 +38,6 @@ model Profile {
   id         String   @id @default(uuid())
   first_name String
   last_name  String
-  full_name  String
   avatar     String?
 
   user_id    String   @unique
@@ -71,7 +71,7 @@ model Position {
 
 model SkillCategory {
   id        String          @id @default(uuid())
-  name      String
+  name      String          @unique
   order     Int             @default(0)
 
   parent_id String?
@@ -106,8 +106,8 @@ model Project {
   name          String
   internal_name String
   domain        String
-  start_date    String
-  end_date      String?
+  start_date    DateTime
+  end_date      DateTime?
   description   String
 
   cv_projects   CvProject[]
@@ -188,8 +188,8 @@ model CvProject {
   internal_name String
   description   String
   domain        String
-  start_date    String
-  end_date      String?
+  start_date    DateTime
+  end_date      DateTime?
 
   cv_id         String
   cv            Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)

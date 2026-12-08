@@ -1,20 +1,31 @@
-import type { UseFormRegisterReturn } from "react-hook-form";
 import type { FormEventHandler, ReactNode } from "react";
+import type { UseFormRegisterReturn } from "react-hook-form";
 
 export type AuthFormProps = {
   onSubmit: FormEventHandler<HTMLFormElement>;
-  emailRegister: UseFormRegisterReturn<"email">;
-  passwordRegister: UseFormRegisterReturn<"password">;
-  emailError?: string;
-  passwordError?: string;
+
+  fields: {
+    email: {
+      register: UseFormRegisterReturn<"email">;
+      label: string;
+      error?: string;
+    };
+    password: {
+      register: UseFormRegisterReturn<"password">;
+      label: string;
+      error?: string;
+    };
+  };
+
+  texts: {
+    submit: string;
+    submitting: string;
+    showPassword: string;
+    hidePassword: string;
+  };
+
   serverError: string;
   isSubmitting: boolean;
-  emailLabel: string;
-  passwordLabel: string;
-  submitLabel: string;
-  submittingLabel: string;
-  showPasswordLabel: string;
-  hidePasswordLabel: string;
-  passwordAutoComplete: string;
+  passwordAutoComplete: "current-password" | "new-password";
   children?: ReactNode;
 };

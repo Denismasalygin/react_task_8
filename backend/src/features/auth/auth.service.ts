@@ -16,8 +16,8 @@ const getJwtSecret = () => {
   return secret;
 };
 
-const createAccessToken = (userId: string) => {
-  return jwt.sign({ userId }, getJwtSecret(), {
+const createAccessToken = (userId: string, role: string) => {
+  return jwt.sign({ userId, role }, getJwtSecret(), {
     expiresIn: ACCESS_TOKEN_TTL,
   });
 };
@@ -44,8 +44,8 @@ const createRefreshToken = async (userId: string, familyId?: string) => {
   return token;
 };
 
-const createTokenPair = async (userId: string) => {
-  const token = createAccessToken(userId);
+const createTokenPair = async (userId: string, role: string) => {
+  const token = createAccessToken(userId, role);
   const refreshToken = await createRefreshToken(userId);
 
   return { token, refreshToken };
@@ -85,7 +85,7 @@ export const signup = async (email: string, password: string) => {
     },
   });
 
-  const tokens = await createTokenPair(user.id);
+  const tokens = await createTokenPair(user.id, user.role);
 
   return {
     user: {
@@ -117,7 +117,7 @@ export const login = async (email: string, password: string) => {
     throw new Error("INVALID_CREDENTIALS");
   }
 
-  const tokens = await createTokenPair(user.id);
+  const tokens = await createTokenPair(user.id, user.role);
 
   return {
     user: {
@@ -171,6 +171,15 @@ export const refreshAccessToken = async (refreshToken: string) => {
     throw new Error("EXPIRED_REFRESH_TOKEN");
   }
 
+  const user = await prisma.user.findUnique({
+    where: { id: storedToken.user_id },
+    select: { role: true },
+  });
+
+  if (!user) {
+    throw new Error("INVALID_REFRESH_TOKEN");
+  }
+
   const newRefreshToken = await createRefreshToken(storedToken.user_id, storedToken.family_id);
 
   await prisma.refreshToken.update({
@@ -179,7 +188,7 @@ export const refreshAccessToken = async (refreshToken: string) => {
   });
 
   return {
-    token: createAccessToken(storedToken.user_id),
+    token: createAccessToken(storedToken.user_id, user.role),
     refreshToken: newRefreshToken,
   };
 };
@@ -202,7 +211,6 @@ export const requestPasswordReset = async (email: string) => {
     select: { id: true },
   });
 
-  // Не раскрываем, зарегистрирован ли такой email.
   if (!user) {
     return null;
   }
