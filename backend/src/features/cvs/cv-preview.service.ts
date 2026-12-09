@@ -17,7 +17,6 @@ export const getCvPreview = async (userId: string, cvId: string) => {
             select: {
               first_name: true,
               last_name: true,
-              full_name: true,
               avatar: true,
             },
           },
@@ -30,5 +29,16 @@ export const getCvPreview = async (userId: string, cvId: string) => {
     throw new Error("CV_NOT_FOUND");
   }
 
-  return cv;
+  return {
+    ...cv,
+    user: {
+      ...cv.user,
+      profile: cv.user.profile
+        ? {
+            ...cv.user.profile,
+            full_name: `${cv.user.profile.first_name} ${cv.user.profile.last_name}`.trim(),
+          }
+        : null,
+    },
+  };
 };

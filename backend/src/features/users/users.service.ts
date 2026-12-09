@@ -16,7 +16,7 @@ export const getUsers = async ({
   sortBy = "created_at",
   order = "desc",
 }: GetUsersParams) => {
-  return prisma.user.findMany({
+  const users = await prisma.user.findMany({
     where: search
       ? {
           OR: [
@@ -24,7 +24,7 @@ export const getUsers = async ({
             {
               profile: {
                 is: {
-                  full_name: { contains: search },
+                  OR: [{ first_name: { contains: search } }, { last_name: { contains: search } }],
                 },
               },
             },
@@ -55,16 +55,25 @@ export const getUsers = async ({
         select: {
           first_name: true,
           last_name: true,
-          full_name: true,
           avatar: true,
         },
       },
     },
   });
+
+  return users.map((user) => ({
+    ...user,
+    profile: user.profile
+      ? {
+          ...user.profile,
+          full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+        }
+      : null,
+  }));
 };
 
 export const getUserById = async (id: string) => {
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id },
     select: {
       id: true,
@@ -98,4 +107,18 @@ export const getUserById = async (id: string) => {
       },
     },
   });
+
+  if (!user) {
+    return null;
+  }
+
+  return {
+    ...user,
+    profile: user.profile
+      ? {
+          ...user.profile,
+          full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+        }
+      : null,
+  };
 };

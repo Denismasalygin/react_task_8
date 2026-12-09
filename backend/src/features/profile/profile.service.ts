@@ -17,7 +17,6 @@ export const createProfile = async (
   data: {
     first_name: string;
     last_name: string;
-    full_name: string;
     avatar?: string | null;
   },
 ) => {
@@ -42,7 +41,6 @@ export const updateProfile = async (
   data: {
     first_name?: string;
     last_name?: string;
-    full_name?: string;
     avatar?: string | null;
   },
 ) => {
