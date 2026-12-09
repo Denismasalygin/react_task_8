@@ -6,11 +6,8 @@ import {
   getCvsController,
   updateCvController,
 } from "./cvs.controller";
-import { authMiddleware } from "../../middlewares/auth.middleware";
 
 const router = Router();
-
-router.use(authMiddleware);
 
 router.get("/", getCvsController);
 router.get("/:cvId", getCvByIdController);

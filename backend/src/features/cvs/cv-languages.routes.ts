@@ -4,11 +4,8 @@ import {
   deleteCvLanguageController,
   updateCvLanguageController,
 } from "./cv-languages.controller";
-import { authMiddleware } from "../../middlewares/auth.middleware";
 
 const router = Router();
-
-router.use(authMiddleware);
 
 router.post("/:cvId/languages", addCvLanguageController);
 router.patch("/:cvId/languages/:languageId", updateCvLanguageController);

@@ -8,6 +8,7 @@ import {
   requestPasswordReset,
   resetPassword,
 } from "./auth.service";
+import { prisma } from "../../lib/prisma";
 
 const emailSchema = z.string().trim().email();
 
@@ -243,6 +244,46 @@ export const resetPasswordController = async (req: Request, res: Response) => {
       return;
     }
 
+    console.error(error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const meController = async (req: Request, res: Response) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        profile: {
+          select: {
+            first_name: true,
+            last_name: true,
+            avatar: true,
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      res.status(404).json({ message: "User not found" });
+      return;
+    }
+
+    res.json({
+      user: {
+        ...user,
+        profile: user.profile
+          ? {
+              ...user.profile,
+              full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+            }
+          : null,
+      },
+    });
+  } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }
