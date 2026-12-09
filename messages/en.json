@@ -1,0 +1,53 @@
+{
+  "Navigation": {
+    "employees": "Employees",
+    "skills": "Skills",
+    "languages": "Languages",
+    "resume": "CVs"
+  },
+  "Sidebar": {
+    "expand": "Expand menu",
+    "collapse": "Collapse menu"
+  },
+  "Profile": {
+    "title": "Profile"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "ru": "Russian",
+    "en": "English"
+  },
+  "Metadata": {
+    "title": "Employee Management System",
+    "description": "A system for managing employees, their skills and languages."
+  },
+  "ThemeSwitcher": {
+    "label": "Dark theme"
+  },
+  "NotFoundPage": {
+    "title": "Page not found",
+    "description": "The requested page does not exist or has been moved.",
+    "backHome": "Back to home",
+    "availableLanguages": "Available languages:"
+  },
+  "Employees": {
+    "searchPlaceholder": "Search by name or email",
+    "addEmployee": "CREATE EMPLOYEE",
+    "avatar": "Avatar",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "department": "Department",
+    "position": "Position",
+    "actions": "Actions",
+    "viewDetails": "View employee",
+    "edit": "Edit",
+    "editProfile": "Edit profile",
+    "delete": "Delete",
+    "rowsPerPage": "Rows per page",
+    "empty": "No employees found",
+    "loadError": "Failed to load employees",
+    "retry": "Retry",
+    "close": "Close"
+  }
+}

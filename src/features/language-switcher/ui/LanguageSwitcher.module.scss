@@ -1,0 +1,64 @@
+.trigger {
+  color: var(--color-text-muted);
+  text-transform: none;
+  grid-template-columns: 30px minmax(0, 1fr);
+  justify-content: start;
+  justify-items: start;
+  gap: 16px;
+  padding: 16px;
+  display: grid;
+  border-radius: 0 200px 200px 0;
+
+  &:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.triggerCollapsed {
+  grid-template-columns: 30px minmax(0, 0fr);
+  column-gap: 0;
+  padding-inline: 15px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--color-background-badge);
+  color: var(--color-text-badge);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.label {
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity var(--transition-fast);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.labelHidden {
+  opacity: 0;
+  width: 0;
+}
+
+@media (max-width: 768px) {
+  .trigger {
+    flex: 1;
+    justify-content: center;
+    height: 64px;
+    padding: 0;
+    display: flex;
+    background-color: var(--color-background);
+    border-radius: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

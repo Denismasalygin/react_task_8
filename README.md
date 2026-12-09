@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Запуск модуля аутентификации
 
-## Getting Started
+Инструкция по локальному запуску Frontend и Backend проекта `react_task_8`.
 
-First, run the development server:
+## 1. Клонирование репозитория
+
+Откройте терминал и выполните:
+
+```bash
+git clone <URL_РЕПОЗИТОРИЯ>
+cd react_task_8
+git switch feature/auth
+```
+
+## 2. Установка зависимостей Frontend
+
+Перейдите в корневую директорию проекта и установите зависимости:
+
+```bash
+npm install
+```
+
+## 3. Настройка Frontend
+
+В корне проекта создайте файл `.env.local` и добавьте:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001/api/auth
+```
+
+## 4. Установка зависимостей Backend
+
+Перейдите в директорию `backend`:
+
+```bash
+cd backend
+npm install
+```
+
+## 5. Настройка Backend
+
+В директории `backend` создайте файл `.env` со следующим содержимым:
+
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="your-secret-key"
+```
+
+Замените `your-secret-key` на собственный секретный ключ.
+
+## 6. Подготовка базы данных
+
+Находясь в директории `backend`, выполните команды:
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+Эти команды сгенерируют Prisma Client и синхронизируют структуру базы данных со схемой Prisma.
+
+## 7. Запуск Backend
+
+В директории `backend` выполните:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Важно:** не закрывайте этот терминал — Backend должен продолжать работать.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 8. Запуск Frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Откройте второй терминал, вернитесь в корневую директорию проекта и выполните:
 
-## Learn More
+```bash
+cd ..
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 9. Открытие приложения
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+После успешного запуска откройте приложение в браузере:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Frontend:** http://localhost:3000
 
-## Deploy on Vercel
+Для однократного запуска всех тестов Vitest выполните:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run test:run
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Тесты проверяют работу компонентов и логики приложения, в том числе переключение языка и темы, сохранение выбранной темы и вспомогательные функции управления темой.
+
+### Сквозные тесты (E2E)
+
+Для запуска E2E-тестов выполните:
+
+```bash
+npm run test:e2e
+```
+
+Тесты проверяют основные пользовательские сценарии: отображение страницы сотрудников, переходы между разделами боковой панели и мобильную навигацию с помощью жестов.
+
+В конфигурации Playwright используется установленный в системе Google Chrome (`channel: "chrome"`). Перед запуском E2E-тестов убедитесь, что браузер установлен. Если локальный сервер уже запущен, конфигурация может использовать его повторно; иначе Playwright запускает сервер разработки автоматически.
+
+## Структура проекта
+
+Исходный код организован по принципам Feature-Sliced Design (FSD):
+
+```text
+src/
+├── app/          # Маршруты Next.js, layout и провайдеры приложения
+├── features/     # Пользовательские функции, например переключение языка и темы
+├── widgets/      # Крупные блоки интерфейса, включая Sidebar и SwipeNavigation
+├── shared/       # Общие UI-компоненты, утилиты и переиспользуемый код
+└── i18n/         # Конфигурация локалей и локализованная навигация
+
+tests/
+└── e2e/          # E2E-тесты Playwright
+```
+
+Модульные и компонентные тесты размещаются рядом с соответствующими функциями и компонентами.
+
+## Работа с темой
+
+Выбранная тема сохраняется в `localStorage` под ключом `app-theme`. Скрипт ранней инициализации применяет сохранённую тему к HTML-документу до гидратации React, чтобы уменьшить вероятность кратковременного отображения темы по умолчанию. После запуска приложения Zustand синхронизирует своё состояние с темой, установленной в документе, и сохранённым предпочтением.
+
+При переключении темы приложение обновляет атрибут `data-theme`, состояние Zustand и сохранённое значение в `localStorage`.
+
+## Локализация
+
+Переводы хранятся отдельно для каждой локали. Поддерживаемые языки и настройки маршрутизации определены в `src/i18n`. Для внутренних переходов используются локализованные средства навигации `next-intl`, которые учитывают текущую локаль.
