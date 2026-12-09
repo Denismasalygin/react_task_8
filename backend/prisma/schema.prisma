@@ -13,20 +13,20 @@ generator client {
 // ------------------------------------
 
 model User {
-  id            String      @id @default(uuid())
-  email         String      @unique
+  id            String   @id @default(uuid())
+  email         String   @unique
   password_hash String
-  role          String      @default("Employee")
-  created_at    DateTime    @default(now())
+  role          String   @default("Employee")
+  created_at    DateTime @default(now())
 
   department_id String?
   department    Department? @relation(fields: [department_id], references: [id], onDelete: SetNull)
 
-  position_id   String?
-  position      Position?   @relation(fields: [position_id], references: [id], onDelete: SetNull)
+  position_id String?
+  position    Position? @relation(fields: [position_id], references: [id], onDelete: SetNull)
 
-  profile       Profile?
-  cvs           Cv[]
+  profile Profile?
+  cvs     Cv[]
 
   refresh_tokens        RefreshToken[]
   password_reset_tokens PasswordResetToken[]
@@ -35,16 +35,16 @@ model User {
 }
 
 model Profile {
-  id         String   @id @default(uuid())
+  id         String  @id @default(uuid())
   first_name String
   last_name  String
   avatar     String?
 
-  user_id    String   @unique
-  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id String @unique
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
-  skills     ProfileSkill[]
-  languages  ProfileLanguage[]
+  skills    ProfileSkill[]
+  languages ProfileLanguage[]
 
   @@map("profiles")
 }
@@ -54,7 +54,7 @@ model Department {
   name       String   @unique
   created_at DateTime @default(now())
 
-  users      User[]
+  users User[]
 
   @@map("departments")
 }
@@ -64,21 +64,21 @@ model Position {
   name       String   @unique
   created_at DateTime @default(now())
 
-  users      User[]
+  users User[]
 
   @@map("positions")
 }
 
 model SkillCategory {
-  id        String          @id @default(uuid())
-  name      String          @unique
-  order     Int             @default(0)
+  id    String @id @default(uuid())
+  name  String @unique
+  order Int    @default(0)
 
   parent_id String?
   parent    SkillCategory?  @relation("CategoryToCategory", fields: [parent_id], references: [id], onDelete: SetNull)
   children  SkillCategory[] @relation("CategoryToCategory")
 
-  skills    Skill[]
+  skills Skill[]
 
   @@map("skill_categories")
 }
@@ -89,6 +89,9 @@ model Skill {
   category_id String
   category    SkillCategory @relation(fields: [category_id], references: [id], onDelete: Cascade)
 
+  profile_skills ProfileSkill[]
+  cv_skills      CvSkill[]
+
   @@map("skills")
 }
 
@@ -98,11 +101,14 @@ model Language {
   native_name String
   iso2        String @unique
 
+  profile_languages ProfileLanguage[]
+  cv_languages      CvLanguage[]
+
   @@map("languages")
 }
 
 model Project {
-  id            String      @id @default(uuid())
+  id            String    @id @default(uuid())
   name          String
   internal_name String
   domain        String
@@ -110,7 +116,7 @@ model Project {
   end_date      DateTime?
   description   String
 
-  cv_projects   CvProject[]
+  cv_projects CvProject[]
 
   @@map("projects")
 }
@@ -122,12 +128,12 @@ model Cv {
   description String?
   created_at  DateTime @default(now())
 
-  user_id     String
-  user        User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
-  skills      CvSkill[]
-  languages   CvLanguage[]
-  projects    CvProject[]
+  skills    CvSkill[]
+  languages CvLanguage[]
+  projects  CvProject[]
 
   @@map("cvs")
 }
@@ -137,53 +143,59 @@ model Cv {
 // ------------------------------------
 
 model ProfileSkill {
-  id         String   @id @default(uuid())
-  name       String
-  categoryId String
-  mastery    String   @default("Novice") // Novice, Advanced, Competent, Expert, Master
+  id      String @id @default(uuid())
+  mastery String @default("Novice")
+
+  skill_id String
+  skill    Skill  @relation(fields: [skill_id], references: [id], onDelete: Cascade)
 
   profile_id String
-  profile    Profile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+  profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
   @@map("profile_skills")
 }
 
 model ProfileLanguage {
   id          String   @id @default(uuid())
-  name        String
-  proficiency String   @default("A1") // A1, A2, B1, B2, C1, C2, Native
+  proficiency String   @default("A1")
 
-  profile_id  String
-  profile     Profile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+  language_id String
+  language    Language @relation(fields: [language_id], references: [id], onDelete: Cascade)
+
+  profile_id String
+  profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
   @@map("profile_languages")
 }
 
 model CvSkill {
-  id         String   @id @default(uuid())
-  name       String
-  categoryId String
-  mastery    String?
+  id      String  @id @default(uuid())
+  mastery String?
 
-  cv_id      String
-  cv         Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)
+  skill_id String
+  skill    Skill  @relation(fields: [skill_id], references: [id], onDelete: Cascade)
+
+  cv_id String
+  cv    Cv     @relation(fields: [cv_id], references: [id], onDelete: Cascade)
 
   @@map("cv_skills")
 }
 
 model CvLanguage {
-  id          String   @id @default(uuid())
-  name        String
+  id          String @id @default(uuid())
   proficiency String
 
-  cv_id       String
-  cv          Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)
+  language_id String
+  language    Language @relation(fields: [language_id], references: [id], onDelete: Cascade)
+
+  cv_id String
+  cv    Cv     @relation(fields: [cv_id], references: [id], onDelete: Cascade)
 
   @@map("cv_languages")
 }
 
 model CvProject {
-  id            String   @id @default(uuid())
+  id            String    @id @default(uuid())
   name          String
   internal_name String
   description   String
@@ -191,11 +203,11 @@ model CvProject {
   start_date    DateTime
   end_date      DateTime?
 
-  cv_id         String
-  cv            Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)
+  cv_id String
+  cv    Cv     @relation(fields: [cv_id], references: [id], onDelete: Cascade)
 
-  project_id    String
-  project       Project  @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  project_id String
+  project    Project @relation(fields: [project_id], references: [id], onDelete: Cascade)
 
   @@map("cv_projects")
 }
@@ -209,7 +221,7 @@ model RefreshToken {
   created_at DateTime @default(now())
 
   user_id String
-  user    User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
   @@index([family_id])
@@ -224,7 +236,7 @@ model PasswordResetToken {
   created_at DateTime  @default(now())
 
   user_id String
-  user    User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
   @@map("password_reset_tokens")

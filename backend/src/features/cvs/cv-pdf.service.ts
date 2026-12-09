@@ -113,7 +113,7 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
     addSection("Skills");
 
     for (const skill of cv.skills) {
-      addText(`${skill.name} — ${skill.mastery || "Not specified"}`);
+      addText(`${skill.skill.name} — ${skill.mastery || "Not specified"}`);
     }
   }
 
@@ -121,7 +121,7 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
     addSection("Languages");
 
     for (const language of cv.languages) {
-      addText(`${language.name} — ${language.proficiency}`);
+      addText(`${language.language.name} — ${language.proficiency}`);
     }
   }
 

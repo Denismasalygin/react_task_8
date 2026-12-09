@@ -1,9 +1,22 @@
 import { prisma } from "../../lib/prisma";
 
+const profileInclude = {
+  skills: {
+    include: {
+      skill: true,
+    },
+  },
+  languages: {
+    include: {
+      language: true,
+    },
+  },
+};
+
 export const addProfileLanguage = async (
   userId: string,
   data: {
-    name: string;
+    languageId: string;
     proficiency?: string;
   },
 ) => {
@@ -18,7 +31,7 @@ export const addProfileLanguage = async (
 
   await prisma.profileLanguage.create({
     data: {
-      name: data.name,
+      language_id: data.languageId,
       proficiency: data.proficiency ?? "A1",
       profile_id: profile.id,
     },
@@ -26,18 +39,15 @@ export const addProfileLanguage = async (
 
   return prisma.profile.findUnique({
     where: { id: profile.id },
-    include: {
-      skills: true,
-      languages: true,
-    },
+    include: profileInclude,
   });
 };
 
 export const updateProfileLanguage = async (
   userId: string,
-  languageId: string,
+  profileLanguageId: string,
   data: {
-    name?: string;
+    languageId?: string;
     proficiency?: string;
   },
 ) => {
@@ -52,7 +62,7 @@ export const updateProfileLanguage = async (
 
   const language = await prisma.profileLanguage.findFirst({
     where: {
-      id: languageId,
+      id: profileLanguageId,
       profile_id: profile.id,
     },
   });
@@ -62,20 +72,26 @@ export const updateProfileLanguage = async (
   }
 
   await prisma.profileLanguage.update({
-    where: { id: languageId },
-    data,
+    where: { id: profileLanguageId },
+    data: {
+      ...(data.languageId !== undefined && {
+        language: {
+          connect: { id: data.languageId },
+        },
+      }),
+      ...(data.proficiency !== undefined && {
+        proficiency: data.proficiency,
+      }),
+    },
   });
 
   return prisma.profile.findUnique({
     where: { id: profile.id },
-    include: {
-      skills: true,
-      languages: true,
-    },
+    include: profileInclude,
   });
 };
 
-export const deleteProfileLanguage = async (userId: string, languageId: string) => {
+export const deleteProfileLanguage = async (userId: string, profileLanguageId: string) => {
   const profile = await prisma.profile.findUnique({
     where: { user_id: userId },
     select: { id: true },
@@ -87,7 +103,7 @@ export const deleteProfileLanguage = async (userId: string, languageId: string) 
 
   const language = await prisma.profileLanguage.findFirst({
     where: {
-      id: languageId,
+      id: profileLanguageId,
       profile_id: profile.id,
     },
   });
@@ -97,14 +113,11 @@ export const deleteProfileLanguage = async (userId: string, languageId: string) 
   }
 
   await prisma.profileLanguage.delete({
-    where: { id: languageId },
+    where: { id: profileLanguageId },
   });
 
   return prisma.profile.findUnique({
     where: { id: profile.id },
-    include: {
-      skills: true,
-      languages: true,
-    },
+    include: profileInclude,
   });
 };

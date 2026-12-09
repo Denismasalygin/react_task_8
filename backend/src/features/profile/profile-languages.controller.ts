@@ -9,10 +9,10 @@ const proficiencyLevels = ["A1", "A2", "B1", "B2", "C1", "C2", "Native"];
 
 export const addProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const { name, proficiency } = req.body;
+    const { languageId, proficiency } = req.body;
 
-    if (typeof name !== "string" || !name.trim()) {
-      res.status(400).json({ message: "Language name is required" });
+    if (typeof languageId !== "string" || !languageId.trim()) {
+      res.status(400).json({ message: "Language is required" });
       return;
     }
 
@@ -22,7 +22,7 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
     }
 
     const profile = await addProfileLanguage(req.userId!, {
-      name: name.trim(),
+      languageId: languageId.trim(),
       proficiency,
     });
 
@@ -33,6 +33,11 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
       return;
     }
 
+    if (error instanceof Error && error.message === "LANGUAGE_NOT_FOUND") {
+      res.status(404).json({ message: "Language not found" });
+      return;
+    }
+
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }
@@ -40,18 +45,18 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
 
 export const updateProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const { name, proficiency } = req.body;
-    const languageId = Array.isArray(req.params.languageId)
+    const { languageId, proficiency } = req.body;
+    const profileLanguageId = Array.isArray(req.params.languageId)
       ? req.params.languageId[0]
       : req.params.languageId;
 
-    if (name === undefined && proficiency === undefined) {
+    if (languageId === undefined && proficiency === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
     }
 
-    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
-      res.status(400).json({ message: "Invalid language name" });
+    if (languageId !== undefined && (typeof languageId !== "string" || !languageId.trim())) {
+      res.status(400).json({ message: "Invalid language" });
       return;
     }
 
@@ -60,8 +65,8 @@ export const updateProfileLanguageController = async (req: Request, res: Respons
       return;
     }
 
-    const profile = await updateProfileLanguage(req.userId!, languageId, {
-      ...(name !== undefined && { name: name.trim() }),
+    const profile = await updateProfileLanguage(req.userId!, profileLanguageId, {
+      ...(languageId !== undefined && { languageId: languageId.trim() }),
       ...(proficiency !== undefined && { proficiency }),
     });
 
@@ -84,11 +89,11 @@ export const updateProfileLanguageController = async (req: Request, res: Respons
 
 export const deleteProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const languageId = Array.isArray(req.params.languageId)
+    const profileLanguageId = Array.isArray(req.params.languageId)
       ? req.params.languageId[0]
       : req.params.languageId;
 
-    const profile = await deleteProfileLanguage(req.userId!, languageId);
+    const profile = await deleteProfileLanguage(req.userId!, profileLanguageId);
 
     res.status(200).json({ profile });
   } catch (error) {

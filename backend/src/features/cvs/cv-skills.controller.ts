@@ -8,28 +8,24 @@ const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0
 export const addCvSkillController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const { name, categoryId, mastery } = req.body;
+    const { skillId, mastery } = req.body;
 
-    if (
-      typeof name !== "string" ||
-      !name.trim() ||
-      typeof categoryId !== "string" ||
-      !categoryId.trim()
-    ) {
-      res.status(400).json({
-        message: "Skill name and category are required",
-      });
+    if (typeof skillId !== "string" || !skillId.trim()) {
+      res.status(400).json({ message: "Skill is required" });
       return;
     }
 
-    if (mastery !== undefined && mastery !== null && !masteryLevels.includes(mastery)) {
+    if (
+      mastery !== undefined &&
+      mastery !== null &&
+      (typeof mastery !== "string" || !masteryLevels.includes(mastery))
+    ) {
       res.status(400).json({ message: "Invalid mastery level" });
       return;
     }
 
     const cv = await addCvSkill(req.userId!, cvId, {
-      name: name.trim(),
-      categoryId,
+      skillId: skillId.trim(),
       mastery,
     });
 
@@ -37,6 +33,11 @@ export const addCvSkillController = async (req: Request, res: Response) => {
   } catch (error) {
     if (error instanceof Error && error.message === "CV_NOT_FOUND") {
       res.status(404).json({ message: "CV not found" });
+      return;
+    }
+
+    if (error instanceof Error && error.message === "SKILL_NOT_FOUND") {
+      res.status(404).json({ message: "Skill not found" });
       return;
     }
 
@@ -48,37 +49,30 @@ export const addCvSkillController = async (req: Request, res: Response) => {
 export const updateCvSkillController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const skillId = getParamId(req.params.skillId);
-    const { name, categoryId, mastery } = req.body;
+    const cvSkillId = getParamId(req.params.skillId);
+    const { skillId, mastery } = req.body;
 
-    if (name === undefined && categoryId === undefined && mastery === undefined) {
+    if (skillId === undefined && mastery === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
     }
 
-    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
-      res.status(400).json({ message: "Invalid skill name" });
+    if (skillId !== undefined && (typeof skillId !== "string" || !skillId.trim())) {
+      res.status(400).json({ message: "Invalid skill" });
       return;
     }
 
-    if (categoryId !== undefined && (typeof categoryId !== "string" || !categoryId.trim())) {
-      res.status(400).json({ message: "Invalid category" });
-      return;
-    }
-
-    if (mastery !== undefined && mastery !== null && !masteryLevels.includes(mastery)) {
+    if (
+      mastery !== undefined &&
+      mastery !== null &&
+      (typeof mastery !== "string" || !masteryLevels.includes(mastery))
+    ) {
       res.status(400).json({ message: "Invalid mastery level" });
       return;
     }
 
-    if (mastery !== undefined && mastery !== null && typeof mastery !== "string") {
-      res.status(400).json({ message: "Invalid mastery level" });
-      return;
-    }
-
-    const cv = await updateCvSkill(req.userId!, cvId, skillId, {
-      ...(name !== undefined && { name: name.trim() }),
-      ...(categoryId !== undefined && { categoryId }),
+    const cv = await updateCvSkill(req.userId!, cvId, cvSkillId, {
+      ...(skillId !== undefined && { skillId: skillId.trim() }),
       ...(mastery !== undefined && { mastery }),
     });
 
@@ -102,9 +96,9 @@ export const updateCvSkillController = async (req: Request, res: Response) => {
 export const deleteCvSkillController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const skillId = getParamId(req.params.skillId);
+    const cvSkillId = getParamId(req.params.skillId);
 
-    const cv = await deleteCvSkill(req.userId!, cvId, skillId);
+    const cv = await deleteCvSkill(req.userId!, cvId, cvSkillId);
 
     res.status(200).json({ cv });
   } catch (error) {

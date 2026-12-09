@@ -3,8 +3,7 @@ import { prisma } from "../../lib/prisma";
 export const addProfileSkill = async (
   userId: string,
   data: {
-    name: string;
-    categoryId: string;
+    skillId: string;
     mastery?: string;
   },
 ) => {
@@ -19,8 +18,7 @@ export const addProfileSkill = async (
 
   await prisma.profileSkill.create({
     data: {
-      name: data.name,
-      categoryId: data.categoryId,
+      skill_id: data.skillId,
       mastery: data.mastery ?? "Novice",
       profile_id: profile.id,
     },
@@ -29,8 +27,12 @@ export const addProfileSkill = async (
   return prisma.profile.findUnique({
     where: { id: profile.id },
     include: {
-      skills: true,
-      languages: true,
+      skills: {
+        include: { skill: true },
+      },
+      languages: {
+        include: { language: true },
+      },
     },
   });
 };
@@ -39,8 +41,7 @@ export const updateProfileSkill = async (
   userId: string,
   skillId: string,
   data: {
-    name?: string;
-    categoryId?: string;
+    skillId?: string;
     mastery?: string;
   },
 ) => {
@@ -66,14 +67,23 @@ export const updateProfileSkill = async (
 
   await prisma.profileSkill.update({
     where: { id: skillId },
-    data,
+    data: {
+      ...(data.skillId !== undefined && {
+        skill: { connect: { id: data.skillId } },
+      }),
+      ...(data.mastery !== undefined && { mastery: data.mastery }),
+    },
   });
 
   return prisma.profile.findUnique({
     where: { id: profile.id },
     include: {
-      skills: true,
-      languages: true,
+      skills: {
+        include: { skill: true },
+      },
+      languages: {
+        include: { language: true },
+      },
     },
   });
 };
@@ -106,8 +116,12 @@ export const deleteProfileSkill = async (userId: string, skillId: string) => {
   return prisma.profile.findUnique({
     where: { id: profile.id },
     include: {
-      skills: true,
-      languages: true,
+      skills: {
+        include: { skill: true },
+      },
+      languages: {
+        include: { language: true },
+      },
     },
   });
 };

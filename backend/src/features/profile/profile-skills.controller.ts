@@ -3,17 +3,10 @@ import { addProfileSkill, deleteProfileSkill, updateProfileSkill } from "./profi
 
 export const addProfileSkillController = async (req: Request, res: Response) => {
   try {
-    const { name, categoryId, mastery } = req.body;
+    const { skillId, mastery } = req.body;
 
-    if (
-      typeof name !== "string" ||
-      !name.trim() ||
-      typeof categoryId !== "string" ||
-      !categoryId.trim()
-    ) {
-      res.status(400).json({
-        message: "Skill name and category are required",
-      });
+    if (typeof skillId !== "string" || !skillId.trim()) {
+      res.status(400).json({ message: "Skill is required" });
       return;
     }
 
@@ -23,8 +16,7 @@ export const addProfileSkillController = async (req: Request, res: Response) => 
     }
 
     const profile = await addProfileSkill(req.userId!, {
-      name: name.trim(),
-      categoryId,
+      skillId: skillId.trim(),
       mastery,
     });
 
@@ -35,6 +27,11 @@ export const addProfileSkillController = async (req: Request, res: Response) => 
       return;
     }
 
+    if (error instanceof Error && error.message === "SKILL_NOT_FOUND") {
+      res.status(404).json({ message: "Skill not found" });
+      return;
+    }
+
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }
@@ -42,21 +39,18 @@ export const addProfileSkillController = async (req: Request, res: Response) => 
 
 export const updateProfileSkillController = async (req: Request, res: Response) => {
   try {
-    const { name, categoryId, mastery } = req.body;
-    const skillId = Array.isArray(req.params.skillId) ? req.params.skillId[0] : req.params.skillId;
+    const { skillId, mastery } = req.body;
+    const profileSkillId = Array.isArray(req.params.skillId)
+      ? req.params.skillId[0]
+      : req.params.skillId;
 
-    if (name === undefined && categoryId === undefined && mastery === undefined) {
+    if (skillId === undefined && mastery === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
     }
 
-    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
-      res.status(400).json({ message: "Invalid skill name" });
-      return;
-    }
-
-    if (categoryId !== undefined && (typeof categoryId !== "string" || !categoryId.trim())) {
-      res.status(400).json({ message: "Invalid category" });
+    if (skillId !== undefined && (typeof skillId !== "string" || !skillId.trim())) {
+      res.status(400).json({ message: "Invalid skill" });
       return;
     }
 
@@ -65,9 +59,8 @@ export const updateProfileSkillController = async (req: Request, res: Response) 
       return;
     }
 
-    const profile = await updateProfileSkill(req.userId!, skillId, {
-      ...(name !== undefined && { name: name.trim() }),
-      ...(categoryId !== undefined && { categoryId }),
+    const profile = await updateProfileSkill(req.userId!, profileSkillId, {
+      ...(skillId !== undefined && { skillId: skillId.trim() }),
       ...(mastery !== undefined && { mastery }),
     });
 
@@ -90,9 +83,11 @@ export const updateProfileSkillController = async (req: Request, res: Response) 
 
 export const deleteProfileSkillController = async (req: Request, res: Response) => {
   try {
-    const skillId = Array.isArray(req.params.skillId) ? req.params.skillId[0] : req.params.skillId;
+    const profileSkillId = Array.isArray(req.params.skillId)
+      ? req.params.skillId[0]
+      : req.params.skillId;
 
-    const profile = await deleteProfileSkill(req.userId!, skillId);
+    const profile = await deleteProfileSkill(req.userId!, profileSkillId);
 
     res.status(200).json({ profile });
   } catch (error) {

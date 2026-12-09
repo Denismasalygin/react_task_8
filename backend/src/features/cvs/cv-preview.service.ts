@@ -7,8 +7,16 @@ export const getCvPreview = async (userId: string, cvId: string) => {
       user_id: userId,
     },
     include: {
-      skills: true,
-      languages: true,
+      skills: {
+        include: {
+          skill: true,
+        },
+      },
+      languages: {
+        include: {
+          language: true,
+        },
+      },
       projects: true,
       user: {
         select: {
