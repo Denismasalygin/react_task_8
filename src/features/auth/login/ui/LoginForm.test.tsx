@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 
 import { login } from "@/features/auth/api/login.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
@@ -8,20 +9,20 @@ import { useRouter } from "next/navigation";
 
 import { LoginForm } from "./LoginForm";
 
-jest.mock("next/navigation", () => ({
-  useRouter: jest.fn(),
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
 }));
 
-jest.mock("@/features/auth/api/login.api", () => ({
-  login: jest.fn(),
+vi.mock("@/features/auth/api/login.api", () => ({
+  login: vi.fn(),
 }));
 
-jest.mock("@/features/auth/model/auth.store", () => ({
-  useAuthStore: jest.fn(),
+vi.mock("@/features/auth/model/auth.store", () => ({
+  useAuthStore: vi.fn(),
 }));
 
-const mockReplace = jest.fn();
-const mockSetUser = jest.fn();
+const mockReplace = vi.fn();
+const mockSetUser = vi.fn();
 
 const mockUser = {
   id: "1",
@@ -29,13 +30,13 @@ const mockUser = {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 
-  (useRouter as jest.Mock).mockReturnValue({
+  (useRouter as unknown as Mock).mockReturnValue({
     replace: mockReplace,
   });
 
-  (useAuthStore as unknown as jest.Mock).mockImplementation((selector) =>
+  (useAuthStore as unknown as Mock).mockImplementation((selector) =>
     selector({
       setUser: mockSetUser,
       isAuthenticated: false,
@@ -87,7 +88,7 @@ describe("LoginForm", () => {
   it("logs in successfully and redirects to home page", async () => {
     const user = userEvent.setup();
 
-    (login as jest.Mock).mockResolvedValue({
+    (login as unknown as Mock).mockResolvedValue({
       user: mockUser,
     });
 
@@ -112,7 +113,7 @@ describe("LoginForm", () => {
   it("shows error when credentials are invalid", async () => {
     const user = userEvent.setup();
 
-    (login as jest.Mock).mockRejectedValue(new AuthApiError("INVALID_CREDENTIALS"));
+    (login as unknown as Mock).mockRejectedValue(new AuthApiError("INVALID_CREDENTIALS"));
 
     render(<LoginForm />);
 
@@ -127,7 +128,7 @@ describe("LoginForm", () => {
   it("shows error when user is not found", async () => {
     const user = userEvent.setup();
 
-    (login as jest.Mock).mockRejectedValue(new AuthApiError("USER_NOT_FOUND"));
+    (login as unknown as Mock).mockRejectedValue(new AuthApiError("USER_NOT_FOUND"));
 
     render(<LoginForm />);
 

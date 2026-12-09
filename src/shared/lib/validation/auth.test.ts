@@ -1,5 +1,6 @@
 import { signupSchema } from "./signup";
 import { loginSchema } from "./login";
+import { describe, expect, it } from "vitest";
 
 describe("loginSchema", () => {
   it("accepts valid credentials", () => {

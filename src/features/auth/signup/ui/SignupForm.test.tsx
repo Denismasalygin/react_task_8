@@ -1,27 +1,28 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useRouter } from "next/navigation";
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 
+import { useRouter } from "next/navigation";
 import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
 import { SignupForm } from "./SignupForm";
 
-jest.mock("next/navigation", () => ({
-  useRouter: jest.fn(),
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
 }));
 
-jest.mock("@/features/auth/api/signup.api", () => ({
-  signup: jest.fn(),
+vi.mock("@/features/auth/api/signup.api", () => ({
+  signup: vi.fn(),
 }));
 
-jest.mock("@/features/auth/model/auth.store", () => ({
-  useAuthStore: jest.fn(),
+vi.mock("@/features/auth/model/auth.store", () => ({
+  useAuthStore: vi.fn(),
 }));
 
-const mockReplace = jest.fn();
-const mockSetUser = jest.fn();
+const mockReplace = vi.fn();
+const mockSetUser = vi.fn();
 
 const mockUser = {
   id: "1",
@@ -29,13 +30,13 @@ const mockUser = {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 
-  (useRouter as jest.Mock).mockReturnValue({
+  (useRouter as unknown as Mock).mockReturnValue({
     replace: mockReplace,
   });
 
-  (useAuthStore as unknown as jest.Mock).mockImplementation((selector) =>
+  (useAuthStore as unknown as Mock).mockImplementation((selector) =>
     selector({
       setUser: mockSetUser,
       isAuthenticated: false,
@@ -104,7 +105,7 @@ describe("SignupForm", () => {
   it("registers successfully and redirects to home page", async () => {
     const user = userEvent.setup();
 
-    (signup as jest.Mock).mockResolvedValue({
+    (signup as unknown as Mock).mockResolvedValue({
       user: mockUser,
     });
 
@@ -129,7 +130,7 @@ describe("SignupForm", () => {
   it("shows error when email is already used", async () => {
     const user = userEvent.setup();
 
-    (signup as jest.Mock).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
+    (signup as unknown as Mock).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
 
     render(<SignupForm />);
 

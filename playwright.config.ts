@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./tests/e2e",
   fullyParallel: false,
   reporter: "list",
 
@@ -9,6 +9,7 @@ export default defineConfig({
     baseURL: "http://localhost:3000",
     ...devices["Desktop Chrome"],
     headless: true,
+    trace: "on-first-retry",
   },
 
   webServer: [

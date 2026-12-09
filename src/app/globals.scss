@@ -1,21 +1,50 @@
 :root {
+  color-scheme: light;
+
   /* Base colors */
   --background: #ffffff;
   --foreground: #171717;
   --auth-field-background: #ffffff;
 
+  /* Text */
+  --color-text-primary: #171717;
+  --color-text-secondary: #444444;
+  --color-text-muted: rgba(0, 0, 0, 0.54);
+  --color-text-badge: #333333;
+  --text-secondary: #767676;
+
+  /* Background */
+  --color-background: #ffffff;
+  --color-background-hover: #f2f2f2;
+  --color-background-badge: #f2f2f2;
+  --color-background-accent: #eaf3ff;
+
+  /* Borders */
+  --color-border: #e5e5e5;
+  --color-border-hover: #bdbdbd;
+  --color-border-tabs: #e0e0e0;
+
+  /* Accent and links */
+  --color-accent: #1976d2;
+  --color-accent-hover: #b71c1c;
   --color-link: #c62828;
   --color-link-hover: #b71c1c;
-  --color-text-primary: #222222;
-  --color-text-secondary: #757575;
-  --text-secondary: #767676;
+  --color-error: #c62828;
+  --color-danger: #b03a3e;
+  --color-danger-hover: #922f33;
+  --color-action: #2563eb;
+  --color-action-hover: #1d4ed8;
+  --color-on-action: #ffffff;
+  --color-focus: #93c5fd;
+
+  /* Navigation */
+  --color-text-active: #2e2e2e;
+  --color-background-hover-subtle: rgba(0, 0, 0, 0.06);
+  --color-background-active: rgba(0, 0, 0, 0.1);
+
+  /* Other colors */
   --color-white: #ffffff;
   --color-transparent: transparent;
-  --color-accent: #c62828;
-  --color-error: #c62828;
-  --color-accent-hover: #b71c1c;
-  --color-border: #dcdcdc;
-  --color-border-hover: #bdbdbd;
   --color-primary-shadow: rgba(198, 40, 40, 0.25);
 
   --color-level-beginner: #3986d7;
@@ -23,19 +52,16 @@
   --color-level-advanced: #d6a51c;
   --color-level-native: #b03a3e;
 
-  --color-border-tabs: #e0e0e0;
-
   --color-skill-novice: #4caf50;
   --color-skill-advanced: #2196f3;
   --color-skill-competent: #e8b830;
   --color-skill-expert: #ed8b25;
   --color-skill-master: #b03a3e;
 
-  --color-danger: #b03a3e;
-  --color-danger-hover: #922f33;
-
   /* Typography */
-  --font-family-base: var(--font-roboto), Arial, sans-serif;
+  --font-family-base: var(--font-family-roboto), Arial, sans-serif;
+  --font-family-roboto: "Roboto", sans-serif;
+
   --font-size-tab: 17px;
   --font-size-language: 14px;
   --font-size-proficiency: 14px;
@@ -51,7 +77,12 @@
   --font-size-caption: 12px;
   --font-size-title: 32px;
   --font-size-title-mobile: 26px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-collapse-button: 30px;
 
+  --font-weight-small: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -59,9 +90,11 @@
   --line-height-button: 24.5px;
   --letter-spacing-button: 0.4px;
   --letter-spacing-button-wide: 0.6px;
+  --font-letter-spacing-sidebar: 0.15px;
 
   /* Shadows */
   --shadow-auth-button: 0 3px 6px rgba(198, 40, 40, 0.25);
+  --shadow-sidebar: 0 -2px 12px #0000000d;
 
   /* Transitions */
   --transition-all: all 0.2s ease;
@@ -72,23 +105,56 @@
   --transition-auth-tab: color 0.2s ease, border-color 0.2s ease;
   --transition-auth-button: background-color 0.2s ease, transform 0.2s ease;
   --transition-auth-link: color 0.2s ease;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #353535;
+  --foreground: #f5f5f5;
+  --auth-field-background: #2a2a2a;
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #ffffffb2;
+  --color-text-muted: rgba(255, 255, 255, 0.7);
+  --color-text-badge: #f5f5f5;
+  --text-secondary: #ffffffb2;
+
+  --color-background: #353535;
+  --color-background-hover: #2a2a2a;
+  --color-background-badge: #4e4d4d;
+  --color-background-accent: #17324d;
+
+  --color-border: #424242;
+  --color-border-hover: #666666;
+  --color-border-tabs: #424242;
+
+  --color-accent: #90caf9;
+
+  --color-text-active: #ffffff;
+  --color-background-hover-subtle: rgba(255, 255, 255, 0.08);
+  --color-background-active: rgba(255, 255, 255, 0.16);
+
+  --color-action: #60a5fa;
+  --color-action-hover: #3b82f6;
+  --color-focus: #93c5fd;
+
+  --shadow-sidebar: 0 -2px 12px rgba(0, 0, 0, 0.28);
 }
 
 html,
 body {
+  width: 100%;
   min-height: 100%;
-  max-width: 100%;
-}
-
-html {
-  color-scheme: light;
+  margin: 0;
 }
 
 body {
   min-height: 100vh;
-  margin: 0;
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--color-text-primary);
+  background: var(--color-background);
   font-family: var(--font-family-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
