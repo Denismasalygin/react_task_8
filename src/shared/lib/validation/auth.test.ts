@@ -1,5 +1,21 @@
-import { signupSchema } from "./signup";
-import { loginSchema } from "./login";
+import { createSignupSchema } from "./signup";
+import { createLoginSchema } from "./login";
+
+const loginMessages = {
+  emailRequired: "Email is required",
+  emailInvalid: "Invalid email",
+  passwordRequired: "Password is required",
+};
+
+const signupMessages = {
+  emailRequired: "Email is required",
+  emailInvalid: "Invalid email",
+  passwordRequired: "Password is required",
+  passwordMinLength: "Password must contain at least 8 characters",
+};
+
+const loginSchema = createLoginSchema(loginMessages);
+const signupSchema = createSignupSchema(signupMessages);
 
 describe("loginSchema", () => {
   it("accepts valid credentials", () => {

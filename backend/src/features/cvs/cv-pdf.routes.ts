@@ -4,6 +4,6 @@ import { exportCvPdfController } from "./cv-pdf.controller";
 
 const router = Router();
 
-router.get("/:cvId/pdf", exportCvPdfController);
+router.get("/:cvId", exportCvPdfController);
 
 export default router;

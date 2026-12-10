@@ -12,11 +12,11 @@ const router = Router();
 
 router.use(authMiddleware);
 
-router.use("/", cvPdfRoutes);
-router.use("/", cvPreviewRoutes);
-router.use("/", cvProjectsRoutes);
-router.use("/", cvLanguagesRoutes);
-router.use("/", cvSkillsRoutes);
-router.use("/", cvsRoutes);
+router.use("/skills", cvSkillsRoutes);
+router.use("/pdf", cvPdfRoutes);
+router.use("/preview", cvPreviewRoutes);
+router.use("/projects", cvProjectsRoutes);
+router.use("/languages", cvLanguagesRoutes);
+router.use(cvsRoutes);
 
 export default router;

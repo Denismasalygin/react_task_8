@@ -7,8 +7,8 @@ import {
 
 const router = Router();
 
-router.post("/:cvId/languages", addCvLanguageController);
-router.patch("/:cvId/languages/:languageId", updateCvLanguageController);
-router.delete("/:cvId/languages/:languageId", deleteCvLanguageController);
+router.post("/:cvId", addCvLanguageController);
+router.patch("/:cvId/:languageId", updateCvLanguageController);
+router.delete("/:cvId/:languageId", deleteCvLanguageController);
 
 export default router;
