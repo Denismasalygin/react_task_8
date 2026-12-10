@@ -1,16 +1,18 @@
 import { createSignupSchema } from "./signup";
 import { createLoginSchema } from "./login";
 
-const loginMessages = {
+const commonMessages = {
   emailRequired: "Email is required",
   emailInvalid: "Invalid email",
   passwordRequired: "Password is required",
 };
 
+const loginMessages = {
+  ...commonMessages,
+};
+
 const signupMessages = {
-  emailRequired: "Email is required",
-  emailInvalid: "Invalid email",
-  passwordRequired: "Password is required",
+  ...commonMessages,
   passwordMinLength: "Password must contain at least 8 characters",
 };
 

@@ -25,7 +25,7 @@ npm install
 В корне проекта создайте файл `.env.local` и добавьте:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:3001/api/auth
+NEXT_PUBLIC_API_URL=http://localhost:3001/auth
 ```
 
 ## 4. Установка зависимостей Backend
@@ -83,4 +83,3 @@ npm run dev
 После успешного запуска откройте приложение в браузере:
 
 **Frontend:** http://localhost:3000
-

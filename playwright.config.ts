@@ -20,7 +20,7 @@ export default defineConfig({
     },
     {
       command: "npm run dev --prefix backend",
-      url: "http://localhost:3001/api/auth/me",
+      url: "http://localhost:3001/health",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },
