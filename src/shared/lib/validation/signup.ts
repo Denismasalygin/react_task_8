@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-export const signupSchema = z.object({
-  email: z.string().min(1, "Введите email").email("Введите корректный email"),
+import type { SignupValidationMessages } from "./signup.types";
 
-  password: z
-    .string()
-    .min(1, "Введите пароль")
-    .min(8, "Пароль должен содержать минимум 8 символов"),
-});
+export const createSignupSchema = (messages: SignupValidationMessages) =>
+  z.object({
+    email: z.string().min(1, messages.emailRequired).email(messages.emailInvalid),
+
+    password: z.string().min(1, messages.passwordRequired).min(8, messages.passwordMinLength),
+  });

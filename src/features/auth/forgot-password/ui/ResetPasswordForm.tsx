@@ -1,20 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Alert, Button, Stack, TextField } from "@mui/material";
 
 import { resetPassword } from "@/features/auth/api/reset-password.api";
-import { resetPasswordSchema } from "@/shared/lib/validation/password";
+import { createResetPasswordSchema } from "@/shared/lib/validation/password";
 import authStyles from "@/features/auth/ui/AuthForm.module.css";
 import linkStyles from "@/features/auth/login/ui/LoginForm.module.css";
 
 import type { ResetPasswordFormValues } from "../model/reset-password.types";
 
 export function ResetPasswordForm() {
+  const t = useTranslations("ResetPassword");
+
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -22,6 +25,12 @@ export function ResetPasswordForm() {
 
   const [serverError, setServerError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const resetPasswordSchema = createResetPasswordSchema({
+    passwordMinLength: t("errors.passwordMinLength"),
+    confirmPasswordRequired: t("errors.confirmPasswordRequired"),
+    passwordsDoNotMatch: t("errors.passwordsDoNotMatch"),
+  });
 
   const {
     register,
@@ -37,7 +46,7 @@ export function ResetPasswordForm() {
 
   const onSubmit = async (values: ResetPasswordFormValues) => {
     if (!token) {
-      setServerError("Ссылка для сброса пароля недействительна");
+      setServerError(t("errors.invalidToken"));
       return;
     }
 
@@ -54,15 +63,15 @@ export function ResetPasswordForm() {
       setTimeout(() => {
         router.push("/auth/login");
       }, 2000);
-    } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Не удалось изменить пароль");
+    } catch {
+      setServerError(t("errors.default"));
     }
   };
 
   if (!token) {
     return (
       <Alert severity="error" className={authStyles.serverError}>
-        Ссылка для сброса пароля недействительна или отсутствует.
+        {t("errors.invalidToken")}
       </Alert>
     );
   }
@@ -82,28 +91,30 @@ export function ResetPasswordForm() {
 
       {success && (
         <Alert severity="success" className={authStyles.serverError}>
-          Пароль изменён. Выполняется переход ко входу...
+          {t("success")}
         </Alert>
       )}
 
       <TextField
         className={authStyles.field}
-        label="Новый пароль"
+        label={t("password")}
         type="password"
         autoComplete="new-password"
         {...register("password")}
         error={Boolean(errors.password)}
-        helperText={errors.password?.message}
+        helperText={errors.password?.message || " "}
+        disabled={success}
       />
 
       <TextField
         className={authStyles.field}
-        label="Повторите пароль"
+        label={t("confirmPassword")}
         type="password"
         autoComplete="new-password"
         {...register("confirmPassword")}
         error={Boolean(errors.confirmPassword)}
-        helperText={errors.confirmPassword?.message}
+        helperText={errors.confirmPassword?.message || " "}
+        disabled={success}
       />
 
       <Button
@@ -112,11 +123,11 @@ export function ResetPasswordForm() {
         className={authStyles.submitButton}
         disabled={isSubmitting || success}
       >
-        {isSubmitting ? "Сохранение..." : "Изменить пароль"}
+        {isSubmitting ? t("submitting") : t("submit")}
       </Button>
 
       <Link href="/auth/login" className={linkStyles.forgotPassword}>
-        Вернуться ко входу
+        {t("backToLogin")}
       </Link>
     </Stack>
   );

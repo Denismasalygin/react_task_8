@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { login } from "@/features/auth/api/login.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { loginTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
-import { loginSchema } from "@/shared/lib/validation/login";
+import { createLoginSchema } from "@/shared/lib/validation/login";
 import type { LoginFormValues } from "../model/login.types";
 import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
+  const t = useTranslations("Login");
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
@@ -29,6 +29,12 @@ export function LoginForm() {
       router.replace("/");
     }
   }, [isAuthChecked, isAuthenticated, router]);
+
+  const loginSchema = createLoginSchema({
+    emailRequired: t("errors.emailRequired"),
+    emailInvalid: t("errors.emailInvalid"),
+    passwordRequired: t("errors.passwordRequired"),
+  });
 
   const {
     register,
@@ -54,22 +60,22 @@ export function LoginForm() {
       if (error instanceof AuthApiError) {
         switch (error.code) {
           case "USER_NOT_FOUND":
-            setServerError(loginTexts.errors.userNotFound);
+            setServerError(t("errors.userNotFound"));
             break;
 
           case "INVALID_CREDENTIALS":
-            setServerError(loginTexts.errors.invalidCredentials);
+            setServerError(t("errors.invalidCredentials"));
             break;
 
           case "EMAIL_ALREADY_USED":
-            setServerError(loginTexts.errors.emailAlreadyUsed);
+            setServerError(t("errors.emailAlreadyUsed"));
             break;
 
           default:
-            setServerError(loginTexts.errors.default);
+            setServerError(t("errors.default"));
         }
       } else {
-        setServerError(loginTexts.errors.default);
+        setServerError(t("errors.default"));
       }
     }
   };
@@ -80,27 +86,27 @@ export function LoginForm() {
       fields={{
         email: {
           register: register("email"),
-          label: loginTexts.email,
+          label: t("email"),
           error: errors.email?.message,
         },
         password: {
           register: register("password"),
-          label: loginTexts.password,
+          label: t("password"),
           error: errors.password?.message,
         },
       }}
       texts={{
-        submit: loginTexts.submit,
-        submitting: loginTexts.submitting,
-        showPassword: loginTexts.showPassword,
-        hidePassword: loginTexts.hidePassword,
+        submit: t("submit"),
+        submitting: t("submitting"),
+        showPassword: t("showPassword"),
+        hidePassword: t("hidePassword"),
       }}
       serverError={serverError}
       isSubmitting={isSubmitting}
       passwordAutoComplete="current-password"
     >
       <Link href="/auth/forgot-password" className={styles.forgotPassword}>
-        {loginTexts.forgotPassword}
+        {t("forgotPassword")}
       </Link>
     </AuthForm>
   );

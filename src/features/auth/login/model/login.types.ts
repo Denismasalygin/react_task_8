@@ -1,4 +1,4 @@
 import type { z } from "zod";
-import { loginSchema } from "@/shared/lib/validation/login";
+import { createLoginSchema } from "@/shared/lib/validation/login";
 
-export type LoginFormValues = z.infer<typeof loginSchema>;
+export type LoginFormValues = z.infer<ReturnType<typeof createLoginSchema>>;
