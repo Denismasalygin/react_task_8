@@ -1,0 +1,83 @@
+{
+  "Login": {
+    "title": "Sign in",
+    "subtitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "invalidCredentials": "Invalid email or password",
+      "userNotFound": "User not found",
+      "emailAlreadyUsed": "This email address is already in use",
+      "serverError": "Something went wrong. Please try again later",
+      "default": "Something went wrong. Please try again later"
+    }
+  },
+  "Auth": {
+    "loginTab": "Sign in",
+    "signupTab": "Create account"
+  },
+  "Signup": {
+    "title": "Create account",
+    "subtitle": "Sign up to continue",
+    "bottomLink": "Already have an account?",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must contain at least 8 characters",
+      "emailAlreadyUsed": "This email address is already in use",
+      "default": "Something went wrong. Please try again later"
+    }
+  },
+  "ForgotPassword": {
+    "title": "Reset password",
+    "subtitle": "Enter the email address associated with your account",
+    "description": "Enter the email address you used to register.",
+    "email": "Email",
+    "submit": "Reset password",
+    "submitting": "Sending...",
+    "resetLink": "Continue to password reset",
+    "backToLogin": "Back to sign in",
+    "requestSuccess": "If an account with this email exists, a password reset link has been generated.",
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "default": "Unable to send the request. Please try again later.",
+      "requestSuccess": "If an account with this email exists, a password reset link has been generated."
+    }
+  },
+  "ResetPassword": {
+    "title": "New password",
+    "subtitle": "Create a new password for your account",
+    "loading": "Loading...",
+    "password": "New password",
+    "confirmPassword": "Confirm password",
+    "submit": "Change password",
+    "submitting": "Saving...",
+    "success": "Password changed. Redirecting to sign in...",
+    "backToLogin": "Back to sign in",
+    "errors": {
+      "passwordMinLength": "Password must contain at least 8 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "invalidToken": "The password reset link is invalid or missing",
+      "default": "Unable to change password. Please try again later."
+    }
+  }
+}
