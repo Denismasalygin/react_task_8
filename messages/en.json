@@ -78,6 +78,13 @@
       "update": "Save changes",
       "updating": "Saving...",
       "updateError": "Failed to update employee information. Please try again."
+    },
+    "deleteForm": {
+      "confirmation": "Are you sure you want to delete employee {name}?",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "deleteError": "Failed to delete employee. Please try again."
     }
   }
 }

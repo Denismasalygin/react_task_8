@@ -1,15 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-
 import type { Employee } from "@/features/employees/model/types/employee.types";
 import type { ActiveDialog } from "../../model/ActiveDialog.types";
 import type { EmployeeCreateFormProps } from "../../model/EmployeeCreateFormProps.types";
 import type { EmployeeEditFormProps } from "../../model/EmployeeEditFormProps.types";
-
+import type { EmployeeDeleteFormProps } from "../../model/EmployeeDeleteFormProps.types";
 import { EmployeeAction } from "../../model/employee-action.enum";
 import EmployeeDialog from "./EmployeeDialog";
 
-// Мокаем переводы
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => {
     const messages: Record<string, string> = {
@@ -24,7 +22,6 @@ vi.mock("next-intl", () => ({
   },
 }));
 
-// Мокаем форму создания
 vi.mock("../EmployeeCreateForm/EmployeeCreateForm", () => ({
   default: ({ onCreated, onClose }: EmployeeCreateFormProps) => (
     <div data-testid="employee-create-form">
@@ -39,7 +36,6 @@ vi.mock("../EmployeeCreateForm/EmployeeCreateForm", () => ({
   ),
 }));
 
-// Мокаем форму редактирования
 vi.mock("../EmployeeEditForm/EmployeeEditForm", () => ({
   default: ({ onUpdated, onClose }: EmployeeEditFormProps) => (
     <div data-testid="employee-edit-form">
@@ -49,6 +45,20 @@ vi.mock("../EmployeeEditForm/EmployeeEditForm", () => ({
 
       <button type="button" onClick={onClose}>
         Отменить редактирование
+      </button>
+    </div>
+  ),
+}));
+
+vi.mock("../EmployeeDeleteForm/EmployeeDeleteForm", () => ({
+  default: ({ onDeleted, onClose }: EmployeeDeleteFormProps) => (
+    <div data-testid="employee-delete-form">
+      <button type="button" onClick={onDeleted}>
+        Подтвердить удаление
+      </button>
+
+      <button type="button" onClick={onClose}>
+        Отменить удаление
       </button>
     </div>
   ),
@@ -85,7 +95,13 @@ function createDialog(action: EmployeeAction, employee = mockEmployee): ActiveDi
 describe("EmployeeDialog", () => {
   it("не отображается, если dialog равен null", () => {
     render(
-      <EmployeeDialog dialog={null} onClose={vi.fn()} onCreated={vi.fn()} onUpdated={vi.fn()} />,
+      <EmployeeDialog
+        dialog={null}
+        onClose={vi.fn()}
+        onCreated={vi.fn()}
+        onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
+      />,
     );
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -98,6 +114,7 @@ describe("EmployeeDialog", () => {
         onClose={vi.fn()}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -119,6 +136,7 @@ describe("EmployeeDialog", () => {
         onClose={vi.fn()}
         onCreated={onCreated}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -138,6 +156,7 @@ describe("EmployeeDialog", () => {
         onClose={vi.fn()}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -159,6 +178,7 @@ describe("EmployeeDialog", () => {
         onClose={vi.fn()}
         onCreated={vi.fn()}
         onUpdated={onUpdated}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -171,28 +191,64 @@ describe("EmployeeDialog", () => {
     expect(onUpdated).toHaveBeenCalledTimes(1);
   });
 
-  it.each([
-    {
-      action: EmployeeAction.Delete,
-      title: "Удалить",
-    },
-    {
-      action: EmployeeAction.View,
-      title: "Просмотр сотрудника",
-    },
-  ])("отображает заголовок и данные сотрудника для действия $action", async ({ action, title }) => {
+  it("отображает заголовок и форму удаления сотрудника", async () => {
     render(
       <EmployeeDialog
-        dialog={createDialog(action)}
+        dialog={createDialog(EmployeeAction.Delete)}
         onClose={vi.fn()}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
     expect(
       await screen.findByRole("dialog", {
-        name: title,
+        name: "Удалить",
+      }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByTestId("employee-delete-form")).toBeInTheDocument();
+
+    expect(screen.queryByText("Анна Иванова")).not.toBeInTheDocument();
+  });
+
+  it("передаёт onDeleted в форму удаления", async () => {
+    const onDeleted = vi.fn();
+
+    render(
+      <EmployeeDialog
+        dialog={createDialog(EmployeeAction.Delete)}
+        onClose={vi.fn()}
+        onCreated={vi.fn()}
+        onUpdated={vi.fn()}
+        onDeleted={onDeleted}
+      />,
+    );
+
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "Подтвердить удаление",
+      }),
+    );
+
+    expect(onDeleted).toHaveBeenCalledTimes(1);
+  });
+
+  it("отображает заголовок и данные сотрудника при просмотре", async () => {
+    render(
+      <EmployeeDialog
+        dialog={createDialog(EmployeeAction.View)}
+        onClose={vi.fn()}
+        onCreated={vi.fn()}
+        onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
+      />,
+    );
+
+    expect(
+      await screen.findByRole("dialog", {
+        name: "Просмотр сотрудника",
       }),
     ).toBeInTheDocument();
 
@@ -211,6 +267,7 @@ describe("EmployeeDialog", () => {
         onClose={vi.fn()}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -226,6 +283,7 @@ describe("EmployeeDialog", () => {
         onClose={onClose}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 
@@ -247,6 +305,7 @@ describe("EmployeeDialog", () => {
         onClose={onClose}
         onCreated={vi.fn()}
         onUpdated={vi.fn()}
+        onDeleted={vi.fn()}
       />,
     );
 

@@ -27,7 +27,7 @@ export default function EmployeesTableContainer() {
     setDialog(null);
   };
 
-  const handleEmployeeSaved = () => {
+  const handleEmployeeChanged = () => {
     setDialog(null);
     setTableKey((currentKey) => currentKey + 1);
   };
@@ -45,8 +45,9 @@ export default function EmployeesTableContainer() {
       <EmployeeDialog
         dialog={dialog}
         onClose={handleClose}
-        onCreated={handleEmployeeSaved}
-        onUpdated={handleEmployeeSaved}
+        onCreated={handleEmployeeChanged}
+        onUpdated={handleEmployeeChanged}
+        onDeleted={handleEmployeeChanged}
       />
     </>
   );

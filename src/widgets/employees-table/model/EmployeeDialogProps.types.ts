@@ -5,4 +5,5 @@ export interface EmployeeDialogProps {
   onClose: () => void;
   onCreated: () => void;
   onUpdated: () => void;
+  onDeleted: () => void;
 }
