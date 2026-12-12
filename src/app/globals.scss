@@ -61,6 +61,12 @@
   --color-employee-add-button-hover: #1565c0;
   --color-employee-add-button-active: #0d47a1;
 
+  /* Form buttons */
+  --color-form-button: var(--color-accent);
+  --color-form-button-hover: #1565c0;
+  --color-form-button-cancel-hover: #b4d4f4;
+  --color-form-button-active: #0d47a1;
+
   /* Not-found */
   --color-action: #2563eb;
   --color-action-hover: #1d4ed8;
@@ -144,6 +150,12 @@ html[data-theme="dark"] {
   --color-employee-add-button: #f65d25;
   --color-employee-add-button-hover: #fa7a4d;
   --color-employee-add-button-active: #d35a30;
+
+  /* Form buttons */
+  --color-form-button: #787676;
+  --color-form-button-hover: #979494;
+  --color-form-button-cancel-hover: #979494;
+  --color-form-button-active: #555555;
 
   /* Shadow */
   --shadow-sidebar: 0 -2px 12px rgba(0, 0, 0, 0.28);

@@ -48,6 +48,36 @@
     "empty": "Сотрудники не найдены",
     "loadError": "Не удалось загрузить список сотрудников",
     "retry": "Повторить",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "createForm": {
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "department": "Отдел",
+      "noDepartment": "Без отдела",
+      "position": "Должность",
+      "noPosition": "Без должности",
+      "role": "Роль",
+      "employeeRole": "Сотрудник",
+      "adminRole": "Администратор",
+      "optionsLoadError": "Не удалось загрузить отделы и должности.",
+      "createError": "Не удалось создать сотрудника. Проверьте данные и попробуйте ещё раз.",
+      "cancel": "Отмена",
+      "create": "Создать",
+      "creating": "Создание...",
+      "validation": {
+        "emailRequired": "Введите email",
+        "emailInvalid": "Введите корректный email",
+        "passwordMinLength": "Пароль должен содержать минимум 8 символов",
+        "firstNameRequired": "Введите имя",
+        "lastNameRequired": "Введите фамилию"
+      }
+    },
+    "editForm": {
+      "update": "Сохранить",
+      "updating": "Сохранение...",
+      "updateError": "Не удалось обновить данные сотрудника. Попробуйте ещё раз."
+    }
   }
 }

@@ -1,10 +1,10 @@
-import type { Employee } from "../model/types/employee.types";
 import { apiFetch } from "@/shared/lib/api";
-import { EmployeeInput } from "../model/types/EmployeeInput.types";
-import { EmployeeResponse } from "../model/types/EmployeeResponse.types";
+import type { Employee } from "../model/types/employee.types";
+import type { EmployeeUpdateInput } from "../model/types/EmployeeUpdateInput.types";
+import { UpdateEmployeeResponse } from "../model/types/UpdateEmployeeResponse.types";
 
-export async function updateEmployee(id: string, data: EmployeeInput): Promise<Employee> {
-  const response = await apiFetch(`/users/${encodeURIComponent(id)}`, {
+export async function updateEmployee(id: string, data: EmployeeUpdateInput): Promise<Employee> {
+  const response = await apiFetch(`/users/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -16,7 +16,7 @@ export async function updateEmployee(id: string, data: EmployeeInput): Promise<E
     throw new Error("Failed to update employee");
   }
 
-  const result: EmployeeResponse = await response.json();
+  const result: UpdateEmployeeResponse = await response.json();
 
   return result.user;
 }

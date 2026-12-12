@@ -48,6 +48,36 @@
     "empty": "No employees found",
     "loadError": "Failed to load employees",
     "retry": "Retry",
-    "close": "Close"
+    "close": "Close",
+    "createForm": {
+      "email": "Email",
+      "password": "Password",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "department": "Department",
+      "noDepartment": "No department",
+      "position": "Position",
+      "noPosition": "No position",
+      "role": "Role",
+      "employeeRole": "Employee",
+      "adminRole": "Administrator",
+      "optionsLoadError": "Failed to load departments and positions.",
+      "createError": "Failed to create employee. Check the information and try again.",
+      "cancel": "Cancel",
+      "create": "Create",
+      "creating": "Creating...",
+      "validation": {
+        "emailRequired": "Enter email",
+        "emailInvalid": "Enter a valid email address",
+        "passwordMinLength": "Password must contain at least 8 characters",
+        "firstNameRequired": "Enter first name",
+        "lastNameRequired": "Enter last name"
+      }
+    },
+    "editForm": {
+      "update": "Save changes",
+      "updating": "Saving...",
+      "updateError": "Failed to update employee information. Please try again."
+    }
   }
 }
