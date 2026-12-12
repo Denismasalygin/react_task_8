@@ -1,75 +1,72 @@
 import { useState } from "react";
 
 import { INITIAL_LANGUAGES_MOCK, LANGUAGE_CATALOG_MOCK } from "./languages.mock";
-import { Proficiency, type ProfileLanguage } from "./languages.types";
-
-type ModalMode = "add" | "update";
+import type { ModalMode, ProfileLanguage, Proficiency } from "./languages.types";
 
 export function useLanguagesSection(isEditable: boolean) {
   const [languages, setLanguages] = useState<ProfileLanguage[]>(INITIAL_LANGUAGES_MOCK);
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<ModalMode>("add");
-  const [selectedLanguage, setSelectedLanguage] = useState<ProfileLanguage | null>(null);
-
+  const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [languageName, setLanguageName] = useState("");
-  const [proficiency, setProficiency] = useState<Proficiency>(Proficiency.A1);
+  const [selectedProficiency, setSelectedProficiency] = useState<Proficiency | "">("");
+  const [editingLanguageId, setEditingLanguageId] = useState<string | null>(null);
 
-  const [deleteMode, setDeleteMode] = useState(false);
-  const [selectedForDeletion, setSelectedForDeletion] = useState<string[]>([]);
+  const [isRemoving, setIsRemoving] = useState(false);
+  const [selectedForRemoval, setSelectedForRemoval] = useState<string[]>([]);
 
   const availableLanguages = LANGUAGE_CATALOG_MOCK.filter(
     (name) => !languages.some((language) => language.name === name),
   );
 
-  const canConfirm =
-    modalMode === "add"
-      ? Boolean(languageName)
-      : selectedLanguage !== null && selectedLanguage.proficiency !== proficiency;
+  const editingLanguage = languages.find((language) => language.id === editingLanguageId);
 
-  const openAddModal = () => {
+  const handleAdd = () => {
     if (!isEditable) return;
 
-    setModalMode("add");
     setLanguageName("");
-    setProficiency(Proficiency.A1);
-    setSelectedLanguage(null);
-    setModalOpen(true);
+    setSelectedProficiency("");
+    setEditingLanguageId(null);
+    setModalMode("add");
   };
 
-  const openUpdateModal = (language: ProfileLanguage) => {
-    if (!isEditable || deleteMode) return;
+  const handleEdit = (language: ProfileLanguage) => {
+    if (!isEditable || isRemoving) return;
 
-    setModalMode("update");
-    setSelectedLanguage(language);
+    setEditingLanguageId(language.id);
     setLanguageName(language.name);
-    setProficiency(language.proficiency);
-    setModalOpen(true);
+    setSelectedProficiency(language.proficiency);
+    setModalMode("update");
   };
 
   const handleClose = () => {
-    setModalOpen(false);
-    setSelectedLanguage(null);
+    setModalMode(null);
+    setEditingLanguageId(null);
   };
 
   const handleConfirm = () => {
-    if (!isEditable) return;
+    if (!isEditable || !selectedProficiency) return;
+
+    const proficiency: Proficiency = selectedProficiency;
 
     if (modalMode === "add") {
-      if (!languageName) return;
+      const languageExists = languages.some((language) => language.name === languageName);
 
-      setLanguages((prev) => [
-        ...prev,
+      if (!languageName || languageExists) return;
+
+      setLanguages((previousLanguages) => [
+        ...previousLanguages,
         {
           id: crypto.randomUUID(),
           name: languageName,
           proficiency,
         },
       ]);
-    } else if (selectedLanguage) {
-      setLanguages((prev) =>
-        prev.map((language) =>
-          language.id === selectedLanguage.id ? { ...language, proficiency } : language,
+    }
+
+    if (modalMode === "update" && editingLanguageId) {
+      setLanguages((previousLanguages) =>
+        previousLanguages.map((language) =>
+          language.id === editingLanguageId ? { ...language, proficiency } : language,
         ),
       );
     }
@@ -77,48 +74,68 @@ export function useLanguagesSection(isEditable: boolean) {
     handleClose();
   };
 
-  const toggleDeleteMode = () => {
+  const handleStartRemoving = () => {
     if (!isEditable) return;
 
-    setDeleteMode((prev) => !prev);
-    setSelectedForDeletion([]);
+    setIsRemoving(true);
+    setSelectedForRemoval([]);
   };
 
-  const toggleLanguageSelection = (id: string) => {
-    if (!deleteMode) return;
+  const handleCancelRemoving = () => {
+    setIsRemoving(false);
+    setSelectedForRemoval([]);
+  };
 
-    setSelectedForDeletion((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+  const handleToggleRemoval = (languageId: string) => {
+    if (!isRemoving) return;
+
+    setSelectedForRemoval((previous) =>
+      previous.includes(languageId)
+        ? previous.filter((id) => id !== languageId)
+        : [...previous, languageId],
     );
   };
 
   const handleDelete = () => {
-    if (!isEditable || selectedForDeletion.length === 0) return;
+    if (!isEditable || selectedForRemoval.length === 0) return;
 
-    setLanguages((prev) => prev.filter((language) => !selectedForDeletion.includes(language.id)));
+    setLanguages((previousLanguages) =>
+      previousLanguages.filter((language) => !selectedForRemoval.includes(language.id)),
+    );
 
-    setSelectedForDeletion([]);
-    setDeleteMode(false);
+    setSelectedForRemoval([]);
+    setIsRemoving(false);
   };
+
+  const isUpdateChanged =
+    modalMode === "update" &&
+    editingLanguage !== undefined &&
+    selectedProficiency !== editingLanguage.proficiency;
+
+  const canConfirm =
+    modalMode === "add"
+      ? Boolean(languageName && selectedProficiency && availableLanguages.includes(languageName))
+      : Boolean(isUpdateChanged);
 
   return {
     languages,
-    modalOpen,
     modalMode,
     languageName,
-    proficiency,
-    deleteMode,
-    selectedForDeletion,
+    selectedProficiency,
+    editingLanguage,
     availableLanguages,
+    isRemoving,
+    selectedForRemoval,
     canConfirm,
-    setLanguageName,
-    setProficiency,
-    openAddModal,
-    openUpdateModal,
+    handleAdd,
+    handleEdit,
     handleClose,
     handleConfirm,
-    toggleDeleteMode,
-    toggleLanguageSelection,
+    handleStartRemoving,
+    handleCancelRemoving,
+    handleToggleRemoval,
     handleDelete,
+    setLanguageName,
+    setSelectedProficiency,
   };
 }

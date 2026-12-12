@@ -9,3 +9,14 @@ export const PROFICIENCY_OPTIONS: Proficiency[] = [
   Proficiency.C2,
   Proficiency.Native,
 ];
+
+export const LANGUAGE_TRANSLATION_KEYS = {
+  English: "languages.English",
+  German: "languages.German",
+  Russian: "languages.Russian",
+  Spanish: "languages.Spanish",
+  French: "languages.French",
+  Italian: "languages.Italian",
+  Chinese: "languages.Chinese",
+  Japanese: "languages.Japanese",
+} as const;

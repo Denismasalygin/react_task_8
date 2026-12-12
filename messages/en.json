@@ -10,7 +10,17 @@
     "collapse": "Collapse menu"
   },
   "Profile": {
-    "title": "Profile"
+    "title": "Profile",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "department": "Department",
+    "position": "Position",
+    "uploadAvatar": "Upload avatar image",
+    "fileHint": "PNG, JPEG or GIF no more than 0.5 MB",
+    "update": "Update",
+    "memberSince": "Member since",
+    "avatarTypeError": "Only PNG, JPEG and GIF images are allowed.",
+    "avatarSizeError": "Image size must not exceed 500 KB."
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -29,5 +39,92 @@
     "description": "The requested page does not exist or has been moved.",
     "backHome": "Back to home",
     "availableLanguages": "Available languages:"
+  },
+  "Skills": {
+    "add": "Add skill",
+    "update": "Update skill",
+    "remove": "Remove skills",
+    "removeSelected": "Remove",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "skill": "Skill",
+    "mastery": "Skill mastery",
+    "categories": {
+      "programming": "Programming languages",
+      "frontend": "Frontend"
+    },
+    "masteryLevels": {
+      "Novice": "Novice",
+      "Advanced": "Advanced",
+      "Competent": "Competent",
+      "Expert": "Expert",
+      "Master": "Master"
+    }
+  },
+  "Languages": {
+    "add": "Add language",
+    "update": "Update language",
+    "remove": "Remove languages",
+    "removeSelected": "Delete",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "language": "Language",
+    "proficiency": "Language proficiency",
+    "languages": {
+      "English": "English",
+      "German": "German",
+      "Russian": "Russian",
+      "Spanish": "Spanish",
+      "French": "French",
+      "Italian": "Italian",
+      "Chinese": "Chinese",
+      "Japanese": "Japanese"
+    }
+  },
+  "cvs": {
+    "title": "CVs",
+    "search": "Search CVs",
+    "create": "Create",
+    "createTitle": "Create CV",
+    "name": "Name",
+    "education": "Education",
+    "description": "Description",
+    "employer": "Employee",
+    "actions": "Actions",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "empty": "No CVs found",
+    "createSuccess": "CV successfully created",
+    "deleteTitle": "Delete CV",
+    "deleteConfirmation": "Are you sure you want to delete this CV?",
+    "deleteSuccess": "CV successfully deleted",
+    "details": "Details",
+    "skills": "Skills",
+    "projects": "Projects",
+    "preview": "Preview",
+    "update": "Update",
+    "notFound": "CV not found",
+    "backToCvs": "Back to CVs",
+    "projectsSearch": "Search",
+    "addProject": "Add Project",
+    "projectName": "Name",
+    "domain": "Domain",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "tillNow": "Till now",
+    "projectsEmpty": "No projects found",
+    "projectActions": "Project actions",
+
+    "add": "Add",
+    "selectProject": "Select project",
+    "environment": "Environment",
+    "responsibilities": "Responsibilities",
+    "responsibilitiesPlaceholder": "Enter responsibilities, one per line",
+    "responsibilitiesHint": "Each line will be displayed as a separate tag",
+    "endDateError": "End date cannot be earlier than start date",
+    "project": "Project",
+    "dateRequired": "Start date is required",
+    "invalidDateError": "Enter a valid date",
+    "futureDateError": "Date cannot be in the future"
   }
 }

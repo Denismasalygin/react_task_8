@@ -10,7 +10,17 @@
     "collapse": "Свернуть меню"
   },
   "Profile": {
-    "title": "Профиль"
+    "title": "Профиль",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "department": "Отдел",
+    "position": "Должность",
+    "uploadAvatar": "Загрузить фотографию",
+    "fileHint": "PNG, JPEG или GIF, размер не более 0,5 МБ",
+    "update": "Обновить",
+    "memberSince": "Дата регистрации",
+    "avatarTypeError": "Разрешены только изображения PNG, JPEG и GIF.",
+    "avatarSizeError": "Размер изображения не должен превышать 500 КБ."
   },
   "LanguageSwitcher": {
     "label": "Язык",
@@ -29,5 +39,92 @@
     "description": "Запрошенная страница не существует или была перемещена.",
     "backHome": "Вернуться на главную",
     "availableLanguages": "Доступные языки:"
+  },
+  "Skills": {
+    "add": "Добавить навык",
+    "update": "Изменить навык",
+    "remove": "Удалить навыки",
+    "removeSelected": "Удалить",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "skill": "Навык",
+    "mastery": "Уровень владения",
+    "categories": {
+      "programming": "Языки программирования",
+      "frontend": "Frontend"
+    },
+    "masteryLevels": {
+      "Novice": "Начальный",
+      "Advanced": "Продвинутый",
+      "Competent": "Компетентный",
+      "Expert": "Эксперт",
+      "Master": "Мастер"
+    }
+  },
+  "Languages": {
+    "add": "Добавить язык",
+    "update": "Изменить язык",
+    "remove": "Удалить языки",
+    "removeSelected": "Удалить",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "language": "Язык",
+    "proficiency": "Уровень владения языком",
+    "languages": {
+      "English": "Английский",
+      "German": "Немецкий",
+      "Russian": "Русский",
+      "Spanish": "Испанский",
+      "French": "Французский",
+      "Italian": "Итальянский",
+      "Chinese": "Китайский",
+      "Japanese": "Японский"
+    }
+  },
+  "cvs": {
+    "title": "Резюме",
+    "search": "Поиск резюме",
+    "create": "Создать",
+    "createTitle": "Создание резюме",
+    "name": "Название",
+    "education": "Образование",
+    "description": "Описание",
+    "employer": "Сотрудник",
+    "actions": "Действия",
+    "delete": "Удалить",
+    "cancel": "Отмена",
+    "empty": "Резюме не найдены",
+    "createSuccess": "Резюме успешно создано",
+    "deleteTitle": "Удаление резюме",
+    "deleteConfirmation": "Вы действительно хотите удалить это резюме?",
+    "deleteSuccess": "Резюме успешно удалено",
+    "details": "Детали",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "preview": "Предпросмотр",
+    "update": "Обновить",
+    "notFound": "Резюме не найдено",
+    "backToCvs": "К списку резюме",
+    "projectsSearch": "Поиск",
+    "addProject": "Добавить проект",
+    "projectName": "Название",
+    "domain": "Область",
+    "startDate": "Дата начала",
+    "endDate": "Дата окончания",
+    "tillNow": "По настоящее время",
+    "projectsEmpty": "Проекты не найдены",
+    "projectActions": "Действия с проектом",
+
+    "add": "Добавить",
+    "selectProject": "Выберите проект",
+    "environment": "Окружение",
+    "responsibilities": "Обязанности",
+    "responsibilitiesPlaceholder": "Введите обязанности, по одной на строку",
+    "responsibilitiesHint": "Каждая строка будет отображаться отдельным тегом",
+    "endDateError": "Дата окончания не может быть раньше даты начала",
+    "project": "Проект",
+    "dateRequired": "Укажите дату начала",
+    "invalidDateError": "Введите корректную дату",
+    "futureDateError": "Дата не может быть в будущем"
   }
 }

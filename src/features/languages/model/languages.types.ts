@@ -8,6 +8,8 @@ export enum Proficiency {
   Native = "Native",
 }
 
+export type ModalMode = "add" | "update" | null;
+
 export interface ProfileLanguage {
   id: string;
   name: string;
@@ -17,3 +19,6 @@ export interface ProfileLanguage {
 export interface LanguagesSectionProps {
   isEditable: boolean;
 }
+
+export type LanguageProficiencyClass =
+  "levelBeginner" | "levelIntermediate" | "levelAdvanced" | "levelNative";

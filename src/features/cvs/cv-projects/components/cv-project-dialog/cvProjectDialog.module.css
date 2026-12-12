@@ -1,0 +1,177 @@
+.dialog :global(.MuiPaper-root) {
+  width: 100%;
+  max-width: 1012px;
+  margin: 24px;
+  border-radius: 4px;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  color: var(--color-text-primary);
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.closeButton {
+  color: var(--color-text-secondary);
+}
+
+.closeButton:hover {
+  background: var(--color-background-hover);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 12px 26px 24px !important;
+  overflow-y: auto;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.field {
+  width: 100%;
+}
+
+.field :global(.MuiInputLabel-root) {
+  color: var(--color-text-secondary);
+}
+
+.field :global(.MuiInputLabel-root.Mui-focused) {
+  color: var(--color-danger);
+}
+
+.field :global(.MuiOutlinedInput-root) {
+  min-height: 54px;
+  border-radius: 0;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.field :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.field :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-text-secondary);
+}
+
+.field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-danger);
+}
+
+.field :global(.MuiInputBase-input) {
+  font-size: var(--font-size-small);
+}
+
+.field :global(.MuiInputBase-input::placeholder) {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.field :global(.MuiInputBase-input.Mui-disabled) {
+  -webkit-text-fill-color: var(--color-text-secondary);
+}
+
+.field :global(.MuiFormHelperText-root) {
+  min-height: 18px;
+  margin-left: 0;
+  font-size: 11px;
+}
+
+.field :global(.MuiInputBase-multiline) {
+  min-height: 120px;
+  align-items: flex-start;
+}
+
+.field :global(.MuiInputBase-multiline textarea) {
+  padding: 12px 0;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 26px 24px;
+}
+
+.cancelButton,
+.submitButton {
+  min-width: 180px;
+  min-height: 52px;
+  border-radius: 28px;
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.cancelButton {
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.cancelButton:hover {
+  border-color: var(--color-text-secondary);
+  background: var(--color-background-hover);
+}
+
+.submitButton {
+  color: #fff;
+  background: var(--color-danger);
+}
+
+.submitButton:hover {
+  background: var(--color-danger-hover);
+}
+
+.submitButton:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-background-hover);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 650px) {
+  .dialog :global(.MuiPaper-root) {
+    margin: 12px;
+  }
+
+  .title {
+    padding: 18px;
+    font-size: 20px;
+  }
+
+  .content {
+    gap: 18px;
+    padding: 8px 18px 20px !important;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .actions {
+    padding: 0 18px 18px;
+  }
+
+  .cancelButton,
+  .submitButton {
+    min-width: 0;
+    flex: 1;
+  }
+}

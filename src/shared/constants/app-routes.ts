@@ -2,7 +2,7 @@ export const APP_ROUTES = {
   employees: "/employees",
   skills: "/skills",
   languages: "/languages",
-  resume: "/resume",
+  resume: "/cvs",
 
   login: "/auth/login",
   signup: "/auth/signup",

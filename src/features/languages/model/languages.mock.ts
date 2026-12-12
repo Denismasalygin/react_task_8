@@ -1,5 +1,4 @@
-import { Proficiency } from "./languages.types";
-import type { ProfileLanguage } from "./languages.types";
+import { Proficiency, type ProfileLanguage } from "./languages.types";
 
 export const LANGUAGE_CATALOG_MOCK = [
   "English",

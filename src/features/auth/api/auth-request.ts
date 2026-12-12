@@ -7,7 +7,7 @@ export async function authRequest(
   endpoint: string,
   credentials?: LoginCredentials | SignupCredentials,
 ): Promise<AuthResponse> {
-  const response = await fetch(`${API_URL}/${endpoint}`, {
+  const response = await fetch(`${API_URL}/auth/${endpoint}`, {
     method: "POST",
     credentials: "include",
     headers: {

@@ -1,10 +1,10 @@
 .skillsPage {
-  color: var(--skills-text);
+  color: var(--color-text-primary);
 }
 
 .content {
-  padding: 20px 20px 40px 175px;
   max-width: 1000px;
+  padding: 20px 20px 40px 175px;
 }
 
 .group {
@@ -13,15 +13,9 @@
 
 .groupTitle {
   margin-bottom: 22px;
+  color: var(--color-text-primary);
   font-size: var(--font-size-link);
   font-weight: var(--font-weight-medium);
-  color: var(--skills-text);
-}
-
-.skillName {
-  color: var(--skills-muted);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-semibold);
 }
 
 .skillList {
@@ -34,9 +28,13 @@
 }
 
 .skill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
   width: 162px;
-  color: var(--skills-muted);
+  color: var(--color-text-muted);
+  text-align: left;
 }
 
 .progress {
@@ -44,7 +42,7 @@
   width: 60px;
   height: 3px;
   border-radius: 0;
-  background-color: var(--skills-track);
+  background-color: var(--color-border);
 }
 
 .progress :global(.MuiLinearProgress-bar) {
@@ -72,7 +70,13 @@
 }
 
 .progressBarEmpty {
-  background-color: var(--skills-track);
+  background-color: var(--color-border);
+}
+
+.skillName {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
 }
 
 .actions {
@@ -85,7 +89,9 @@
 }
 
 .actionButton,
-.deleteButton {
+.deleteButton,
+.cancelButton,
+.confirmButton {
   min-width: 150px;
   height: 40px;
   padding: 0 16px;
@@ -97,37 +103,38 @@
   transition: var(--transition-all);
 }
 
-.actionButton {
-  color: var(--skills-muted);
-  border: 1px solid var(--skills-muted);
-  background: transparent;
+.actionButton,
+.cancelButton {
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-text-muted);
+  background: var(--color-transparent);
   box-shadow: none;
 }
 
-.actionButton:hover {
-  color: var(--skills-text);
-  border-color: var(--skills-text);
-  background: var(--skills-track);
+.actionButton:hover,
+.cancelButton:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  background: var(--color-background-hover);
 }
 
-.deleteButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+.deleteButton,
+.confirmButton {
   color: var(--color-white);
   background: var(--color-danger);
   border: 1px solid var(--color-danger);
   box-shadow: none;
 }
 
-.deleteButton:hover {
+.deleteButton:hover,
+.confirmButton:hover {
   color: var(--color-white);
   background: var(--color-danger-hover);
   border-color: var(--color-danger-hover);
 }
 
-.deleteButton:disabled {
+.deleteButton:disabled,
+.confirmButton:disabled {
   color: var(--color-white);
   background: var(--color-danger);
   border-color: var(--color-danger);
@@ -142,16 +149,69 @@
   height: 21px;
   flex: none;
   border-radius: 50%;
-  background: var(--color-white);
   color: var(--color-text-primary);
+  background: var(--color-white);
   font-size: var(--font-size-counter);
   font-weight: var(--font-weight-bold);
+}
+
+.dialogTitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+}
+
+.dialogContent {
+  padding-top: 8px;
+}
+
+.dialog {
+  color: var(--color-text-primary);
+  background: var(--color-background);
 }
 
 .modalActions {
   display: flex;
   gap: 12px;
   padding: 16px 24px 20px;
+}
+.dialogContent :global(.MuiInputLabel-root) {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent :global(.MuiInputLabel-root.Mui-focused) {
+  color: var(--color-accent);
+}
+
+.dialogContent :global(.MuiSelect-select) {
+  color: var(--color-text-primary);
+}
+
+.dialogContent :global(.MuiSvgIcon-root) {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.dialogContent :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.dialogContent :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+}
+:global(.MuiMenu-paper) {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+:global(.MuiMenuItem-root) {
+  color: var(--color-text-primary);
+}
+
+:global(.MuiMenuItem-root:hover) {
+  background: var(--color-background-hover);
 }
 
 @media (max-width: 760px) {

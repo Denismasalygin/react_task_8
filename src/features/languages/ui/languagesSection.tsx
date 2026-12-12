@@ -4,96 +4,75 @@ import {
   Box,
   Button,
   Dialog,
-  DialogTitle,
-  DialogContent,
   DialogActions,
+  DialogContent,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
   Typography,
 } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { useTranslations } from "next-intl";
 
 import { PROFICIENCY_OPTIONS } from "../model/languages.constants";
+import { getLanguageTranslationKey, getProficiencyClass } from "../model/languages.utils";
 import { useLanguagesSection } from "../model/useLanguagesSection";
-import { Proficiency, type LanguagesSectionProps } from "../model/languages.types";
+import type { LanguagesSectionProps } from "../model/languages.types";
 
 import styles from "./languagesSection.module.css";
 
 export function LanguagesSection({ isEditable }: LanguagesSectionProps) {
-  const theme = useTheme();
+  const t = useTranslations("Languages");
 
   const {
     languages,
-    modalOpen,
     modalMode,
     languageName,
-    proficiency,
-    deleteMode,
-    selectedForDeletion,
+    selectedProficiency,
     availableLanguages,
+    isRemoving,
+    selectedForRemoval,
     canConfirm,
-    setLanguageName,
-    setProficiency,
-    openAddModal,
-    openUpdateModal,
+    handleAdd,
+    handleEdit,
     handleClose,
     handleConfirm,
-    toggleDeleteMode,
-    toggleLanguageSelection,
+    handleStartRemoving,
+    handleCancelRemoving,
+    handleToggleRemoval,
     handleDelete,
+    setLanguageName,
+    setSelectedProficiency,
   } = useLanguagesSection(isEditable);
 
-  const getProficiencyClass = (level: Proficiency) => {
-    switch (level) {
-      case Proficiency.A1:
-      case Proficiency.A2:
-        return styles.levelBeginner;
-      case Proficiency.B1:
-      case Proficiency.B2:
-        return styles.levelIntermediate;
-      case Proficiency.C1:
-        return styles.levelAdvanced;
-      case Proficiency.C2:
-      case Proficiency.Native:
-        return styles.levelNative;
-    }
-  };
-
   return (
-    <Box
-      className={styles.languagesPage}
-      sx={{
-        color: "text.primary",
-        "--languages-text": theme.palette.text.primary,
-        "--languages-muted": theme.palette.text.secondary,
-        "--languages-track": theme.palette.action.disabledBackground,
-      }}
-    >
+    <Box className={styles.languagesPage}>
       <Box className={styles.content}>
         <Box className={styles.languageList}>
           {languages.map((language) => {
-            const isSelected = selectedForDeletion.includes(language.id);
+            const isSelected = selectedForRemoval.includes(language.id);
+            const translationKey = getLanguageTranslationKey(language.name);
 
             return (
               <Box
                 key={language.id}
                 className={`${styles.language} ${isSelected ? styles.selectedLanguage : ""}`}
                 onClick={() =>
-                  deleteMode ? toggleLanguageSelection(language.id) : openUpdateModal(language)
+                  isRemoving ? handleToggleRemoval(language.id) : handleEdit(language)
                 }
-                sx={{
-                  cursor: isEditable ? "pointer" : "default",
-                }}
               >
                 <Typography
-                  className={`${styles.proficiency} ${getProficiencyClass(language.proficiency)}`}
+                  className={`${styles.proficiency} ${
+                    styles[getProficiencyClass(language.proficiency)]
+                  }`}
                 >
                   {language.proficiency}
                 </Typography>
 
-                <Typography className={styles.languageName}>{language.name}</Typography>
+                <Typography className={styles.languageName}>
+                  {translationKey ? t(translationKey) : language.name}
+                </Typography>
               </Box>
             );
           })}
@@ -102,107 +81,104 @@ export function LanguagesSection({ isEditable }: LanguagesSectionProps) {
         {isEditable && (
           <Box className={styles.actions}>
             <Button
-              className={styles.actionButton}
               variant="outlined"
-              onClick={deleteMode ? toggleDeleteMode : openAddModal}
+              onClick={isRemoving ? handleCancelRemoving : handleAdd}
+              className={styles.actionButton}
             >
-              {deleteMode ? "Cancel" : "Add language"}
+              {isRemoving ? t("cancel") : t("add")}
             </Button>
 
             <Button
-              className={styles.deleteButton}
               variant="contained"
-              disabled={deleteMode && selectedForDeletion.length === 0}
-              onClick={deleteMode ? handleDelete : toggleDeleteMode}
+              onClick={isRemoving ? handleDelete : handleStartRemoving}
+              disabled={isRemoving && selectedForRemoval.length === 0}
+              className={styles.deleteButton}
             >
-              {deleteMode ? (
+              {isRemoving ? (
                 <>
-                  Delete
-                  <span className={styles.deleteCount}>{selectedForDeletion.length}</span>
+                  {t("removeSelected")}
+                  <span className={styles.deleteCount}>{selectedForRemoval.length}</span>
                 </>
               ) : (
-                "Remove languages"
+                t("remove")
               )}
             </Button>
           </Box>
         )}
       </Box>
 
-      <Dialog open={modalOpen} onClose={handleClose} fullWidth maxWidth="xs">
-        <DialogTitle>{modalMode === "add" ? "Add language" : "Update language"}</DialogTitle>
+      <Dialog
+        open={modalMode !== null}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="xs"
+        classes={{ paper: styles.dialog }}
+      >
+        <DialogTitle className={styles.dialogTitle}>
+          {modalMode === "add" ? t("add") : t("update")}
+        </DialogTitle>
 
         <DialogContent>
-          <FormControl fullWidth margin="normal" disabled={modalMode === "update"}>
-            <InputLabel>Language</InputLabel>
+          <Box className={styles.dialogContent}>
+            <FormControl fullWidth>
+              <InputLabel id="language-label">{t("language")}</InputLabel>
 
-            <Select
-              value={languageName}
-              label="Language"
-              onChange={(event) => setLanguageName(event.target.value)}
-            >
-              {modalMode === "update" ? (
-                <MenuItem value={languageName}>{languageName}</MenuItem>
-              ) : (
-                availableLanguages.map((name) => (
-                  <MenuItem key={name} value={name}>
-                    {name}
+              <Select
+                labelId="language-label"
+                value={languageName}
+                label={t("language")}
+                disabled={modalMode === "update"}
+                onChange={(event) => setLanguageName(event.target.value)}
+              >
+                {modalMode === "add" ? (
+                  availableLanguages.map((name) => {
+                    const translationKey = getLanguageTranslationKey(name);
+
+                    return (
+                      <MenuItem key={name} value={name}>
+                        {translationKey ? t(translationKey) : name}
+                      </MenuItem>
+                    );
+                  })
+                ) : (
+                  <MenuItem value={languageName}>{languageName}</MenuItem>
+                )}
+              </Select>
+            </FormControl>
+
+            <FormControl fullWidth>
+              <InputLabel id="proficiency-label">{t("proficiency")}</InputLabel>
+
+              <Select
+                labelId="proficiency-label"
+                value={selectedProficiency}
+                label={t("proficiency")}
+                onChange={(event) =>
+                  setSelectedProficiency(event.target.value as typeof selectedProficiency)
+                }
+              >
+                {PROFICIENCY_OPTIONS.map((level) => (
+                  <MenuItem key={level} value={level}>
+                    {level}
                   </MenuItem>
-                ))
-              )}
-            </Select>
-          </FormControl>
-
-          <FormControl fullWidth margin="normal">
-            <InputLabel>Language proficiency</InputLabel>
-
-            <Select
-              value={proficiency}
-              label="Language proficiency"
-              onChange={(event) => setProficiency(event.target.value as Proficiency)}
-            >
-              {PROFICIENCY_OPTIONS.map((level) => (
-                <MenuItem key={level} value={level}>
-                  {level}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
         </DialogContent>
 
         <DialogActions className={styles.modalActions}>
-          <Button
-            variant="outlined"
-            onClick={handleClose}
-            sx={{
-              minWidth: 120,
-              height: 40,
-              borderRadius: "20px",
-              color: theme.palette.text.secondary,
-              borderColor: theme.palette.text.secondary,
-            }}
-          >
-            Cancel
+          <Button variant="outlined" onClick={handleClose} className={styles.cancelButton}>
+            {t("cancel")}
           </Button>
 
           <Button
             variant="contained"
             onClick={handleConfirm}
             disabled={!canConfirm}
-            sx={{
-              minWidth: 120,
-              height: 40,
-              borderRadius: "20px",
-              color: "#fff",
-              backgroundColor: "#b03a3e",
-              "&:hover": { backgroundColor: "#922f33" },
-              "&.Mui-disabled": {
-                color: "#fff",
-                backgroundColor: "#b03a3e",
-                opacity: 0.45,
-              },
-            }}
+            className={styles.confirmButton}
           >
-            {modalMode === "add" ? "Confirm" : "Update"}
+            {t("confirm")}
           </Button>
         </DialogActions>
       </Dialog>

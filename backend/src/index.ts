@@ -62,6 +62,19 @@ app.get("/api/auth/me", authMiddleware, async (req, res) => {
       id: true,
       email: true,
       role: true,
+      created_at: true,
+      department: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+      position: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
       profile: {
         select: {
           first_name: true,
@@ -79,7 +92,12 @@ app.get("/api/auth/me", authMiddleware, async (req, res) => {
 
   res.json({
     user: {
-      ...user,
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      createdAt: user.created_at,
+      department: user.department,
+      position: user.position,
       profile: user.profile
         ? {
             ...user.profile,

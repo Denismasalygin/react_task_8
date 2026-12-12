@@ -1,10 +1,11 @@
 .languagesPage {
-  color: var(--languages-text);
+  color: var(--color-text-primary);
 }
 
 .content {
-  padding: 20px 20px 40px 175px;
+  width: 100%;
   max-width: 1000px;
+  padding: 20px 20px 40px 175px;
 }
 
 .languageList {
@@ -21,15 +22,18 @@
   align-items: center;
   gap: 12px;
   width: 162px;
+  cursor: pointer;
+  transition: var(--transition-all);
 }
 
 .languageName {
-  color: var(--languages-muted);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-language);
   font-weight: var(--font-weight-semibold);
 }
 
 .proficiency {
+  flex-shrink: 0;
   font-size: var(--font-size-proficiency);
   font-weight: var(--font-weight-bold);
 }
@@ -77,16 +81,16 @@
 }
 
 .actionButton {
-  color: var(--languages-muted);
-  border: 1px solid var(--languages-muted);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-text-secondary);
   background: transparent;
   box-shadow: none;
 }
 
 .actionButton:hover {
-  color: var(--languages-text);
-  border-color: var(--languages-text);
-  background: var(--languages-track);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  background: var(--color-background-hover);
 }
 
 .deleteButton {
@@ -127,10 +131,109 @@
   font-weight: var(--font-weight-bold);
 }
 
+.dialog {
+  border-radius: 12px;
+  background: var(--color-background);
+}
+
+.dialogTitle {
+  color: var(--color-text-primary);
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 16px;
+}
+
 .modalActions {
   display: flex;
   gap: 12px;
   padding: 16px 24px 20px;
+}
+
+.cancelButton,
+.confirmButton {
+  min-width: 120px;
+  height: 40px;
+  border-radius: 20px;
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  transition: var(--transition-all);
+  box-shadow: none;
+}
+
+.cancelButton {
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-text-secondary);
+  background: transparent;
+}
+
+.cancelButton:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  background: var(--color-background-hover);
+}
+
+.confirmButton {
+  color: var(--color-white);
+  border: 1px solid var(--color-danger);
+  background: var(--color-danger);
+}
+
+.confirmButton:hover {
+  color: var(--color-white);
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
+}
+
+.confirmButton:disabled {
+  color: var(--color-white);
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  opacity: 0.45;
+}
+
+.dialogContent :global(.MuiInputLabel-root) {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent :global(.MuiInputLabel-root.Mui-focused) {
+  color: var(--color-accent);
+}
+
+.dialogContent :global(.MuiSelect-select) {
+  color: var(--color-text-primary);
+}
+
+.dialogContent :global(.MuiSvgIcon-root) {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.dialogContent :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.dialogContent :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+}
+
+:global(.MuiMenu-paper) {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+:global(.MuiMenuItem-root) {
+  color: var(--color-text-primary);
+}
+
+:global(.MuiMenuItem-root:hover) {
+  background: var(--color-background-hover);
 }
 
 @media (max-width: 760px) {
