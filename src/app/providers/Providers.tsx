@@ -1,14 +1,10 @@
 "use client";
 
+import type { ProvidersProps } from "./ProvidersProps.types";
+import ThemeInitializer from "./ThemeInitializer";
 import { useEffect } from "react";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-
 import { getCurrentUser } from "@/features/auth/api/user.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-
-import theme from "./theme";
-import type { ProvidersProps } from "./providers.types";
 
 export default function Providers({ children }: ProvidersProps) {
   const setUser = useAuthStore((state) => state.setUser);
@@ -32,9 +28,9 @@ export default function Providers({ children }: ProvidersProps) {
   }, [isAuthChecked, setUser, logout, setAuthChecked]);
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <>
+      <ThemeInitializer />
       {children}
-    </ThemeProvider>
+    </>
   );
 }
