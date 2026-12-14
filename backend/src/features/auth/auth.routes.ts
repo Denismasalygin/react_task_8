@@ -6,10 +6,13 @@ import {
   refreshController,
   forgotPasswordController,
   resetPasswordController,
+  meController,
 } from "./auth.controller";
+import { authMiddleware } from "../../middlewares/auth.middleware";
 
 const router = Router();
 
+router.get("/me", authMiddleware, meController);
 router.post("/signup", signupController);
 router.post("/login", loginController);
 router.post("/refresh", refreshController);

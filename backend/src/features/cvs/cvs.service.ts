@@ -1,20 +1,18 @@
 import { prisma } from "../../lib/prisma";
 
-export const getCvs = async (
-  userId: string,
-  params: {
-    search?: string;
-    sortBy?: string;
-    order?: string;
-  },
-) => {
-  const { search, sortBy, order } = params;
+export const allowedCvSortFields = ["name", "created_at"] as const;
 
-  const allowedSortFields = ["name", "created_at"];
+export type CvSortField = (typeof allowedCvSortFields)[number];
+export type CvSortOrder = "asc" | "desc";
 
-  const sortField = allowedSortFields.includes(sortBy ?? "") ? sortBy! : "created_at";
+interface GetCvsParams {
+  search?: string;
+  sortBy?: CvSortField;
+  order?: CvSortOrder;
+}
 
-  const sortOrder = order === "asc" ? "asc" : "desc";
+export const getCvs = async (userId: string, params: GetCvsParams) => {
+  const { search, sortBy = "created_at", order = "desc" } = params;
 
   return prisma.cv.findMany({
     where: {
@@ -24,7 +22,7 @@ export const getCvs = async (
       }),
     },
     orderBy: {
-      [sortField]: sortOrder,
+      [sortBy]: order,
     },
     include: {
       skills: true,

@@ -246,7 +246,6 @@ async function main() {
           create: {
             first_name: employee.first_name,
             last_name: employee.last_name,
-            full_name: `${employee.first_name} ${employee.last_name}`,
           },
         },
       },

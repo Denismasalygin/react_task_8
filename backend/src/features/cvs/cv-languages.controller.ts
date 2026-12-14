@@ -8,22 +8,22 @@ const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0
 export const addCvLanguageController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const { name, proficiency } = req.body;
+    const { languageId, proficiency } = req.body;
 
     if (
-      typeof name !== "string" ||
-      !name.trim() ||
+      typeof languageId !== "string" ||
+      !languageId.trim() ||
       typeof proficiency !== "string" ||
       !proficiencyLevels.includes(proficiency)
     ) {
       res.status(400).json({
-        message: "Valid language name and proficiency are required",
+        message: "Valid language and proficiency are required",
       });
       return;
     }
 
     const cv = await addCvLanguage(req.userId!, cvId, {
-      name: name.trim(),
+      languageId: languageId.trim(),
       proficiency,
     });
 
@@ -31,6 +31,11 @@ export const addCvLanguageController = async (req: Request, res: Response) => {
   } catch (error) {
     if (error instanceof Error && error.message === "CV_NOT_FOUND") {
       res.status(404).json({ message: "CV not found" });
+      return;
+    }
+
+    if (error instanceof Error && error.message === "LANGUAGE_NOT_FOUND") {
+      res.status(404).json({ message: "Language not found" });
       return;
     }
 
@@ -42,16 +47,16 @@ export const addCvLanguageController = async (req: Request, res: Response) => {
 export const updateCvLanguageController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const languageId = getParamId(req.params.languageId);
-    const { name, proficiency } = req.body;
+    const cvLanguageId = getParamId(req.params.languageId);
+    const { languageId, proficiency } = req.body;
 
-    if (name === undefined && proficiency === undefined) {
+    if (languageId === undefined && proficiency === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
     }
 
-    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
-      res.status(400).json({ message: "Invalid language name" });
+    if (languageId !== undefined && (typeof languageId !== "string" || !languageId.trim())) {
+      res.status(400).json({ message: "Invalid language" });
       return;
     }
 
@@ -63,8 +68,8 @@ export const updateCvLanguageController = async (req: Request, res: Response) =>
       return;
     }
 
-    const cv = await updateCvLanguage(req.userId!, cvId, languageId, {
-      ...(name !== undefined && { name: name.trim() }),
+    const cv = await updateCvLanguage(req.userId!, cvId, cvLanguageId, {
+      ...(languageId !== undefined && { languageId: languageId.trim() }),
       ...(proficiency !== undefined && { proficiency }),
     });
 
@@ -88,9 +93,9 @@ export const updateCvLanguageController = async (req: Request, res: Response) =>
 export const deleteCvLanguageController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const languageId = getParamId(req.params.languageId);
+    const cvLanguageId = getParamId(req.params.languageId);
 
-    const cv = await deleteCvLanguage(req.userId!, cvId, languageId);
+    const cv = await deleteCvLanguage(req.userId!, cvId, cvLanguageId);
 
     res.status(200).json({ cv });
   } catch (error) {

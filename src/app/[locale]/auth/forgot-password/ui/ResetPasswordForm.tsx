@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { Alert, Button, Stack, TextField } from "@mui/material";
 
 import { resetPassword } from "@/features/auth/api/reset-password.api";
-import { resetPasswordSchema } from "@/shared/lib/validation/password";
+import { createResetPasswordSchema } from "@/shared/lib/validation/password";
 
 import styles from "../../login/ui/LoginForm.module.css";
 
@@ -20,6 +20,12 @@ type ResetPasswordFormValues = {
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
+
+  const resetPasswordSchema = createResetPasswordSchema({
+    passwordMinLength: "Пароль должен содержать минимум 8 символов",
+    confirmPasswordRequired: "Подтвердите пароль",
+    passwordsDoNotMatch: "Пароли не совпадают",
+  });
 
   const token = searchParams?.get("token") ?? null;
 

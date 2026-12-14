@@ -1,10 +1,24 @@
 import { prisma } from "../../lib/prisma";
 
+const cvInclude = {
+  skills: {
+    include: {
+      skill: true,
+    },
+  },
+  languages: {
+    include: {
+      language: true,
+    },
+  },
+  projects: true,
+};
+
 export const addCvLanguage = async (
   userId: string,
   cvId: string,
   data: {
-    name: string;
+    languageId: string;
     proficiency: string;
   },
 ) => {
@@ -22,7 +36,7 @@ export const addCvLanguage = async (
 
   await prisma.cvLanguage.create({
     data: {
-      name: data.name,
+      language_id: data.languageId,
       proficiency: data.proficiency,
       cv_id: cv.id,
     },
@@ -30,20 +44,16 @@ export const addCvLanguage = async (
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 
 export const updateCvLanguage = async (
   userId: string,
   cvId: string,
-  languageId: string,
+  cvLanguageId: string,
   data: {
-    name?: string;
+    languageId?: string;
     proficiency?: string;
   },
 ) => {
@@ -61,7 +71,7 @@ export const updateCvLanguage = async (
 
   const language = await prisma.cvLanguage.findFirst({
     where: {
-      id: languageId,
+      id: cvLanguageId,
       cv_id: cv.id,
     },
   });
@@ -71,21 +81,26 @@ export const updateCvLanguage = async (
   }
 
   await prisma.cvLanguage.update({
-    where: { id: languageId },
-    data,
+    where: { id: cvLanguageId },
+    data: {
+      ...(data.languageId !== undefined && {
+        language: {
+          connect: { id: data.languageId },
+        },
+      }),
+      ...(data.proficiency !== undefined && {
+        proficiency: data.proficiency,
+      }),
+    },
   });
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 
-export const deleteCvLanguage = async (userId: string, cvId: string, languageId: string) => {
+export const deleteCvLanguage = async (userId: string, cvId: string, cvLanguageId: string) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -100,7 +115,7 @@ export const deleteCvLanguage = async (userId: string, cvId: string, languageId:
 
   const language = await prisma.cvLanguage.findFirst({
     where: {
-      id: languageId,
+      id: cvLanguageId,
       cv_id: cv.id,
     },
   });
@@ -110,15 +125,11 @@ export const deleteCvLanguage = async (userId: string, cvId: string, languageId:
   }
 
   await prisma.cvLanguage.delete({
-    where: { id: languageId },
+    where: { id: cvLanguageId },
   });
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };

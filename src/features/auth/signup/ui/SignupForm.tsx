@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 
-import { signupSchema } from "@/shared/lib/validation/signup";
-import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
+import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { signupTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
+import { createSignupSchema } from "@/shared/lib/validation/signup";
 import type { SignupFormValues } from "../model/signup.types";
 
 export function SignupForm() {
+  const t = useTranslations("Signup");
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
@@ -21,6 +22,13 @@ export function SignupForm() {
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
   const [serverError, setServerError] = useState("");
+
+  const signupSchema = createSignupSchema({
+    emailRequired: t("errors.emailRequired"),
+    emailInvalid: t("errors.emailInvalid"),
+    passwordRequired: t("errors.passwordRequired"),
+    passwordMinLength: t("errors.passwordMinLength"),
+  });
 
   const {
     register,
@@ -50,9 +58,9 @@ export function SignupForm() {
       router.replace("/");
     } catch (error) {
       if (error instanceof AuthApiError && error.code === "EMAIL_ALREADY_USED") {
-        setServerError(signupTexts.errors.emailAlreadyUsed);
+        setServerError(t("errors.emailAlreadyUsed"));
       } else {
-        setServerError(signupTexts.errors.default);
+        setServerError(t("errors.default"));
       }
     }
   };
@@ -60,18 +68,26 @@ export function SignupForm() {
   return (
     <AuthForm
       onSubmit={handleSubmit(onSubmit)}
-      emailRegister={register("email")}
-      passwordRegister={register("password")}
-      emailError={errors.email?.message}
-      passwordError={errors.password?.message}
+      fields={{
+        email: {
+          register: register("email"),
+          label: t("email"),
+          error: errors.email?.message,
+        },
+        password: {
+          register: register("password"),
+          label: t("password"),
+          error: errors.password?.message,
+        },
+      }}
+      texts={{
+        submit: t("submit"),
+        submitting: t("submitting"),
+        showPassword: t("showPassword"),
+        hidePassword: t("hidePassword"),
+      }}
       serverError={serverError}
       isSubmitting={isSubmitting}
-      emailLabel={signupTexts.email}
-      passwordLabel={signupTexts.password}
-      submitLabel={signupTexts.submit}
-      submittingLabel={signupTexts.submitting}
-      showPasswordLabel={signupTexts.showPassword}
-      hidePasswordLabel={signupTexts.hidePassword}
       passwordAutoComplete="new-password"
     />
   );
