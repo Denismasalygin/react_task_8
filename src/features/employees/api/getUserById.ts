@@ -3,33 +3,17 @@ import type { User } from "@/entities/user/model/user.types";
 
 export interface EmployeeSkill {
   id: string;
+  name: string;
+  categoryId: string;
   mastery: string;
-  skill_id: string;
   profile_id: string;
-  skill: {
-    id: string;
-    name: string;
-    category_id: string;
-    category: {
-      id: string;
-      name: string;
-      order: number;
-      parent_id: string | null;
-    };
-  };
 }
 
 export interface EmployeeLanguage {
   id: string;
+  name: string;
   proficiency: string;
-  language_id: string;
   profile_id: string;
-  language: {
-    id: string;
-    name: string;
-    native_name: string;
-    iso2: string;
-  };
 }
 
 export interface EmployeeProfile extends User {

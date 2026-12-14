@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { LocalePageProps } from "../types/next.types";
 import ThemeSwitch from "@/features/theme-switcher/ui/ThemeSwitch";
+import EmployeesTable from "@/widgets/employees-table/ui/EmployeesTable/EmployeesTable";
 
 export default async function EmployeesPage({ params }: LocalePageProps) {
   const { locale } = await params;
@@ -13,6 +14,7 @@ export default async function EmployeesPage({ params }: LocalePageProps) {
     <main>
       <h1>{t("employees")}</h1>
       <ThemeSwitch />
+      <EmployeesTable />
     </main>
   );
 }

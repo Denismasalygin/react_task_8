@@ -17,6 +17,7 @@ export interface ProfileLanguage {
 }
 
 export interface LanguagesSectionProps {
+  userId: string;
   isEditable: boolean;
 }
 

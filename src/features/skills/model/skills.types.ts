@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export enum SkillMastery {
   Novice = "Novice",
   Competent = "Competent",
@@ -27,5 +29,10 @@ export interface SkillCatalogItem {
 }
 
 export interface SkillsSectionProps {
+  userId: string;
   isEditable: boolean;
+}
+export interface CvSkillsSectionProps {
+  groups: SkillGroup[];
+  setGroups: Dispatch<SetStateAction<SkillGroup[]>>;
 }

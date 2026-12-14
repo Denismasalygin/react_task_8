@@ -1,0 +1,38 @@
+.tableToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.createUserButton {
+  flex-shrink: 0;
+  color: var(--color-error) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-button);
+
+  &:hover {
+    color: var(--color-danger-hover) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :global(.MuiButton-startIcon) {
+    margin-right: 6px;
+  }
+
+  :global(.MuiSvgIcon-root) {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tableToolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

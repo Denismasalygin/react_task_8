@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   Avatar,
   Box,
   Button,
   FormControl,
+  IconButton,
   InputLabel,
   MenuItem,
   Select,
@@ -12,81 +16,140 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { CloudUploadOutlined, Close } from "@mui/icons-material";
+import { CloudUploadOutlined, Close, Logout } from "@mui/icons-material";
 
-import { DEPARTMENTS, POSITIONS } from "../model/profileEdit.constants";
+import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
+import { logout as logoutRequest } from "@/features/auth/api/logout.api";
+import { useAuthStore } from "@/features/auth/model/auth.store";
+
 import { useProfileEdit } from "../model/useProfileEdit";
 import type { ProfileEditFormProps } from "../model/profileEdit.types";
 
 import styles from "./profileEditForm.module.css";
 
-export function ProfileEditForm({ isEditable }: ProfileEditFormProps) {
+export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
+  const t = useTranslations("Profile");
+  const router = useRouter();
+
+  const currentUser = useAuthStore((state) => state.user);
+  const clearAuth = useAuthStore((state) => state.logout);
+
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
   const {
     firstName,
     lastName,
-    department,
-    position,
+    departmentId,
+    positionId,
+    departments,
+    positions,
     avatar,
     avatarError,
+    saveError,
+    isSaving,
+    fullName,
+    email,
+    memberSince,
     setFirstName,
     setLastName,
-    setDepartment,
-    setPosition,
+    setDepartmentId,
+    setPositionId,
     handleAvatarChange,
     handleUpdate,
-  } = useProfileEdit();
+  } = useProfileEdit(userId);
+
+  const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
+  const avatarUrl = getAvatarUrl(avatar);
+  const isOwnProfile = currentUser?.id === userId;
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+
+    setIsLoggingOut(true);
+    setLogoutError("");
+
+    try {
+      await logoutRequest();
+      clearAuth();
+      router.replace("/auth/login");
+    } catch (error) {
+      console.error("Logout failed:", error);
+      setLogoutError("Не удалось выйти из аккаунта. Попробуйте ещё раз.");
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <Box className={styles.form}>
       <Stack className={styles.profileInfo}>
-        <Stack className={styles.avatarUploadSection}>
-          <Avatar src={avatar ?? undefined} className={styles.avatar} />
+        <Box className={styles.profileHeader}>
+          <Stack className={styles.avatarUploadSection}>
+            <Avatar src={avatarUrl ?? undefined} className={styles.avatar}>
+              {!avatarUrl && initials}
+            </Avatar>
 
-          <Stack className={styles.uploadInfo}>
-            <Button
-              component="label"
-              disabled={!isEditable}
-              startIcon={<CloudUploadOutlined />}
-              className={styles.uploadButton}
-            >
-              Upload avatar image
-              <input
-                hidden
-                type="file"
-                accept="image/png,image/jpeg,image/gif"
-                onChange={handleAvatarChange}
+            <Stack className={styles.uploadInfo}>
+              <Button
+                component="label"
                 disabled={!isEditable}
-              />
-            </Button>
+                startIcon={<CloudUploadOutlined />}
+                className={styles.uploadButton}
+              >
+                {t("uploadAvatar")}
 
-            <Typography className={styles.fileHint}>
-              PNG, JPEG or GIF no more than 0.5 megabytes
-            </Typography>
+                <input
+                  hidden
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  onChange={handleAvatarChange}
+                  disabled={!isEditable}
+                />
+              </Button>
 
-            <Box className={styles.errorContainer}>
-              {avatarError && (
-                <Box className={styles.errorMessage}>
-                  <Close className={styles.errorIcon} />
-                  <Typography className={styles.avatarError}>{avatarError}</Typography>
-                </Box>
-              )}
-            </Box>
+              <Typography className={styles.fileHint}>{t("fileHint")}</Typography>
+
+              <Box className={styles.errorContainer}>
+                {avatarError && (
+                  <Box className={styles.errorMessage}>
+                    <Close className={styles.errorIcon} />
+                    <Typography className={styles.avatarError}>{avatarError}</Typography>
+                  </Box>
+                )}
+              </Box>
+            </Stack>
           </Stack>
-        </Stack>
+
+          {isOwnProfile && (
+            <IconButton
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              className={styles.logoutButton}
+              aria-label="Выйти из аккаунта"
+              title="Выйти из аккаунта"
+            >
+              <Logout />
+            </IconButton>
+          )}
+        </Box>
 
         <Typography variant="h5" className={styles.userName}>
-          Konstantin Melnikov
+          {fullName}
         </Typography>
 
-        <Typography className={styles.userEmail}>konstantin.melnikov@example.com</Typography>
+        <Typography className={styles.userEmail}>{email}</Typography>
 
-        <Typography className={styles.memberSince}>Member since November 2026</Typography>
+        {memberSince && (
+          <Typography className={styles.memberSince}>
+            {t("memberSince")} {memberSince}
+          </Typography>
+        )}
       </Stack>
 
       <Box className={styles.fieldsGrid}>
         <TextField
           className={styles.field}
-          label="First name"
+          label={t("firstName")}
           value={firstName}
           onChange={(event) => setFirstName(event.target.value)}
           fullWidth
@@ -95,69 +158,61 @@ export function ProfileEditForm({ isEditable }: ProfileEditFormProps) {
 
         <TextField
           className={styles.field}
-          label="Last name"
+          label={t("lastName")}
           value={lastName}
           onChange={(event) => setLastName(event.target.value)}
           fullWidth
           slotProps={{ input: { readOnly: !isEditable } }}
         />
 
-        {isEditable ? (
-          <FormControl fullWidth className={styles.field}>
-            <InputLabel id="department-label">Department</InputLabel>
-            <Select
-              labelId="department-label"
-              value={department}
-              label="Department"
-              onChange={(event) => setDepartment(event.target.value)}
-            >
-              {DEPARTMENTS.map((item) => (
-                <MenuItem key={item} value={item}>
-                  {item}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        ) : (
-          <TextField
-            className={styles.field}
-            label="Department"
-            value={department}
-            fullWidth
-            slotProps={{ input: { readOnly: true } }}
-          />
-        )}
+        <FormControl fullWidth className={styles.field}>
+          <InputLabel id="department-label">{t("department")}</InputLabel>
 
-        {isEditable ? (
-          <FormControl fullWidth className={styles.field}>
-            <InputLabel id="position-label">Position</InputLabel>
-            <Select
-              labelId="position-label"
-              value={position}
-              label="Position"
-              onChange={(event) => setPosition(event.target.value)}
-            >
-              {POSITIONS.map((item) => (
-                <MenuItem key={item} value={item}>
-                  {item}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        ) : (
-          <TextField
-            className={styles.field}
-            label="Position"
-            value={position}
-            fullWidth
-            slotProps={{ input: { readOnly: true } }}
-          />
-        )}
+          <Select
+            labelId="department-label"
+            value={departmentId}
+            label={t("department")}
+            onChange={(event) => setDepartmentId(event.target.value)}
+            disabled={!isEditable}
+          >
+            {departments.map((item) => (
+              <MenuItem key={item.id} value={item.id}>
+                {item.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+
+        <FormControl fullWidth className={styles.field}>
+          <InputLabel id="position-label">{t("position")}</InputLabel>
+
+          <Select
+            labelId="position-label"
+            value={positionId}
+            label={t("position")}
+            onChange={(event) => setPositionId(event.target.value)}
+            disabled={!isEditable}
+          >
+            {positions.map((item) => (
+              <MenuItem key={item.id} value={item.id}>
+                {item.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
       </Box>
 
+      {saveError && <Typography className={styles.avatarError}>{saveError}</Typography>}
+      {logoutError && <Typography className={styles.avatarError}>{logoutError}</Typography>}
+
       {isEditable && (
-        <Button variant="contained" onClick={handleUpdate} className={styles.updateButton}>
-          Update
+        <Button
+          variant="contained"
+          onClick={handleUpdate}
+          disabled={isSaving}
+          className={styles.updateButton}
+        >
+          {isSaving ? t("saving") : t("update")}
         </Button>
       )}
     </Box>

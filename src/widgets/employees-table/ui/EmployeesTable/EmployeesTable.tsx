@@ -3,7 +3,15 @@
 import { useState } from "react";
 import {
   Box,
+  Button,
   CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Menu,
+  MenuItem,
   Paper,
   Table,
   TableBody,
@@ -11,19 +19,41 @@ import {
   TableCell,
   TableRow,
 } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import { useTranslations } from "next-intl";
+
 import { useAuthStore } from "@/features/auth/model/auth.store";
+import { deleteUser } from "@/features/employees/api/deleteUser";
 import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.types";
 import type { User } from "@/entities/user/model/user.types";
 import { useRouter } from "@/i18n/navigation";
+
 import { useEmployeesTable } from "../../hooks/useEmployeesTable";
 import EmployeeSearch from "../EmployeeSearch/EmployeeSearch";
 import EmployeeTableHead from "../EmployeeTableHead/EmployeeTableHead";
 import EmployeeTableRows from "../EmployeeTableRow/EmployeeTableRows";
+import EmployeeEditDialog from "../EmployeeEditDialog/EmployeeEditDialog";
+import CreateEmployeeDialog from "../CreateEmployeeDialog/CreateEmployeeDialog";
+
+import styles from "../EmployeeTableRow/EmployeeTableRow.module.scss";
+import buttonStyles from "./EmployeesTable.module.scss";
 
 export default function EmployeesTable() {
+  const t = useTranslations("Employees");
+
   const user = useAuthStore((state) => state.user);
   const isAdmin = user?.role === "Admin";
   const router = useRouter();
+
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [selectedEmployee, setSelectedEmployee] = useState<User | null>(null);
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const {
     employees,
@@ -49,28 +79,106 @@ export default function EmployeesTable() {
     router.push(`/users/${employee.id}/profile`);
   };
 
-  const handleOpenMenu = (_event: React.MouseEvent<HTMLElement>, _employee: User) => {
-    // Меню действий добавим отдельно.
+  const handleOpenMenu = (event: React.MouseEvent<HTMLElement>, employee: User) => {
+    setMenuAnchor(event.currentTarget);
+    setSelectedEmployee(employee);
+  };
+
+  const handleCloseMenu = () => {
+    setMenuAnchor(null);
+  };
+
+  const handleOpenEditDialog = () => {
+    handleCloseMenu();
+    setIsEditDialogOpen(true);
+  };
+
+  const handleCloseEditDialog = () => {
+    setIsEditDialogOpen(false);
+    setSelectedEmployee(null);
+  };
+
+  const handleEmployeeSaved = () => {
+    setIsEditDialogOpen(false);
+    setSelectedEmployee(null);
+    handleRetry();
+  };
+
+  const handleOpenCreateDialog = () => {
+    setIsCreateDialogOpen(true);
+  };
+
+  const handleCloseCreateDialog = () => {
+    setIsCreateDialogOpen(false);
+  };
+
+  const handleEmployeeCreated = () => {
+    setIsCreateDialogOpen(false);
+    handleRetry();
+  };
+
+  const handleOpenDeleteDialog = () => {
+    handleCloseMenu();
+    setDeleteError(null);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleCloseDeleteDialog = () => {
+    if (isDeleting) return;
+
+    setIsDeleteDialogOpen(false);
+    setSelectedEmployee(null);
+    setDeleteError(null);
+  };
+
+  const handleDeleteEmployee = async () => {
+    if (!selectedEmployee) return;
+
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      await deleteUser(selectedEmployee.id);
+
+      setIsDeleteDialogOpen(false);
+      setSelectedEmployee(null);
+      handleRetry();
+    } catch {
+      setDeleteError(t("deleteError"));
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
     <Box>
-      <Box sx={{ mb: 3 }}>
+      <Box className={buttonStyles.tableToolbar}>
         <EmployeeSearch value={searchInput} onChange={handleSearchChange} />
+
+        {isAdmin && (
+          <Button
+            variant="text"
+            onClick={handleOpenCreateDialog}
+            startIcon={<AddIcon />}
+            className={buttonStyles.createUserButton}
+          >
+            {t("createUser")}
+          </Button>
+        )}
       </Box>
 
       {error && (
         <Box sx={{ mb: 2 }}>
-          {error}
+          {t("loadError")}
           <button type="button" onClick={handleRetry}>
-            Повторить
+            {t("retry")}
           </button>
         </Box>
       )}
 
-      <Paper variant="outlined">
+      <Paper variant="outlined" className={styles.paper}>
         <TableContainer>
-          <Table>
+          <Table className={styles.table}>
             <EmployeeTableHead sortBy={sortBy} order={order} onSortClick={handleSortClick} />
 
             <TableBody>
@@ -85,7 +193,7 @@ export default function EmployeesTable() {
               ) : employees.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7}>
-                    <Box sx={{ textAlign: "center", p: 4 }}>Пользователи не найдены</Box>
+                    <Box sx={{ textAlign: "center", p: 4 }}>{t("empty")}</Box>
                   </TableCell>
                 </TableRow>
               ) : (
@@ -107,6 +215,54 @@ export default function EmployeesTable() {
           )}
         </TableContainer>
       </Paper>
+
+      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
+        <MenuItem onClick={handleOpenEditDialog}>{t("edit")}</MenuItem>
+
+        <MenuItem onClick={handleOpenDeleteDialog}>{t("delete")}</MenuItem>
+      </Menu>
+
+      <Dialog open={isDeleteDialogOpen} onClose={handleCloseDeleteDialog} fullWidth maxWidth="xs">
+        <DialogTitle>{t("deleteTitle")}</DialogTitle>
+
+        <DialogContent>
+          <DialogContentText>
+            {t("deleteConfirmation", {
+              email: selectedEmployee?.email ?? "",
+            })}
+          </DialogContentText>
+
+          {deleteError && <Box sx={{ mt: 2, color: "error.main" }}>{deleteError}</Box>}
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={handleCloseDeleteDialog} disabled={isDeleting}>
+            {t("cancel")}
+          </Button>
+
+          <Button onClick={handleDeleteEmployee} color="error" disabled={isDeleting}>
+            {isDeleting ? <CircularProgress size={20} /> : t("delete")}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {isEditDialogOpen && selectedEmployee && (
+        <EmployeeEditDialog
+          key={selectedEmployee.id}
+          open={isEditDialogOpen}
+          employee={selectedEmployee}
+          onClose={handleCloseEditDialog}
+          onSaved={handleEmployeeSaved}
+        />
+      )}
+
+      {isAdmin && isCreateDialogOpen && (
+        <CreateEmployeeDialog
+          open={isCreateDialogOpen}
+          onClose={handleCloseCreateDialog}
+          onCreated={handleEmployeeCreated}
+        />
+      )}
     </Box>
   );
 }

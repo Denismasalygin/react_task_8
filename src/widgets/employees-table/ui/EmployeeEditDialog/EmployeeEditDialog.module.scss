@@ -1,0 +1,108 @@
+.dialogPaper {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.dialogTitle {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+  padding: 24px 24px 12px;
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 24px !important;
+
+  :global(.MuiInputLabel-root) {
+    color: var(--color-text-secondary);
+  }
+
+  :global(.MuiOutlinedInput-root) {
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    border-radius: 8px;
+  }
+
+  :global(.MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-border);
+  }
+
+  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-text-secondary);
+  }
+
+  :global(.MuiInputLabel-root.Mui-focused) {
+    color: var(--color-accent);
+  }
+
+  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-accent);
+  }
+
+  :global(.MuiSelect-icon) {
+    color: var(--color-text-secondary);
+  }
+
+  :global(.MuiMenuItem-root) {
+    color: var(--color-text-primary);
+  }
+}
+
+.nameFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dialogActions {
+  padding: 12px 24px 20px;
+  gap: 8px;
+
+  :global(.MuiButton-root) {
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.cancelButton {
+  color: var(--color-text-secondary) !important;
+}
+
+.saveButton {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-badge) !important;
+  box-shadow: none !important;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.error {
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 480px) {
+  .nameFields {
+    grid-template-columns: 1fr;
+  }
+
+  .dialogTitle {
+    padding: 20px 20px 12px;
+  }
+
+  .dialogContent {
+    padding: 16px 20px 20px !important;
+  }
+
+  .dialogActions {
+    padding: 12px 20px 16px;
+  }
+}

@@ -1,9 +1,34 @@
 import type { Request, Response } from "express";
 import { addProfileSkill, deleteProfileSkill, updateProfileSkill } from "./profile-skills.service";
 
+const getTargetUserId = (req: Request): string | null => {
+  const requestedId =
+    typeof req.query.userId === "string"
+      ? req.query.userId
+      : typeof req.body.userId === "string"
+        ? req.body.userId
+        : undefined;
+
+  if (!requestedId || requestedId === req.userId) {
+    return req.userId ?? null;
+  }
+
+  if (req.userRole !== "Admin") {
+    return null;
+  }
+
+  return requestedId;
+};
+
 export const addProfileSkillController = async (req: Request, res: Response) => {
   try {
     const { name, categoryId, mastery } = req.body;
+    const targetUserId = getTargetUserId(req);
+
+    if (!targetUserId) {
+      res.status(403).json({ message: "Forbidden" });
+      return;
+    }
 
     if (
       typeof name !== "string" ||
@@ -22,7 +47,7 @@ export const addProfileSkillController = async (req: Request, res: Response) => 
       return;
     }
 
-    const profile = await addProfileSkill(req.userId!, {
+    const profile = await addProfileSkill(targetUserId, {
       name: name.trim(),
       categoryId,
       mastery,
@@ -45,6 +70,13 @@ export const updateProfileSkillController = async (req: Request, res: Response) 
     const { name, categoryId, mastery } = req.body;
     const skillId = Array.isArray(req.params.skillId) ? req.params.skillId[0] : req.params.skillId;
 
+    const targetUserId = getTargetUserId(req);
+
+    if (!targetUserId) {
+      res.status(403).json({ message: "Forbidden" });
+      return;
+    }
+
     if (name === undefined && categoryId === undefined && mastery === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
@@ -65,7 +97,7 @@ export const updateProfileSkillController = async (req: Request, res: Response) 
       return;
     }
 
-    const profile = await updateProfileSkill(req.userId!, skillId, {
+    const profile = await updateProfileSkill(targetUserId, skillId, {
       ...(name !== undefined && { name: name.trim() }),
       ...(categoryId !== undefined && { categoryId }),
       ...(mastery !== undefined && { mastery }),
@@ -92,7 +124,14 @@ export const deleteProfileSkillController = async (req: Request, res: Response) 
   try {
     const skillId = Array.isArray(req.params.skillId) ? req.params.skillId[0] : req.params.skillId;
 
-    const profile = await deleteProfileSkill(req.userId!, skillId);
+    const targetUserId = getTargetUserId(req);
+
+    if (!targetUserId) {
+      res.status(403).json({ message: "Forbidden" });
+      return;
+    }
+
+    const profile = await deleteProfileSkill(targetUserId, skillId);
 
     res.status(200).json({ profile });
   } catch (error) {

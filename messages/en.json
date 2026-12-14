@@ -1,9 +1,12 @@
 {
   "Navigation": {
     "employees": "Employees",
+    "projects": "Projects",
+    "resume": "CVs",
+    "departments": "Departments",
+    "positions": "Positions",
     "skills": "Skills",
-    "languages": "Languages",
-    "resume": "CVs"
+    "languages": "Languages"
   },
   "Sidebar": {
     "expand": "Expand menu",
@@ -11,6 +14,7 @@
   },
   "Profile": {
     "title": "Profile",
+    "employees": "Employees",
     "firstName": "First name",
     "lastName": "Last name",
     "department": "Department",
@@ -18,9 +22,52 @@
     "uploadAvatar": "Upload avatar image",
     "fileHint": "PNG, JPEG or GIF no more than 0.5 MB",
     "update": "Update",
+    "saving": "Saving...",
     "memberSince": "Member since",
     "avatarTypeError": "Only PNG, JPEG and GIF images are allowed.",
-    "avatarSizeError": "Image size must not exceed 500 KB."
+    "avatarSizeError": "Image size must not exceed 500 KB.",
+    "requiredFieldsError": "First name and last name are required.",
+    "saveError": "Failed to update profile.",
+    "tabs": {
+      "profile": "Profile",
+      "skills": "Skills",
+      "languages": "Languages"
+    }
+  },
+  "Employees": {
+    "avatar": "Avatar",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "department": "Department",
+    "position": "Position",
+    "actions": "Actions",
+    "viewDetails": "View profile",
+    "searchPlaceholder": "Search employees",
+    "empty": "No users found",
+    "loadError": "Failed to load employees",
+    "retry": "Retry",
+    "delete": "Delete",
+    "deleteTitle": "Delete employee",
+    "deleteConfirmation": "Are you sure you want to delete user {email}?",
+    "deleteError": "Failed to delete user",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "editTitle": "Edit employee",
+    "role": "Role",
+    "noDepartment": "No department",
+    "noPosition": "No position",
+    "save": "Save",
+    "editError": "Failed to save changes",
+    "editOptionsError": "Failed to load departments and positions",
+    "editRequiredFields": "Please fill in email, first name and last name",
+    "createTitle": "Create user",
+    "password": "Password",
+    "create": "Create",
+    "createRequiredFields": "Please fill in all required fields",
+    "createOptionsError": "Failed to load departments and positions",
+    "createError": "Failed to create user",
+    "createUser": "CREATE USER"
   },
   "LanguageSwitcher": {
     "label": "Language",

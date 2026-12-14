@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export interface AvailableProject {
   id: string;
   name: string;
@@ -37,3 +39,8 @@ export interface CvProjectDialogProps {
 }
 
 export type CvProjectSortDirection = "asc" | "desc";
+
+export interface CvProjectsSectionProps {
+  projects: CvProject[];
+  setProjects: Dispatch<SetStateAction<CvProject[]>>;
+}

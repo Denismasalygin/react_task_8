@@ -25,6 +25,7 @@ import type {
   CvProjectDialogMode,
   CvProjectDisplay,
   CvProjectFormValues,
+  CvProjectsSectionProps,
 } from "../model/cv-projects.types";
 
 import { CvProjectDialog } from "../components/cv-project-dialog/cvProjectDialog";
@@ -39,7 +40,10 @@ function formatProjectDate(date: string | null, tillNow: string) {
   return `${day}/${month}/${year}`;
 }
 
-export function CvProjectsSection() {
+export function CvProjectsSection({
+  projects: initialProjects,
+  setProjects,
+}: CvProjectsSectionProps) {
   const t = useTranslations("cvs");
 
   const {
@@ -52,7 +56,7 @@ export function CvProjectsSection() {
     handleAddProject,
     handleUpdateProject,
     handleDeleteProject,
-  } = useCvProjects();
+  } = useCvProjects(initialProjects, setProjects);
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [dialogMode, setDialogMode] = useState<CvProjectDialogMode>("create");

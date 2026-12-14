@@ -1,27 +1,116 @@
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { INITIAL_GROUPS_MOCK, SKILL_CATALOG_MOCK } from "./skills.mock";
-import type { ModalMode, ProfileSkill, SkillMastery, SkillGroup } from "./skills.types";
+import {
+  addProfileSkill,
+  deleteProfileSkill,
+  getProfileSkills,
+  getSkillCatalog,
+  getSkillCategories,
+  updateProfileSkill,
+} from "../api/skills.api";
 
-export function useSkillsSection(isEditable: boolean) {
-  const [groups, setGroups] = useState<SkillGroup[]>(INITIAL_GROUPS_MOCK);
+import type { BackendCategory } from "../api/skills.api";
+
+import type {
+  ModalMode,
+  ProfileSkill,
+  SkillMastery,
+  SkillGroup,
+  SkillCatalogItem,
+} from "./skills.types";
+
+export function useSkillsSection(userId: string, isEditable: boolean) {
+  const [groups, setGroups] = useState<SkillGroup[]>([]);
+  const [catalog, setCatalog] = useState<SkillCatalogItem[]>([]);
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedSkillId, setSelectedSkillId] = useState("");
   const [selectedMastery, setSelectedMastery] = useState<SkillMastery | "">("");
   const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
-
   const [isRemoving, setIsRemoving] = useState(false);
   const [selectedForRemoval, setSelectedForRemoval] = useState<string[]>([]);
 
-  const allSkills = groups.flatMap((group) => group.skills);
+  const buildGroups = useCallback(
+    (
+      profileSkills: ProfileSkill[],
+      skillCatalog: SkillCatalogItem[],
+      categories: BackendCategory[],
+    ): SkillGroup[] => {
+      const categoryMap = new Map(categories.map((category) => [category.id, category]));
 
-  const availableSkills = SKILL_CATALOG_MOCK.filter(
-    (catalogSkill) => !allSkills.some((skill) => skill.name === catalogSkill.name),
+      const groupedSkills = new Map<string, ProfileSkill[]>();
+
+      profileSkills.forEach((skill) => {
+        const catalogSkill = skillCatalog.find((item) => item.name === skill.name);
+
+        if (!catalogSkill || !categoryMap.has(catalogSkill.categoryId)) return;
+
+        const currentSkills = groupedSkills.get(catalogSkill.categoryId) ?? [];
+
+        currentSkills.push(skill);
+        groupedSkills.set(catalogSkill.categoryId, currentSkills);
+      });
+
+      return [...groupedSkills.entries()]
+        .map(([categoryId, skills]) => {
+          const category = categoryMap.get(categoryId)!;
+
+          return {
+            id: category.id,
+            title: category.name,
+            skills,
+          };
+        })
+        .sort((a, b) => (categoryMap.get(a.id)?.order ?? 0) - (categoryMap.get(b.id)?.order ?? 0));
+    },
+    [],
+  );
+
+  const loadSkills = useCallback(async () => {
+    const [profileSkills, skillCatalog, categories] = await Promise.all([
+      getProfileSkills(userId),
+      getSkillCatalog(),
+      getSkillCategories(),
+    ]);
+
+    setCatalog(skillCatalog);
+    setGroups(buildGroups(profileSkills, skillCatalog, categories));
+  }, [userId, buildGroups]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const load = async () => {
+      try {
+        await loadSkills();
+      } catch (error) {
+        if (isMounted) {
+          console.error("Failed to load profile skills:", error);
+        }
+      }
+    };
+
+    void load();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [loadSkills]);
+
+  const allSkills = useMemo(() => groups.flatMap((group) => group.skills), [groups]);
+
+  const availableSkills = useMemo(
+    () =>
+      catalog.filter(
+        (catalogSkill) => !allSkills.some((skill) => skill.name === catalogSkill.name),
+      ),
+    [catalog, allSkills],
   );
 
   const editingSkill = allSkills.find((skill) => skill.id === editingSkillId);
 
   const handleAdd = () => {
+    if (!isEditable) return;
+
     setSelectedSkillId("");
     setSelectedMastery("");
     setEditingSkillId(null);
@@ -42,50 +131,38 @@ export function useSkillsSection(isEditable: boolean) {
     setEditingSkillId(null);
   };
 
-  const handleConfirm = () => {
-    if (!selectedMastery) return;
+  const handleConfirm = async () => {
+    if (!isEditable || !selectedMastery) return;
 
-    const mastery: SkillMastery = selectedMastery;
+    try {
+      if (modalMode === "add") {
+        const catalogSkill = catalog.find((skill) => skill.name === selectedSkillId);
 
-    if (modalMode === "add") {
-      const catalogSkill = SKILL_CATALOG_MOCK.find((skill) => skill.name === selectedSkillId);
+        if (!catalogSkill) return;
 
-      if (!catalogSkill) return;
+        await addProfileSkill(userId, {
+          name: catalogSkill.name,
+          categoryId: catalogSkill.categoryId,
+          mastery: selectedMastery,
+        });
+      }
 
-      setGroups((previousGroups) =>
-        previousGroups.map((group) =>
-          group.id === catalogSkill.categoryId
-            ? {
-                ...group,
-                skills: [
-                  ...group.skills,
-                  {
-                    id: `skill-${Date.now()}`,
-                    name: catalogSkill.name,
-                    mastery,
-                  },
-                ],
-              }
-            : group,
-        ),
-      );
+      if (modalMode === "update" && editingSkillId) {
+        await updateProfileSkill(userId, editingSkillId, {
+          mastery: selectedMastery,
+        });
+      }
+
+      await loadSkills();
+      handleClose();
+    } catch (error) {
+      console.error("Failed to save profile skill:", error);
     }
-
-    if (modalMode === "update" && editingSkillId) {
-      setGroups((previousGroups) =>
-        previousGroups.map((group) => ({
-          ...group,
-          skills: group.skills.map((skill) =>
-            skill.id === editingSkillId ? { ...skill, mastery } : skill,
-          ),
-        })),
-      );
-    }
-
-    handleClose();
   };
 
   const handleStartRemoving = () => {
+    if (!isEditable) return;
+
     setIsRemoving(true);
     setSelectedForRemoval([]);
   };
@@ -96,23 +173,25 @@ export function useSkillsSection(isEditable: boolean) {
   };
 
   const handleToggleRemoval = (skillId: string) => {
+    if (!isRemoving) return;
+
     setSelectedForRemoval((previous) =>
       previous.includes(skillId) ? previous.filter((id) => id !== skillId) : [...previous, skillId],
     );
   };
 
-  const handleDelete = () => {
-    if (selectedForRemoval.length === 0) return;
+  const handleDelete = async () => {
+    if (!isEditable || selectedForRemoval.length === 0) return;
 
-    setGroups((previousGroups) =>
-      previousGroups.map((group) => ({
-        ...group,
-        skills: group.skills.filter((skill) => !selectedForRemoval.includes(skill.id)),
-      })),
-    );
+    try {
+      await Promise.all(selectedForRemoval.map((skillId) => deleteProfileSkill(userId, skillId)));
 
-    setSelectedForRemoval([]);
-    setIsRemoving(false);
+      await loadSkills();
+      setSelectedForRemoval([]);
+      setIsRemoving(false);
+    } catch (error) {
+      console.error("Failed to delete profile skills:", error);
+    }
   };
 
   const isUpdateChanged =

@@ -7,6 +7,6 @@ export const POSITIONS = [
   "Project Manager",
 ] as const;
 
-export const ALLOWED_AVATAR_TYPES = ["image/png", "image/jpeg", "image/gif"];
+export const ALLOWED_AVATAR_TYPES = ["image/png", "image/jpeg"];
 
 export const MAX_AVATAR_SIZE = 500 * 1024;

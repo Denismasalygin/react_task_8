@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { INITIAL_LANGUAGES_MOCK, LANGUAGE_CATALOG_MOCK } from "./languages.mock";
+import { apiFetch } from "@/shared/lib/api";
+import { getUserById } from "@/features/employees/api/getUserById";
+import { getLanguageCatalog } from "../api/languages.api";
+
 import type { ModalMode, ProfileLanguage, Proficiency } from "./languages.types";
 
-export function useLanguagesSection(isEditable: boolean) {
-  const [languages, setLanguages] = useState<ProfileLanguage[]>(INITIAL_LANGUAGES_MOCK);
+export function useLanguagesSection(userId: string, isEditable: boolean) {
+  const [languages, setLanguages] = useState<ProfileLanguage[]>([]);
+  const [languageCatalog, setLanguageCatalog] = useState<string[]>([]);
 
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [languageName, setLanguageName] = useState("");
@@ -14,8 +18,44 @@ export function useLanguagesSection(isEditable: boolean) {
   const [isRemoving, setIsRemoving] = useState(false);
   const [selectedForRemoval, setSelectedForRemoval] = useState<string[]>([]);
 
-  const availableLanguages = LANGUAGE_CATALOG_MOCK.filter(
-    (name) => !languages.some((language) => language.name === name),
+  const loadLanguages = useCallback(async () => {
+    const [employee, catalog] = await Promise.all([getUserById(userId), getLanguageCatalog()]);
+
+    const employeeLanguages: ProfileLanguage[] = (employee.profile?.languages ?? []).map(
+      (language) => ({
+        id: language.id,
+        name: language.name,
+        proficiency: language.proficiency as Proficiency,
+      }),
+    );
+
+    setLanguages(employeeLanguages);
+    setLanguageCatalog(catalog.map((language) => language.name));
+  }, [userId]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const load = async () => {
+      try {
+        await loadLanguages();
+      } catch (error) {
+        if (isMounted) {
+          console.error("Failed to load employee languages:", error);
+        }
+      }
+    };
+
+    void load();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [loadLanguages]);
+
+  const availableLanguages = useMemo(
+    () => languageCatalog.filter((name) => !languages.some((language) => language.name === name)),
+    [languageCatalog, languages],
   );
 
   const editingLanguage = languages.find((language) => language.id === editingLanguageId);
@@ -43,35 +83,50 @@ export function useLanguagesSection(isEditable: boolean) {
     setEditingLanguageId(null);
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!isEditable || !selectedProficiency) return;
 
-    const proficiency: Proficiency = selectedProficiency;
+    try {
+      if (modalMode === "add") {
+        if (!languageName || !availableLanguages.includes(languageName)) return;
 
-    if (modalMode === "add") {
-      const languageExists = languages.some((language) => language.name === languageName);
+        const response = await apiFetch("/profile/languages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: languageName,
+            proficiency: selectedProficiency,
+            userId,
+          }),
+        });
 
-      if (!languageName || languageExists) return;
+        if (!response.ok) {
+          const result = await response.json();
+          throw new Error(result.message || "Failed to add language");
+        }
+      }
 
-      setLanguages((previousLanguages) => [
-        ...previousLanguages,
-        {
-          id: crypto.randomUUID(),
-          name: languageName,
-          proficiency,
-        },
-      ]);
+      if (modalMode === "update" && editingLanguageId) {
+        const response = await apiFetch(`/profile/languages/${editingLanguageId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            proficiency: selectedProficiency,
+            userId,
+          }),
+        });
+
+        if (!response.ok) {
+          const result = await response.json();
+          throw new Error(result.message || "Failed to update language");
+        }
+      }
+
+      await loadLanguages();
+      handleClose();
+    } catch (error) {
+      console.error("Failed to save language:", error);
     }
-
-    if (modalMode === "update" && editingLanguageId) {
-      setLanguages((previousLanguages) =>
-        previousLanguages.map((language) =>
-          language.id === editingLanguageId ? { ...language, proficiency } : language,
-        ),
-      );
-    }
-
-    handleClose();
   };
 
   const handleStartRemoving = () => {
@@ -96,15 +151,30 @@ export function useLanguagesSection(isEditable: boolean) {
     );
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!isEditable || selectedForRemoval.length === 0) return;
 
-    setLanguages((previousLanguages) =>
-      previousLanguages.filter((language) => !selectedForRemoval.includes(language.id)),
-    );
+    try {
+      await Promise.all(
+        selectedForRemoval.map(async (languageId) => {
+          const response = await apiFetch(
+            `/profile/languages/${languageId}?userId=${encodeURIComponent(userId)}`,
+            { method: "DELETE" },
+          );
 
-    setSelectedForRemoval([]);
-    setIsRemoving(false);
+          if (!response.ok) {
+            const result = await response.json();
+            throw new Error(result.message || "Failed to delete language");
+          }
+        }),
+      );
+
+      await loadLanguages();
+      setSelectedForRemoval([]);
+      setIsRemoving(false);
+    } catch (error) {
+      console.error("Failed to delete languages:", error);
+    }
   };
 
   const isUpdateChanged =

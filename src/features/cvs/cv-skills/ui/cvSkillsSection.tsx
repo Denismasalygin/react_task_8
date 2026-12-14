@@ -23,12 +23,13 @@ import { useTranslations } from "next-intl";
 import { MASTERY_LEVELS, MASTERY_OPTIONS } from "@/features/skills/model/skills.constants";
 
 import { SkillMastery } from "@/features/skills/model/skills.types";
+import type { CvSkillsSectionProps } from "@/features/skills/model/skills.types";
 
 import { useCvSkills } from "../model/useCvSkills";
 
 import styles from "@/features/skills/ui/skillsSection.module.css";
 
-export function CvSkillsSection() {
+export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSectionProps) {
   const t = useTranslations("Skills");
 
   const {
@@ -51,7 +52,7 @@ export function CvSkillsSection() {
     handleDelete,
     setSelectedSkillId,
     setSelectedMastery,
-  } = useCvSkills();
+  } = useCvSkills(initialGroups, setGroups);
 
   const getMasteryClass = (mastery: SkillMastery) => {
     switch (mastery) {

@@ -30,8 +30,19 @@ export function getInitialCvSkillsMock(): SkillGroup[] {
         },
         {
           id: "cv-skill-4",
-          name: "Next.js",
+          name: "Redux",
           mastery: SkillMastery.Master,
+        },
+      ],
+    },
+    {
+      id: "backend",
+      title: "Backend",
+      skills: [
+        {
+          id: "cv-skill-5",
+          name: "gRPC",
+          mastery: SkillMastery.Competent,
         },
       ],
     },

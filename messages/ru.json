@@ -1,9 +1,12 @@
 {
   "Navigation": {
     "employees": "Сотрудники",
+    "projects": "Проекты",
+    "resume": "Резюме",
+    "departments": "Отделы",
+    "positions": "Должности",
     "skills": "Навыки",
-    "languages": "Языки",
-    "resume": "Резюме"
+    "languages": "Языки"
   },
   "Sidebar": {
     "expand": "Развернуть меню",
@@ -11,6 +14,7 @@
   },
   "Profile": {
     "title": "Профиль",
+    "employees": "Сотрудники",
     "firstName": "Имя",
     "lastName": "Фамилия",
     "department": "Отдел",
@@ -18,9 +22,52 @@
     "uploadAvatar": "Загрузить фотографию",
     "fileHint": "PNG, JPEG или GIF, размер не более 0,5 МБ",
     "update": "Обновить",
+    "saving": "Сохранение...",
     "memberSince": "Дата регистрации",
     "avatarTypeError": "Разрешены только изображения PNG, JPEG и GIF.",
-    "avatarSizeError": "Размер изображения не должен превышать 500 КБ."
+    "avatarSizeError": "Размер изображения не должен превышать 500 КБ.",
+    "requiredFieldsError": "Имя и фамилия обязательны для заполнения.",
+    "saveError": "Не удалось обновить профиль.",
+    "tabs": {
+      "profile": "Профиль",
+      "skills": "Навыки",
+      "languages": "Языки"
+    }
+  },
+  "Employees": {
+    "avatar": "Аватар",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "email": "Email",
+    "department": "Отдел",
+    "position": "Должность",
+    "actions": "Действия",
+    "viewDetails": "Просмотреть профиль",
+    "searchPlaceholder": "Поиск сотрудников",
+    "empty": "Пользователи не найдены",
+    "loadError": "Не удалось загрузить список сотрудников",
+    "retry": "Повторить",
+    "delete": "Удалить",
+    "deleteTitle": "Удаление сотрудника",
+    "deleteConfirmation": "Вы действительно хотите удалить пользователя {email}?",
+    "deleteError": "Не удалось удалить пользователя",
+    "cancel": "Отмена",
+    "edit": "Редактировать",
+    "editTitle": "Редактирование сотрудника",
+    "role": "Роль",
+    "noDepartment": "Без отдела",
+    "noPosition": "Без должности",
+    "save": "Сохранить",
+    "editError": "Не удалось сохранить изменения",
+    "editOptionsError": "Не удалось загрузить отделы и должности",
+    "editRequiredFields": "Заполните Email, имя и фамилию",
+    "createTitle": "Создать пользователя",
+    "password": "Пароль",
+    "create": "Создать",
+    "createRequiredFields": "Заполните все обязательные поля",
+    "createOptionsError": "Не удалось загрузить отделы и должности",
+    "createError": "Не удалось создать пользователя",
+    "createUser": "СОЗДАТЬ ПОЛЬЗОВАТЕЛЯ"
   },
   "LanguageSwitcher": {
     "label": "Язык",

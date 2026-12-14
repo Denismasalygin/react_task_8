@@ -22,7 +22,7 @@ import type { LanguagesSectionProps } from "../model/languages.types";
 
 import styles from "./languagesSection.module.css";
 
-export function LanguagesSection({ isEditable }: LanguagesSectionProps) {
+export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) {
   const t = useTranslations("Languages");
 
   const {
@@ -44,7 +44,7 @@ export function LanguagesSection({ isEditable }: LanguagesSectionProps) {
     handleDelete,
     setLanguageName,
     setSelectedProficiency,
-  } = useLanguagesSection(isEditable);
+  } = useLanguagesSection(userId, isEditable);
 
   return (
     <Box className={styles.languagesPage}>

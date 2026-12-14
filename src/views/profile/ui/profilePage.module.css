@@ -57,3 +57,13 @@
     font-size: var(--font-size-link);
   }
 }
+.breadcrumbs :global(.MuiLink-root) {
+  color: var(--color-text-secondary) !important;
+}
+
+.breadcrumbs :global(.MuiTypography-root) {
+  color: var(--color-text-primary) !important;
+}
+.breadcrumbs :global(.MuiBreadcrumbs-separator) {
+  color: var(--color-text-secondary) !important;
+}

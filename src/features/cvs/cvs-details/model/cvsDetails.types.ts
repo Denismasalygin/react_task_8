@@ -8,4 +8,4 @@ export interface CvDetailsValues {
   description: string;
 }
 
-export type CvTab = "details" | "skills" | "projects";
+export type CvTab = "details" | "skills" | "projects" | "preview";

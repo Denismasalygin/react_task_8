@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 
-import { AVAILABLE_PROJECTS_MOCK, INITIAL_CV_PROJECTS_MOCK } from "./cv-projects.mock";
+import type { Dispatch, SetStateAction } from "react";
+
+import { AVAILABLE_PROJECTS_MOCK } from "./cv-projects.mock";
 
 import type {
   CvProject,
@@ -9,9 +11,10 @@ import type {
   CvProjectSortDirection,
 } from "./cv-projects.types";
 
-export function useCvProjects() {
-  const [projects, setProjects] = useState<CvProject[]>(INITIAL_CV_PROJECTS_MOCK);
-
+export function useCvProjects(
+  projects: CvProject[],
+  setProjects: Dispatch<SetStateAction<CvProject[]>>,
+) {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortDirection, setSortDirection] = useState<CvProjectSortDirection>("desc");
 

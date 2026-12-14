@@ -26,7 +26,7 @@ import type { SkillsSectionProps } from "../model/skills.types";
 
 import styles from "./skillsSection.module.css";
 
-export function SkillsSection({ isEditable }: SkillsSectionProps) {
+export function SkillsSection({ userId, isEditable }: SkillsSectionProps) {
   const t = useTranslations("Skills");
 
   const {
@@ -49,7 +49,7 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
     handleDelete,
     setSelectedSkillId,
     setSelectedMastery,
-  } = useSkillsSection(isEditable);
+  } = useSkillsSection(userId, isEditable);
 
   const getMasteryClass = (mastery: SkillMastery) => {
     switch (mastery) {
@@ -73,7 +73,7 @@ export function SkillsSection({ isEditable }: SkillsSectionProps) {
       <Box className={styles.content}>
         {groups.map((group) => (
           <Box key={group.id} className={styles.group}>
-            <Typography className={styles.groupTitle}>{t(`categories.${group.id}`)}</Typography>
+            <Typography className={styles.groupTitle}>{group.title}</Typography>
 
             <Stack className={styles.skillList}>
               {group.skills.map((skill) => {

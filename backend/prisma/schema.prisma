@@ -138,19 +138,20 @@ model Cv {
 
 model ProfileSkill {
   id         String   @id @default(uuid())
-  name       String
-  categoryId String
+  name       String   @default("")
+  categoryId String   @default("")
   mastery    String   @default("Novice") // Novice, Advanced, Competent, Expert, Master
 
   profile_id String
   profile    Profile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+  
 
   @@map("profile_skills")
 }
 
 model ProfileLanguage {
   id          String   @id @default(uuid())
-  name        String
+  name        String   @default("")
   proficiency String   @default("A1") // A1, A2, B1, B2, C1, C2, Native
 
   profile_id  String

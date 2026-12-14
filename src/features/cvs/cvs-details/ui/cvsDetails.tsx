@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
@@ -9,8 +9,20 @@ import { Box, Button, TextField, Typography } from "@mui/material";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
 import { getInitialCvsMock } from "../../cvs-section/model/cvs.mock";
+import { getInitialCvSkillsMock } from "../../cv-skills/model/cv-skills.mock";
+import {
+  INITIAL_CV_PROJECTS_MOCK,
+  AVAILABLE_PROJECTS_MOCK,
+} from "../../cv-projects/model/cv-projects.mock";
+import { INITIAL_LANGUAGES_MOCK } from "@/features/languages/model/languages.mock";
+
+import type { SkillGroup } from "@/features/skills/model/skills.types";
+import type { CvProject, CvProjectDisplay } from "../../cv-projects/model/cv-projects.types";
+
 import { CvSkillsSection } from "../../cv-skills/ui/cvSkillsSection";
 import { CvProjectsSection } from "../../cv-projects/ui/cvProjectsSection";
+import { CvPreview } from "../../cv-preview/ui/cvPreview";
+
 import type { CvsDetailsProps, CvDetailsValues, CvTab } from "../model/cvsDetails.types";
 
 import styles from "./cvsDetails.module.css";
@@ -37,6 +49,19 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
     description: cv?.description ?? "",
   });
 
+  const [skills, setSkills] = useState<SkillGroup[]>(getInitialCvSkillsMock);
+  const [projects, setProjects] = useState<CvProject[]>(INITIAL_CV_PROJECTS_MOCK);
+
+  const displayedProjects = useMemo<CvProjectDisplay[]>(() => {
+    return projects.flatMap((participation) => {
+      const project = AVAILABLE_PROJECTS_MOCK.find((item) => item.id === participation.projectId);
+
+      if (!project) return [];
+
+      return [{ ...participation, project }];
+    });
+  }, [projects]);
+
   if (!cv) {
     return (
       <Box className={styles.notFound}>
@@ -60,6 +85,11 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
       education,
       description,
     });
+  };
+
+  const previewCv = {
+    ...cv,
+    ...savedValues,
   };
 
   return (
@@ -96,7 +126,10 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
           {t("projects")}
         </Button>
 
-        <Button className={styles.tab} disabled>
+        <Button
+          className={`${styles.tab} ${activeTab === "preview" ? styles.activeTab : ""}`}
+          onClick={() => setActiveTab("preview")}
+        >
           {t("preview")}
         </Button>
       </Box>
@@ -158,8 +191,23 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
         </Box>
       )}
 
-      {activeTab === "skills" && <CvSkillsSection key={cvId} />}
-      {activeTab === "projects" && <CvProjectsSection key={cvId} />}
+      {activeTab === "skills" && (
+        <CvSkillsSection key={cvId} groups={skills} setGroups={setSkills} />
+      )}
+
+      {activeTab === "projects" && (
+        <CvProjectsSection key={cvId} projects={projects} setProjects={setProjects} />
+      )}
+
+      {activeTab === "preview" && (
+        <CvPreview
+          cv={previewCv}
+          employeeName={user?.profile?.full_name || employeeEmail}
+          skills={skills}
+          languages={INITIAL_LANGUAGES_MOCK}
+          projects={displayedProjects}
+        />
+      )}
     </Box>
   );
 }

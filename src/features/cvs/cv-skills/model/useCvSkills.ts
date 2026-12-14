@@ -9,11 +9,10 @@ import type {
   ModalMode,
 } from "@/features/skills/model/skills.types";
 
-import { getInitialCvSkillsMock } from "./cv-skills.mock";
-
-export function useCvSkills() {
-  const [groups, setGroups] = useState<SkillGroup[]>(getInitialCvSkillsMock);
-
+export function useCvSkills(
+  groups: SkillGroup[],
+  setGroups: React.Dispatch<React.SetStateAction<SkillGroup[]>>,
+) {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedSkillId, setSelectedSkillId] = useState("");
   const [selectedMastery, setSelectedMastery] = useState<SkillMastery | "">("");

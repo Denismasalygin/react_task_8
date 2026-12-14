@@ -5,6 +5,7 @@ import {
   updateProfileController,
 } from "./profile.controller";
 import { authMiddleware } from "../../middlewares/auth.middleware";
+import { handleAvatarUploadError, uploadAvatar } from "../../middlewares/upload.middleware";
 
 const router = Router();
 
@@ -12,6 +13,6 @@ router.use(authMiddleware);
 
 router.get("/", getProfileController);
 router.post("/", createProfileController);
-router.patch("/", updateProfileController);
+router.patch("/", uploadAvatar.single("avatar"), handleAvatarUploadError, updateProfileController);
 
 export default router;

@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import path from "path";
 
 import authRoutes from "./features/auth/auth.routes";
 import usersRoutes from "./features/users/users.routes";
@@ -34,6 +35,8 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
 
 app.use("/api/cvs", cvPdfRoutes);
 app.use("/api/cvs", cvPreviewRoutes);

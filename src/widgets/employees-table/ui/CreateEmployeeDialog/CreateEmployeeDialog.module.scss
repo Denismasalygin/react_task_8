@@ -1,0 +1,127 @@
+.dialogPaper {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.dialogTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 12px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+}
+
+.closeButton {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent {
+  padding: 16px 24px 24px !important;
+
+  :global(.MuiOutlinedInput-root) {
+    min-height: 48px;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    border-radius: 4px;
+  }
+
+  :global(.MuiOutlinedInput-input) {
+    padding: 14px 12px;
+    font-size: var(--font-size-input);
+  }
+
+  :global(.MuiOutlinedInput-input::placeholder) {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  :global(.MuiInputLabel-root) {
+    color: var(--color-text-secondary);
+  }
+
+  :global(.MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-border);
+  }
+
+  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-text-secondary);
+  }
+
+  :global(.MuiInputLabel-root.Mui-focused) {
+    color: var(--color-accent);
+  }
+
+  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-accent);
+  }
+
+  :global(.MuiSelect-icon) {
+    color: var(--color-text-secondary);
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.dialogActions {
+  padding: 12px 24px 24px;
+  gap: 12px;
+
+  :global(.MuiButton-root) {
+    min-width: 110px;
+    border-radius: 8px;
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.cancelButton {
+  color: var(--color-text-secondary) !important;
+}
+
+.createButton {
+  color: #fff !important;
+  background-color: var(--color-error) !important;
+  box-shadow: none !important;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.error {
+  margin-top: 16px;
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dialogTitle {
+    padding: 20px 20px 12px;
+  }
+
+  .dialogContent {
+    padding: 16px 20px 20px !important;
+  }
+
+  .dialogActions {
+    padding: 12px 20px 20px;
+  }
+}

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Avatar } from "@mui/material";
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
+import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
 import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
 
 import type { BottomProps } from "./BottomProps.types";
@@ -23,6 +24,8 @@ export default function Bottom({ collapsed }: BottomProps) {
   const initials = user?.profile
     ? `${user.profile.first_name.charAt(0)}${user.profile.last_name.charAt(0)}`
     : (user?.email?.charAt(0).toUpperCase() ?? "P");
+
+  const avatarUrl = getAvatarUrl(user?.profile?.avatar ?? null);
 
   const handleProfileClick = () => {
     if (user) {
@@ -43,14 +46,13 @@ export default function Bottom({ collapsed }: BottomProps) {
         className={clsx(styles.profile, {
           [styles.profileCollapsed]: collapsed,
         })}
+        aria-label={fullName}
       >
-        <Avatar src={user?.profile?.avatar ?? undefined} className={styles.avatar}>
+        <Avatar src={avatarUrl ?? undefined} className={styles.avatar}>
           {initials}
         </Avatar>
 
-        {!collapsed && (
-          <span className={styles.profileLabel}>{user?.profile?.full_name || "Profile"}</span>
-        )}
+        {!collapsed && <span className={styles.profileLabel}>{fullName}</span>}
       </button>
     </div>
   );
