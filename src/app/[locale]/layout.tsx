@@ -1,26 +1,35 @@
-import { Roboto } from "next/font/google";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Roboto } from "next/font/google";
+import type { CSSProperties } from "react";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
-import { hasLocale } from "next-intl";
-
-import Providers from "../providers/Providers";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import type { LocaleLayoutProps } from "./layout.types";
+import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
+import type { LocaleLayoutProps } from "./types/LocaleLayoutProps.types";
+import { getLocaleMetadata } from "./metadata";
+import Providers from "../providers/Providers";
+import ThemeScript from "../providers/ThemeScript";
+import styles from "./layout.module.scss";
 import "../globals.scss";
 
 const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "react_task_8",
-  description: "React application built with Next.js",
-};
+const fontStyles = {
+  "--font-family-roboto": roboto.style.fontFamily,
+} as CSSProperties;
+
+export async function generateMetadata({
+  params,
+}: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  return getLocaleMetadata(locale);
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,14 +44,20 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   setRequestLocale(locale);
 
-  const messages = await getMessages();
-
   return (
-    <html lang={locale} className={roboto.variable}>
+    <html lang={locale} style={fontStyles} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <ThemeScript />
+
+        <NextIntlClientProvider>
           <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-            <Providers>{children}</Providers>
+            <Providers>
+              <div className={styles.app}>
+                <Sidebar />
+
+                <SwipeNavigation className={styles.content}>{children}</SwipeNavigation>
+              </div>
+            </Providers>
           </AppRouterCacheProvider>
         </NextIntlClientProvider>
       </body>

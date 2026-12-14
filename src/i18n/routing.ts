@@ -1,7 +1,10 @@
 import { defineRouting } from "next-intl/routing";
+import { Locale } from "./locale.enum";
+import { SUPPORTED_LOCALES } from "./supported-locales";
 
 export const routing = defineRouting({
-  locales: ["ru", "en"],
-  defaultLocale: "ru",
+  locales: SUPPORTED_LOCALES,
+  defaultLocale: Locale.Ru,
   localePrefix: "always",
+  localeDetection: false,
 });
