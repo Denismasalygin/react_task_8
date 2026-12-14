@@ -182,9 +182,29 @@ export const logoutController = async (_req: Request, res: Response) => {
   }
 };
 
+const SUPPORTED_LOCALES = ["ru", "en"] as const;
+
+const getResetPasswordUrl = (token: string, locale: string) => {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+
+  if (!appUrl) {
+    throw new Error("NEXT_PUBLIC_APP_URL is not configured");
+  }
+
+  const normalizedLocale = SUPPORTED_LOCALES.includes(locale as (typeof SUPPORTED_LOCALES)[number])
+    ? locale
+    : "ru";
+
+  const url = new URL(`/${normalizedLocale}/auth/reset-password`, appUrl);
+
+  url.searchParams.set("token", token);
+
+  return url.toString();
+};
+
 export const forgotPasswordController = async (req: Request, res: Response) => {
   try {
-    const { email } = req.body;
+    const { email, locale } = req.body;
 
     const emailValidation = emailSchema.safeParse(email);
 
@@ -195,6 +215,8 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
 
     const token = await requestPasswordReset(emailValidation.data.toLowerCase());
 
+    const shouldExposeResetUrl = process.env.ENABLE_PASSWORD_RESET_URL === "true";
+
     const response: {
       message: string;
       resetUrl?: string;
@@ -202,8 +224,8 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
       message: "If an account with this email exists, a password reset link has been generated.",
     };
 
-    if (token && process.env.NODE_ENV !== "production") {
-      response.resetUrl = `http://localhost:3000/auth/reset-password?token=${token}`;
+    if (token && shouldExposeResetUrl) {
+      response.resetUrl = getResetPasswordUrl(token, typeof locale === "string" ? locale : "ru");
     }
 
     res.status(200).json(response);

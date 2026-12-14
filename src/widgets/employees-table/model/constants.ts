@@ -1,0 +1,2 @@
+export const EMPLOYEE_TABLE_COLUMN_COUNT = 7;
+export const EMPLOYEE_ROWS_PER_PAGE_OPTIONS = [5, 10, 25, 50];

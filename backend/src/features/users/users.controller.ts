@@ -64,6 +64,14 @@ const isOptionalId = (value: unknown): value is string | null | undefined => {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_BYTES = 72;
+
+const isPasswordLengthValid = (password: string): boolean => {
+  const passwordBytes = Buffer.byteLength(password, "utf8");
+
+  return password.length >= MIN_PASSWORD_LENGTH && passwordBytes <= MAX_PASSWORD_BYTES;
+};
 
 export const createUserController = async (req: Request, res: Response) => {
   const body = req.body as Record<string, unknown> | null;
@@ -81,7 +89,7 @@ export const createUserController = async (req: Request, res: Response) => {
     !isNonEmptyString(email) ||
     !EMAIL_REGEX.test(email.trim()) ||
     !isNonEmptyString(password) ||
-    password.length < 8 ||
+    !isPasswordLengthValid(password) ||
     !isNonEmptyString(first_name) ||
     !isNonEmptyString(last_name) ||
     !isOptionalId(department_id) ||
@@ -153,8 +161,10 @@ export const updateUserController = async (req: Request, res: Response) => {
     return;
   }
 
-  if (password !== undefined && (!isNonEmptyString(password) || password.length < 8)) {
-    res.status(400).json({ message: "Invalid password" });
+  if (password !== undefined && (!isNonEmptyString(password) || !isPasswordLengthValid(password))) {
+    res.status(400).json({
+      message: "Password must be at least 8 characters and no more than 72 bytes",
+    });
     return;
   }
 

@@ -199,10 +199,11 @@ export const getUserById = async (id: string) => {
 
 export const createUser = async (data: CreateUserInput) => {
   const passwordHash = await bcrypt.hash(data.password, 12);
+  const normalizedEmail = data.email.trim().toLowerCase();
 
   return prisma.user.create({
     data: {
-      email: data.email.trim(),
+      email: normalizedEmail,
       password_hash: passwordHash,
       role: data.role,
 
@@ -281,7 +282,7 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
     const userData: Prisma.UserUpdateInput = {};
 
     if (data.email !== undefined) {
-      userData.email = data.email.trim();
+      userData.email = data.email.trim().toLowerCase();
     }
 
     if (data.role !== undefined) {
