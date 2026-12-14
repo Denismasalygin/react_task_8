@@ -23,14 +23,14 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.use("/auth", authRoutes);
-app.use("/users", usersRoutes);
-app.use("/profile", profileApiRoutes);
-app.use("/reference", referenceRoutes);
-app.use("/projects", projectsRoutes);
-app.use("/cvs", cvsApiRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/profile", profileApiRoutes);
+app.use("/api/reference", referenceRoutes);
+app.use("/api/projects", projectsRoutes);
+app.use("/api/cvs", cvsApiRoutes);
 
-app.get("/health", (_req, res) => {
+app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
