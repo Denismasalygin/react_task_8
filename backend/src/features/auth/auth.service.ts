@@ -5,7 +5,7 @@ import { prisma } from "../../lib/prisma";
 import { Prisma } from "@prisma/client";
 
 const ACCESS_TOKEN_TTL = "15m";
-const REFRESH_TOKEN_TTL_DAYS = 30;
+const REFRESH_TOKEN_TTL_DAYS = Number(process.env.REFRESH_TOKEN_TTL_DAYS);
 
 const getJwtSecret = () => {
   const secret = process.env.JWT_SECRET;
