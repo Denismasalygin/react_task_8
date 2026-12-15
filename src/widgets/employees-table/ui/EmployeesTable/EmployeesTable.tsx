@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
+  Alert,
   Box,
   CircularProgress,
   Paper,
@@ -27,6 +28,7 @@ import styles from "./EmployeesTable.module.scss";
 import EmployeeTableHead from "../EmployeeTableHead/EmployeeTableHead";
 import EmployeeActionsMenu from "../EmployeeActionsMenu/EmployeeActionsMenu";
 import EmployeeTableStatusRow from "../EmployeeTableStatusRow/EmployeeTableStatusRow";
+import { EMPLOYEE_ROWS_PER_PAGE_OPTIONS } from "../../model/constants";
 
 export default function EmployeesTable({
   onAddEmployee,
@@ -41,25 +43,23 @@ export default function EmployeesTable({
   const {
     employees,
     pagination,
-
     searchInput,
     handleSearchChange,
-
     sortBy,
     order,
     handleSort,
-
     page,
     rowsPerPage,
     handlePageChange,
     handleRowsPerPageChange,
-
     loading,
     error,
     handleRetry,
   } = useEmployeesTable();
+
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+  const [actionError, setActionError] = useState("");
 
   const handleOpenMenu = (event: MouseEvent<HTMLElement>, employee: Employee) => {
     setMenuAnchor(event.currentTarget);
@@ -71,15 +71,23 @@ export default function EmployeesTable({
   };
 
   const handleEdit = () => {
-    if (!selectedEmployee) return;
+    if (!selectedEmployee) {
+      setActionError(t("errors.employeeNotSelected"));
+      return;
+    }
 
+    setActionError("");
     onEditEmployee(selectedEmployee);
     handleCloseMenu();
   };
 
   const handleDelete = () => {
-    if (!selectedEmployee) return;
+    if (!selectedEmployee) {
+      setActionError(t("errors.employeeNotSelected"));
+      return;
+    }
 
+    setActionError("");
     onDeleteEmployee(selectedEmployee);
     handleCloseMenu();
   };
@@ -90,12 +98,46 @@ export default function EmployeesTable({
     handleSort(field);
   };
 
+  const renderTableContent = () => {
+    if (employees.length === 0 && loading) {
+      return <EmployeePlaceholderRows count={rowsPerPage} />;
+    }
+
+    if (error && employees.length === 0) {
+      return <EmployeeTableStatusRow message={t("loadError")} height={rowsPerPage * 56} />;
+    }
+
+    if (employees.length === 0) {
+      return <EmployeeTableStatusRow message={t("empty")} height={rowsPerPage * 56} />;
+    }
+
+    return (
+      <>
+        <EmployeeTableRows
+          employees={employees}
+          currentUserId={user?.id}
+          isAdmin={isAdmin}
+          onOpenMenu={handleOpenMenu}
+          onViewEmployee={onViewEmployee}
+        />
+
+        <EmployeePlaceholderRows count={rowsPerPage - employees.length} />
+      </>
+    );
+  };
+
   return (
     <Box className={styles.container}>
       <Box className={styles.toolbar}>
         <EmployeeSearch value={searchInput} onChange={handleSearchChange} />
         <EmployeeAddButton isAdmin={isAdmin} onClick={onAddEmployee} />
       </Box>
+
+      {actionError && (
+        <Alert severity="error" onClose={() => setActionError("")}>
+          {actionError}
+        </Alert>
+      )}
 
       {error && <EmployeeLoadError message={error} onRetry={handleRetry} />}
 
@@ -104,27 +146,7 @@ export default function EmployeesTable({
           <Table className={styles.table}>
             <EmployeeTableHead sortBy={sortBy} order={order} onSortClick={handleSortClick} />
 
-            <TableBody>
-              {employees.length === 0 && loading ? (
-                <EmployeePlaceholderRows count={rowsPerPage} />
-              ) : error && employees.length === 0 ? (
-                <EmployeeTableStatusRow message={t("loadError")} height={rowsPerPage * 56} />
-              ) : employees.length === 0 ? (
-                <EmployeeTableStatusRow message={t("empty")} height={rowsPerPage * 56} />
-              ) : (
-                <>
-                  <EmployeeTableRows
-                    employees={employees}
-                    currentUserId={user?.id}
-                    isAdmin={isAdmin}
-                    onOpenMenu={handleOpenMenu}
-                    onViewEmployee={onViewEmployee}
-                  />
-
-                  <EmployeePlaceholderRows count={rowsPerPage - employees.length} />
-                </>
-              )}
-            </TableBody>
+            <TableBody>{renderTableContent()}</TableBody>
           </Table>
 
           {loading && (
@@ -141,7 +163,7 @@ export default function EmployeesTable({
           rowsPerPage={rowsPerPage}
           onPageChange={handlePageChange}
           onRowsPerPageChange={handleRowsPerPageChange}
-          rowsPerPageOptions={[5, 10, 25, 50]}
+          rowsPerPageOptions={EMPLOYEE_ROWS_PER_PAGE_OPTIONS}
           labelRowsPerPage={t("rowsPerPage")}
           className={styles.pagination}
         />

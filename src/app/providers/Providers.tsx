@@ -3,8 +3,8 @@
 import type { ProvidersProps } from "./ProvidersProps.types";
 import ThemeInitializer from "./ThemeInitializer";
 import { useEffect } from "react";
-import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getCurrentUser } from "@/features/auth/api/user.api";
+import { useAuthStore } from "@/features/auth/model/auth.store";
 
 export default function Providers({ children }: ProvidersProps) {
   const setUser = useAuthStore((state) => state.setUser);

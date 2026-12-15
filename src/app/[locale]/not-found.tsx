@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALE_NAMES } from "@/i18n/locale-names";
 import { SUPPORTED_LOCALES } from "@/i18n/supported-locales";
 import styles from "./not-found.module.scss";
+import { APP_ROUTES } from "@/shared/constants/app-routes";
 
 export default function NotFound() {
   const t = useTranslations("NotFoundPage");
@@ -16,7 +17,7 @@ export default function NotFound() {
 
       <p>{t("description")}</p>
 
-      <Link href="/employees" className={styles.homeLink}>
+      <Link href={APP_ROUTES.employees} className={styles.homeLink}>
         {t("backHome")}
         <span aria-hidden="true">→</span>
       </Link>

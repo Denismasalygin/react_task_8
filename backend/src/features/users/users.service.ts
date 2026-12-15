@@ -17,7 +17,7 @@ const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 100;
 
-const allowedSortFields = [
+export const allowedSortFields = [
   "full_name",
   "first_name",
   "last_name",
@@ -28,7 +28,8 @@ const allowedSortFields = [
   "created_at",
 ] as const;
 
-type SortField = (typeof allowedSortFields)[number];
+export type SortField = (typeof allowedSortFields)[number];
+export type SortOrder = "asc" | "desc";
 
 const isSortField = (value: string): value is SortField => {
   return allowedSortFields.some((field) => field === value);
@@ -40,8 +41,6 @@ const getOrderBy = (
 ): Prisma.UserOrderByWithRelationInput => {
   switch (sortField) {
     case "full_name":
-      return { profile: { full_name: sortOrder } };
-
     case "first_name":
       return { profile: { first_name: sortOrder } };
 
@@ -90,7 +89,6 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
             profile: {
               is: {
                 OR: [
-                  { full_name: { contains: normalizedSearch } },
                   { first_name: { contains: normalizedSearch } },
                   { last_name: { contains: normalizedSearch } },
                 ],
@@ -128,7 +126,6 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
           select: {
             first_name: true,
             last_name: true,
-            full_name: true,
             avatar: true,
           },
         },
@@ -150,7 +147,7 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
 };
 
 export const getUserById = async (id: string) => {
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id },
     select: {
       id: true,
@@ -184,14 +181,29 @@ export const getUserById = async (id: string) => {
       },
     },
   });
+
+  if (!user) {
+    return null;
+  }
+
+  return {
+    ...user,
+    profile: user.profile
+      ? {
+          ...user.profile,
+          full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+        }
+      : null,
+  };
 };
 
 export const createUser = async (data: CreateUserInput) => {
   const passwordHash = await bcrypt.hash(data.password, 12);
+  const normalizedEmail = data.email.trim().toLowerCase();
 
   return prisma.user.create({
     data: {
-      email: data.email.trim(),
+      email: normalizedEmail,
       password_hash: passwordHash,
       role: data.role,
 
@@ -211,7 +223,6 @@ export const createUser = async (data: CreateUserInput) => {
         create: {
           first_name: data.first_name.trim(),
           last_name: data.last_name.trim(),
-          full_name: `${data.first_name.trim()} ${data.last_name.trim()}`,
         },
       },
     },
@@ -240,7 +251,6 @@ export const createUser = async (data: CreateUserInput) => {
         select: {
           first_name: true,
           last_name: true,
-          full_name: true,
           avatar: true,
         },
       },
@@ -272,7 +282,7 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
     const userData: Prisma.UserUpdateInput = {};
 
     if (data.email !== undefined) {
-      userData.email = data.email.trim();
+      userData.email = data.email.trim().toLowerCase();
     }
 
     if (data.role !== undefined) {
@@ -359,7 +369,6 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
           select: {
             first_name: true,
             last_name: true,
-            full_name: true,
             avatar: true,
           },
         },

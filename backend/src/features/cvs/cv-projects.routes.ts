@@ -4,14 +4,11 @@ import {
   deleteCvProjectController,
   updateCvProjectController,
 } from "./cv-projects.controller";
-import { authMiddleware } from "../../middlewares/auth.middleware";
 
 const router = Router();
 
-router.use(authMiddleware);
-
-router.post("/:cvId/projects", addCvProjectController);
-router.patch("/:cvId/projects/:cvProjectId", updateCvProjectController);
-router.delete("/:cvId/projects/:cvProjectId", deleteCvProjectController);
+router.post("/:cvId", addCvProjectController);
+router.patch("/:cvId/:cvProjectId", updateCvProjectController);
+router.delete("/:cvId/:cvProjectId", deleteCvProjectController);
 
 export default router;

@@ -1,6 +1,24 @@
+import { createSignupSchema } from "./signup";
+import { createLoginSchema } from "./login";
 import { describe, expect, it } from "vitest";
-import { signupSchema } from "./signup";
-import { loginSchema } from "./login";
+
+const commonMessages = {
+  emailRequired: "Email is required",
+  emailInvalid: "Invalid email",
+  passwordRequired: "Password is required",
+};
+
+const loginMessages = {
+  ...commonMessages,
+};
+
+const signupMessages = {
+  ...commonMessages,
+  passwordMinLength: "Password must contain at least 8 characters",
+};
+
+const loginSchema = createLoginSchema(loginMessages);
+const signupSchema = createSignupSchema(signupMessages);
 
 describe("loginSchema", () => {
   it("accepts valid credentials", () => {
