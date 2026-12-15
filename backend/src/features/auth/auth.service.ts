@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "../../lib/prisma";
+import { Prisma } from "@prisma/client";
 
 const ACCESS_TOKEN_TTL = "15m";
 const REFRESH_TOKEN_TTL_DAYS = 30;
@@ -62,24 +63,34 @@ export const signup = async (email: string, password: string) => {
 
   const passwordHash = await bcrypt.hash(password, 12);
 
-  const user = await prisma.user.create({
-    data: {
-      email,
-      password_hash: passwordHash,
-    },
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      profile: {
-        select: {
-          first_name: true,
-          last_name: true,
-          avatar: true,
+  let user;
+
+  try {
+    user = await prisma.user.create({
+      data: {
+        email,
+        password_hash: passwordHash,
+      },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        profile: {
+          select: {
+            first_name: true,
+            last_name: true,
+            avatar: true,
+          },
         },
       },
-    },
-  });
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      throw new Error("EMAIL_ALREADY_EXISTS");
+    }
+
+    throw error;
+  }
 
   const tokens = await createTokenPair(user.id, user.role);
 

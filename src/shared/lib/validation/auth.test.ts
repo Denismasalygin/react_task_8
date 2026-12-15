@@ -1,5 +1,6 @@
 import { createSignupSchema } from "./signup";
 import { createLoginSchema } from "./login";
+import { describe, expect, it } from "vitest";
 
 const commonMessages = {
   emailRequired: "Email is required",

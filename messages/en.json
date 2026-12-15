@@ -48,7 +48,10 @@
     "empty": "No employees found",
     "loadError": "Failed to load employees",
     "retry": "Retry",
-    "close": "Close"
+    "close": "Close",
+    "errors": {
+      "employeeNotSelected": "Unable to perform this action: no employee selected."
+    }
   },
   "Login": {
     "title": "Sign in",

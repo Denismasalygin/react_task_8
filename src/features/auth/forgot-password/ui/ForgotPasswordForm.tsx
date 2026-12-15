@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -16,6 +16,7 @@ import type { ForgotPasswordFormValues } from "../model/forgot-password.types";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("ForgotPassword");
+  const locale = useLocale();
 
   const [serverError, setServerError] = useState("");
   const [message, setMessage] = useState("");
@@ -43,7 +44,7 @@ export function ForgotPasswordForm() {
     setResetUrl("");
 
     try {
-      const result = await forgotPassword(values.email);
+      const result = await forgotPassword(values.email, locale);
 
       setMessage(t("requestSuccess"));
 

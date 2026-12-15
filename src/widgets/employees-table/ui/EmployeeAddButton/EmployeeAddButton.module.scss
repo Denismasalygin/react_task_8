@@ -1,0 +1,27 @@
+.addButton:global(.MuiButton-root) {
+  padding: 6px 8px;
+  border: none;
+
+  background-color: transparent;
+  color: var(--color-employee-add-button);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-base);
+
+  &:hover {
+    color: var(--color-employee-add-button-hover);
+  }
+
+  &:active {
+    color: var(--color-employee-add-button-active);
+  }
+
+  :global(.MuiButton-startIcon) {
+    margin-right: 6px;
+  }
+
+  :global(.MuiSvgIcon-root) {
+    font-size: 24px;
+  }
+}
