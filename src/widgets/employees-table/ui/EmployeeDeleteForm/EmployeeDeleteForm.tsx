@@ -31,8 +31,8 @@ export default function EmployeeDeleteForm({
     try {
       await deleteEmployee(employee.id);
       onDeleted();
-    } catch {
-      setServerError(t("deleteError"));
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : t("deleteError"));
       setIsDeleting(false);
     }
   };

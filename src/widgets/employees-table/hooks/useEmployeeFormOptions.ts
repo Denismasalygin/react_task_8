@@ -11,25 +11,23 @@ export default function useEmployeeFormOptions() {
   const [hasOptionsError, setHasOptionsError] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
 
     async function loadOptions() {
       try {
         const [departmentsData, positionsData] = await Promise.all([
-          getDepartments(),
-          getPositions(),
+          getDepartments(controller.signal),
+          getPositions(controller.signal),
         ]);
-
-        if (!isMounted) return;
 
         setDepartments(departmentsData);
         setPositions(positionsData);
       } catch {
-        if (isMounted) {
-          setHasOptionsError(true);
-        }
+        if (controller.signal.aborted) return;
+
+        setHasOptionsError(true);
       } finally {
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           setIsLoadingOptions(false);
         }
       }
@@ -38,7 +36,7 @@ export default function useEmployeeFormOptions() {
     void loadOptions();
 
     return () => {
-      isMounted = false;
+      controller.abort();
     };
   }, []);
 

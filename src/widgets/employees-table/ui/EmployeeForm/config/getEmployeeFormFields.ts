@@ -26,8 +26,8 @@ export function getEmployeeFormFields({
       type: EmployeeFieldType.Input,
       name: EmployeeFormInputFieldName.Email,
       label: labels.email,
-      inputType: EmployeeFormInputFieldName.Email,
-      autoComplete: EmployeeFormInputFieldName.Email,
+      inputType: "email",
+      autoComplete: "email",
       required: true,
     },
     {

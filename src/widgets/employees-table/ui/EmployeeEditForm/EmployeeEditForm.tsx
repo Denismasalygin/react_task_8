@@ -75,10 +75,12 @@ export default function EmployeeEditForm({ employee, onClose, onUpdated }: Emplo
 
     try {
       await updateEmployee(employee.id, employeeData);
-      onUpdated();
-    } catch {
-      setServerError(editT("updateError"));
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : editT("updateError"));
+      return;
     }
+
+    onUpdated();
   };
 
   return (

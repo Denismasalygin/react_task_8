@@ -74,10 +74,12 @@ export default function EmployeeCreateForm({ onClose, onCreated }: EmployeeCreat
 
     try {
       await createEmployee(employeeData);
-      onCreated();
-    } catch {
-      setServerError(t("createError"));
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : t("createError"));
+      return;
     }
+
+    onCreated();
   };
 
   return (

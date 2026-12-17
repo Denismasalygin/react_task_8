@@ -10,4 +10,5 @@ export interface UseEmployeesDataParams {
   loadErrorMessage: string;
   onPageLoaded: (page: number) => void;
   onInvalidPage: (page: number) => void;
+  refreshKey: number;
 }

@@ -1,9 +1,9 @@
 import { apiFetch } from "@/shared/lib/api";
 import type { EmployeeRelation } from "../model/types/EmployeeRelation.types";
-import { GetPositionsResponse } from "../model/types/GetPositionsResponse.types";
+import type { GetPositionsResponse } from "../model/types/GetPositionsResponse.types";
 
-export async function getPositions(): Promise<EmployeeRelation[]> {
-  const response = await apiFetch("/positions");
+export async function getPositions(signal?: AbortSignal): Promise<EmployeeRelation[]> {
+  const response = await apiFetch("/positions", { signal });
 
   if (!response.ok) {
     throw new Error("Failed to fetch positions");

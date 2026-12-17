@@ -9,7 +9,7 @@ import type { Employee } from "@/features/employees/model/types/employee.types";
 
 export default function EmployeesTableContainer() {
   const [dialog, setDialog] = useState<ActiveDialog | null>(null);
-  const [tableKey, setTableKey] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const createDialogHandler = (action: EmployeeAction) => (employee?: Employee) => {
     setDialog({
@@ -29,13 +29,13 @@ export default function EmployeesTableContainer() {
 
   const handleEmployeeChanged = () => {
     setDialog(null);
-    setTableKey((currentKey) => currentKey + 1);
+    setRefreshKey((currentKey) => currentKey + 1);
   };
 
   return (
     <>
       <EmployeesTable
-        key={tableKey}
+        refreshKey={refreshKey}
         onAddEmployee={handleAddEmployee}
         onEditEmployee={handleEditEmployee}
         onDeleteEmployee={handleDeleteEmployee}
