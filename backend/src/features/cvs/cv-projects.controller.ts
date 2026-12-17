@@ -37,12 +37,14 @@ export const updateCvProjectController = async (req: Request, res: Response) => 
     const cvId = getParamId(req.params.cvId);
     const cvProjectId = getParamId(req.params.cvProjectId);
 
-    const { name, internal_name, description, domain, start_date, end_date } = req.body;
+    const { name, internal_name, description, responsibilities, domain, start_date, end_date } =
+      req.body;
 
     const fields = {
       name,
       internal_name,
       description,
+      responsibilities,
       domain,
       start_date,
       end_date,
@@ -59,6 +61,7 @@ export const updateCvProjectController = async (req: Request, res: Response) => 
       requiredStringFields.some(
         (value) => value !== undefined && (typeof value !== "string" || !value.trim()),
       ) ||
+      (responsibilities !== undefined && typeof responsibilities !== "string") ||
       (end_date !== undefined && end_date !== null && typeof end_date !== "string")
     ) {
       res.status(400).json({ message: "Invalid project data" });
@@ -67,16 +70,11 @@ export const updateCvProjectController = async (req: Request, res: Response) => 
 
     const cv = await updateCvProject(req.userId!, cvId, cvProjectId, {
       ...(name !== undefined && { name: name.trim() }),
-      ...(internal_name !== undefined && {
-        internal_name: internal_name.trim(),
-      }),
-      ...(description !== undefined && {
-        description: description.trim(),
-      }),
+      ...(internal_name !== undefined && { internal_name: internal_name.trim() }),
+      ...(description !== undefined && { description: description.trim() }),
+      ...(responsibilities !== undefined && { responsibilities }),
       ...(domain !== undefined && { domain: domain.trim() }),
-      ...(start_date !== undefined && {
-        start_date: start_date.trim(),
-      }),
+      ...(start_date !== undefined && { start_date: start_date.trim() }),
       ...(end_date !== undefined && { end_date }),
     });
 

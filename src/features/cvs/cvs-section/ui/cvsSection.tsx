@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -53,6 +54,8 @@ export function CvsSection() {
     sortDirection,
     isCreateModalOpen,
     isDeleteModalOpen,
+    isLoading,
+    error,
     setSearchQuery,
     handleSort,
     handleOpenCreateModal,
@@ -85,14 +88,22 @@ export function CvsSection() {
     handleCloseMenu();
   };
 
-  const handleCreate = (values: CvFormValues) => {
-    handleCreateCv(values);
-    setNotification(t("createSuccess"));
+  const handleCreate = async (values: CvFormValues) => {
+    try {
+      await handleCreateCv(values);
+      setNotification(t("createSuccess"));
+    } catch (error) {
+      setNotification(error instanceof Error ? error.message : "Failed to create CV");
+    }
   };
 
-  const handleDelete = () => {
-    handleDeleteCv();
-    setNotification(t("deleteSuccess"));
+  const handleDelete = async () => {
+    try {
+      await handleDeleteCv();
+      setNotification(t("deleteSuccess"));
+    } catch (error) {
+      setNotification(error instanceof Error ? error.message : "Failed to delete CV");
+    }
   };
 
   const handleOpenCv = (cvId: string) => {
@@ -154,43 +165,59 @@ export function CvsSection() {
             </TableHead>
 
             <TableBody>
-              {cvs.map((cv) => (
-                <TableRow
-                  key={cv.id}
-                  hover
-                  className={styles.tableRow}
-                  onClick={() => handleOpenCv(cv.id)}
-                >
-                  <TableCell className={styles.nameCell}>
-                    <Typography className={styles.cvName}>{cv.name}</Typography>
-
-                    {cv.description && (
-                      <Typography className={styles.cvDescription}>{cv.description}</Typography>
-                    )}
-                  </TableCell>
-
-                  <TableCell className={styles.educationCell}>{cv.education || "—"}</TableCell>
-
-                  <TableCell className={styles.employeeCell}>{cv.employeeEmail}</TableCell>
-
-                  <TableCell className={styles.actionsCell}>
-                    <IconButton
-                      onClick={(event) => handleOpenMenu(event, cv.id)}
-                      className={styles.menuButton}
-                      aria-label={t("actions")}
-                    >
-                      <MoreVertIcon />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-
-              {cvs.length === 0 && (
+              {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={4} className={styles.emptyCell}>
-                    {t("empty")}
+                    <CircularProgress size={24} />
                   </TableCell>
                 </TableRow>
+              ) : error && cvs.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={4} className={styles.emptyCell}>
+                    {error}
+                  </TableCell>
+                </TableRow>
+              ) : (
+                <>
+                  {cvs.map((cv) => (
+                    <TableRow
+                      key={cv.id}
+                      hover
+                      className={styles.tableRow}
+                      onClick={() => handleOpenCv(cv.id)}
+                    >
+                      <TableCell className={styles.nameCell}>
+                        <Typography className={styles.cvName}>{cv.name}</Typography>
+
+                        {cv.description && (
+                          <Typography className={styles.cvDescription}>{cv.description}</Typography>
+                        )}
+                      </TableCell>
+
+                      <TableCell className={styles.educationCell}>{cv.education || "—"}</TableCell>
+
+                      <TableCell className={styles.employeeCell}>{cv.employeeEmail}</TableCell>
+
+                      <TableCell className={styles.actionsCell}>
+                        <IconButton
+                          onClick={(event) => handleOpenMenu(event, cv.id)}
+                          className={styles.menuButton}
+                          aria-label={t("actions")}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+
+                  {cvs.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={4} className={styles.emptyCell}>
+                        {t("empty")}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </>
               )}
             </TableBody>
           </Table>

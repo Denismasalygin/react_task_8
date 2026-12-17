@@ -1,17 +1,63 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
-import { SKILL_CATALOG_MOCK } from "@/features/skills/model/skills.mock";
+import {
+  getSkillCatalog,
+  getSkillCategories,
+  type BackendCategory,
+} from "@/features/skills/api/skills.api";
 
 import type {
   ProfileSkill,
   SkillGroup,
   SkillMastery,
   ModalMode,
+  SkillCatalogItem,
 } from "@/features/skills/model/skills.types";
 
+import { getCvById, type Cv } from "../../cvs-section/api/cvs.api";
+
+import { addCvSkill, updateCvSkill, deleteCvSkill } from "../api/cv-skills.api";
+
+function flattenCategories(categories: BackendCategory[]): BackendCategory[] {
+  return categories.flatMap((category) => [
+    category,
+    ...flattenCategories(category.children ?? []),
+  ]);
+}
+
+function mapCvSkills(cv: Cv, categories: BackendCategory[]): SkillGroup[] {
+  const categoryMap = new Map(
+    flattenCategories(categories).map((category) => [category.id, category.name]),
+  );
+
+  const groupsMap = new Map<string, SkillGroup>();
+
+  cv.skills.forEach((skill) => {
+    const categoryId = skill.categoryId;
+
+    if (!groupsMap.has(categoryId)) {
+      groupsMap.set(categoryId, {
+        id: categoryId,
+        title: categoryMap.get(categoryId) ?? categoryId,
+        skills: [],
+      });
+    }
+
+    groupsMap.get(categoryId)?.skills.push({
+      id: skill.id,
+      name: skill.name,
+      mastery: skill.mastery as SkillMastery,
+    });
+  });
+
+  return Array.from(groupsMap.values());
+}
+
 export function useCvSkills(
+  cvId: string,
   groups: SkillGroup[],
-  setGroups: React.Dispatch<React.SetStateAction<SkillGroup[]>>,
+  setGroups: Dispatch<SetStateAction<SkillGroup[]>>,
 ) {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedSkillId, setSelectedSkillId] = useState("");
@@ -21,10 +67,48 @@ export function useCvSkills(
   const [isRemoving, setIsRemoving] = useState(false);
   const [selectedForRemoval, setSelectedForRemoval] = useState<string[]>([]);
 
-  const allSkills = groups.flatMap((group) => group.skills);
+  const [skillCatalog, setSkillCatalog] = useState<SkillCatalogItem[]>([]);
+  const [categories, setCategories] = useState<BackendCategory[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const availableSkills = SKILL_CATALOG_MOCK.filter(
-    (catalogSkill) => !allSkills.some((skill) => skill.name === catalogSkill.name),
+  useEffect(() => {
+    let isCancelled = false;
+
+    Promise.all([getCvById(cvId), getSkillCatalog(), getSkillCategories()])
+      .then(([cv, catalog, categoryList]) => {
+        if (isCancelled) return;
+
+        setSkillCatalog(catalog);
+        setCategories(categoryList);
+        setGroups(mapCvSkills(cv, categoryList));
+        setError(null);
+      })
+      .catch((error) => {
+        if (isCancelled) return;
+
+        setError(error instanceof Error ? error.message : "Failed to load CV skills");
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [cvId, setGroups]);
+
+  const allSkills = useMemo(() => groups.flatMap((group) => group.skills), [groups]);
+
+  const availableSkills = useMemo(
+    () =>
+      skillCatalog.filter(
+        (catalogSkill) => !allSkills.some((skill) => skill.name === catalogSkill.name),
+      ),
+    [skillCatalog, allSkills],
   );
 
   const editingSkill = allSkills.find((skill) => skill.id === editingSkillId);
@@ -34,6 +118,7 @@ export function useCvSkills(
     setSelectedMastery("");
     setEditingSkillId(null);
     setModalMode("add");
+    setError(null);
   };
 
   const handleEdit = (skill: ProfileSkill) => {
@@ -43,54 +128,54 @@ export function useCvSkills(
     setSelectedSkillId(skill.name);
     setSelectedMastery(skill.mastery);
     setModalMode("update");
+    setError(null);
   };
 
   const handleClose = () => {
+    if (isSubmitting) return;
+
     setModalMode(null);
     setEditingSkillId(null);
+    setError(null);
   };
 
-  const handleConfirm = () => {
-    if (!selectedMastery) return;
+  const handleConfirm = async () => {
+    if (!selectedMastery || isSubmitting) return;
 
-    const mastery: SkillMastery = selectedMastery;
+    try {
+      setIsSubmitting(true);
+      setError(null);
 
-    if (modalMode === "add") {
-      const catalogSkill = SKILL_CATALOG_MOCK.find((skill) => skill.name === selectedSkillId);
+      let updatedCv: Cv;
 
-      if (!catalogSkill) return;
+      if (modalMode === "add") {
+        const catalogSkill = skillCatalog.find((skill) => skill.name === selectedSkillId);
 
-      setGroups((previousGroups) =>
-        previousGroups.map((group) =>
-          group.id === catalogSkill.categoryId
-            ? {
-                ...group,
-                skills: [
-                  ...group.skills,
-                  {
-                    id: `cv-skill-${Date.now()}`,
-                    name: catalogSkill.name,
-                    mastery,
-                  },
-                ],
-              }
-            : group,
-        ),
-      );
+        if (!catalogSkill) return;
+
+        updatedCv = await addCvSkill(cvId, {
+          name: catalogSkill.name,
+          categoryId: catalogSkill.categoryId,
+          mastery: selectedMastery,
+        });
+      } else if (modalMode === "update" && editingSkillId) {
+        updatedCv = await updateCvSkill(cvId, editingSkillId, {
+          mastery: selectedMastery,
+        });
+      } else {
+        return;
+      }
+
+      setGroups(mapCvSkills(updatedCv, categories));
+      setModalMode(null);
+      setEditingSkillId(null);
+      setSelectedSkillId("");
+      setSelectedMastery("");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to save CV skill");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    if (modalMode === "update" && editingSkillId) {
-      setGroups((previousGroups) =>
-        previousGroups.map((group) => ({
-          ...group,
-          skills: group.skills.map((skill) =>
-            skill.id === editingSkillId ? { ...skill, mastery } : skill,
-          ),
-        })),
-      );
-    }
-
-    handleClose();
   };
 
   const handleStartRemoving = () => {
@@ -109,18 +194,31 @@ export function useCvSkills(
     );
   };
 
-  const handleDelete = () => {
-    if (selectedForRemoval.length === 0) return;
+  const handleDelete = async () => {
+    if (selectedForRemoval.length === 0 || isSubmitting) return;
 
-    setGroups((previousGroups) =>
-      previousGroups.map((group) => ({
-        ...group,
-        skills: group.skills.filter((skill) => !selectedForRemoval.includes(skill.id)),
-      })),
-    );
+    try {
+      setIsSubmitting(true);
+      setError(null);
 
-    setSelectedForRemoval([]);
-    setIsRemoving(false);
+      let updatedCv: Cv | null = null;
+
+      for (const skillId of selectedForRemoval) {
+        updatedCv = await deleteCvSkill(cvId, skillId);
+        setGroups(mapCvSkills(updatedCv, categories));
+      }
+
+      if (updatedCv) {
+        setGroups(mapCvSkills(updatedCv, categories));
+      }
+
+      setSelectedForRemoval([]);
+      setIsRemoving(false);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to delete CV skills");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const isUpdateChanged =
@@ -129,7 +227,9 @@ export function useCvSkills(
     selectedMastery !== editingSkill.mastery;
 
   const canConfirm =
-    modalMode === "add" ? Boolean(selectedSkillId && selectedMastery) : Boolean(isUpdateChanged);
+    !isLoading &&
+    !isSubmitting &&
+    (modalMode === "add" ? Boolean(selectedSkillId && selectedMastery) : Boolean(isUpdateChanged));
 
   return {
     groups,
@@ -141,6 +241,9 @@ export function useCvSkills(
     isRemoving,
     selectedForRemoval,
     canConfirm,
+    isLoading,
+    isSubmitting,
+    error,
     handleAdd,
     handleEdit,
     handleClose,

@@ -1,0 +1,114 @@
+.dialog {
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+.dialogTitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.dialogField {
+  margin-top: 12px;
+}
+
+.dialogField :global(.MuiInputLabel-root) {
+  color: var(--color-text-secondary);
+}
+
+.dialogField :global(.MuiInputLabel-root.Mui-focused) {
+  color: var(--color-accent);
+}
+
+.dialogField :global(.MuiInputBase-input) {
+  color: var(--color-text-primary);
+}
+
+.dialogField :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.dialogField :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.dialogField :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+}
+
+.dialogField :global(.MuiInputBase-input[type="date"]) {
+  color-scheme: light;
+}
+
+:global([data-theme="dark"]) .dialogField :global(.MuiInputBase-input[type="date"]) {
+  color-scheme: dark;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px 20px;
+}
+
+.cancelButton,
+.confirmButton {
+  min-width: 140px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: var(--transition-all);
+  box-shadow: none;
+}
+
+.cancelButton {
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-text-secondary);
+  background: transparent;
+}
+
+.cancelButton:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  background: var(--color-background-hover);
+}
+
+.confirmButton {
+  color: var(--color-white);
+  border: 1px solid var(--color-danger);
+  background: var(--color-danger);
+}
+
+.confirmButton:hover {
+  color: var(--color-white);
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
+}
+
+.confirmButton:disabled {
+  opacity: 0.45;
+}
+
+@media (max-width: 600px) {
+  .modalActions {
+    flex-wrap: wrap;
+    padding: 12px 16px 16px;
+  }
+
+  .cancelButton,
+  .confirmButton {
+    flex: 1;
+    min-width: 120px;
+  }
+}

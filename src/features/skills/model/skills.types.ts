@@ -32,7 +32,9 @@ export interface SkillsSectionProps {
   userId: string;
   isEditable: boolean;
 }
+
 export interface CvSkillsSectionProps {
+  cvId: string;
   groups: SkillGroup[];
   setGroups: Dispatch<SetStateAction<SkillGroup[]>>;
 }

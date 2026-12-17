@@ -55,6 +55,7 @@ export function AuthForm({
                   onClick={() => setShowPassword((prev) => !prev)}
                   edge="end"
                   aria-label={showPassword ? texts.hidePassword : texts.showPassword}
+                  className={styles.passwordToggle}
                 >
                   {showPassword ? <VisibilityOff /> : <Visibility />}
                 </IconButton>

@@ -4,10 +4,32 @@
   padding: 24px 40px;
   display: flex;
   flex-direction: column;
+  color: var(--color-text-primary);
 }
 
 .breadcrumbs {
   margin-bottom: 24px;
+  color: var(--color-text-secondary);
+}
+
+.breadcrumbLink {
+  color: var(--color-text-secondary) !important;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-small);
+}
+
+.breadcrumbLink:hover {
+  color: var(--color-link) !important;
+}
+
+.breadcrumbCurrent {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-small);
+}
+
+.breadcrumbs :global(.MuiBreadcrumbs-separator) {
+  color: var(--color-text-secondary) !important;
 }
 
 .tabs {
@@ -23,7 +45,7 @@
   min-width: auto;
   min-height: 64px;
   padding: 0 24px;
-  color: var(--color-text-secondary);
+  color: var(--color-text-secondary) !important;
   font-size: var(--font-size-tab);
   font-weight: var(--font-weight-medium);
   text-transform: none;
@@ -31,11 +53,11 @@
 }
 
 .tab:hover {
-  color: var(--color-link);
+  color: var(--color-link) !important;
 }
 
 .tab:global(.Mui-selected) {
-  color: var(--color-link);
+  color: var(--color-link) !important;
 }
 
 .indicator {
@@ -56,14 +78,4 @@
     padding: 0 16px;
     font-size: var(--font-size-link);
   }
-}
-.breadcrumbs :global(.MuiLink-root) {
-  color: var(--color-text-secondary) !important;
-}
-
-.breadcrumbs :global(.MuiTypography-root) {
-  color: var(--color-text-primary) !important;
-}
-.breadcrumbs :global(.MuiBreadcrumbs-separator) {
-  color: var(--color-text-secondary) !important;
 }

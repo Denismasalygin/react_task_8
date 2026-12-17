@@ -170,14 +170,6 @@ export function CvProjectDialog({
 
         <TextField
           fullWidth
-          label={t("environment")}
-          value={selectedProject?.environment.join(", ") ?? ""}
-          className={styles.field}
-          slotProps={{ input: { readOnly: true } }}
-        />
-
-        <TextField
-          fullWidth
           multiline
           minRows={2}
           label={t("responsibilities")}

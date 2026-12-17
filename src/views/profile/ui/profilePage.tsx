@@ -53,21 +53,22 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
   return (
     <Box className={styles.page}>
       <Breadcrumbs className={styles.breadcrumbs}>
-        <Link underline="hover" color="inherit" href="/employees">
+        <Link underline="hover" href="/employees" className={styles.breadcrumbLink}>
           {t("employees")}
         </Link>
 
-        <Typography color="text.primary">{employeeName || "..."}</Typography>
+        <Typography className={styles.breadcrumbCurrent}>{employeeName || "..."}</Typography>
       </Breadcrumbs>
 
       <Tabs
         value={activeTab}
         onChange={(_, newValue: number) => setActiveTab(newValue)}
         className={styles.tabs}
+        classes={{ indicator: styles.indicator }}
       >
-        <Tab label={t("tabs.profile")} />
-        <Tab label={t("tabs.skills")} />
-        <Tab label={t("tabs.languages")} />
+        <Tab label={t("tabs.profile")} className={styles.tab} />
+        <Tab label={t("tabs.skills")} className={styles.tab} />
+        <Tab label={t("tabs.languages")} className={styles.tab} />
       </Tabs>
 
       {activeTab === 0 && <ProfileEditForm userId={userId} isEditable={isEditable} />}

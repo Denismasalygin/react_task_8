@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   ButtonBase,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -29,11 +30,11 @@ import { useCvSkills } from "../model/useCvSkills";
 
 import styles from "@/features/skills/ui/skillsSection.module.css";
 
-export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSectionProps) {
+export function CvSkillsSection({ cvId, groups, setGroups }: CvSkillsSectionProps) {
   const t = useTranslations("Skills");
 
   const {
-    groups,
+    groups: currentGroups,
     modalMode,
     selectedSkillId,
     selectedMastery,
@@ -42,6 +43,9 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
     isRemoving,
     selectedForRemoval,
     canConfirm,
+    isLoading,
+    isSubmitting,
+    error,
     handleAdd,
     handleEdit,
     handleClose,
@@ -52,7 +56,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
     handleDelete,
     setSelectedSkillId,
     setSelectedMastery,
-  } = useCvSkills(initialGroups, setGroups);
+  } = useCvSkills(cvId, groups, setGroups);
 
   const getMasteryClass = (mastery: SkillMastery) => {
     switch (mastery) {
@@ -71,23 +75,48 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
     }
   };
 
+  if (isLoading) {
+    return (
+      <Box className={styles.skillsPage}>
+        <Box className={styles.content}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              padding: 4,
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        </Box>
+      </Box>
+    );
+  }
+
   return (
     <Box className={styles.skillsPage}>
       <Box className={styles.content}>
-        {groups.map((group) => (
+        {error && (
+          <Typography color="error" role="alert">
+            {error}
+          </Typography>
+        )}
+
+        {currentGroups.map((group) => (
           <Box key={group.id} className={styles.group}>
-            <Typography className={styles.groupTitle}>{t(`categories.${group.id}`)}</Typography>
+            <Typography className={styles.groupTitle}>{group.title}</Typography>
 
             <Stack className={styles.skillList}>
               {group.skills.map((skill) => {
                 const isSelected = selectedForRemoval.includes(skill.id);
-                const level = isSelected ? 0 : (MASTERY_LEVELS[skill.mastery] ?? 0);
+                const level = isSelected ? 0 : MASTERY_LEVELS[skill.mastery];
 
                 return (
                   <ButtonBase
                     key={skill.id}
                     className={styles.skill}
                     onClick={() => (isRemoving ? handleToggleRemoval(skill.id) : handleEdit(skill))}
+                    disabled={isSubmitting}
                     disableRipple
                   >
                     <LinearProgress
@@ -112,6 +141,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
           <Button
             variant="outlined"
             onClick={isRemoving ? handleCancelRemoving : handleAdd}
+            disabled={isSubmitting}
             className={styles.actionButton}
           >
             {isRemoving ? t("cancel") : t("add")}
@@ -120,7 +150,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
           <Button
             variant="contained"
             onClick={isRemoving ? handleDelete : handleStartRemoving}
-            disabled={isRemoving && selectedForRemoval.length === 0}
+            disabled={isSubmitting || (isRemoving && selectedForRemoval.length === 0)}
             startIcon={<DeleteIcon />}
             className={styles.deleteButton}
           >
@@ -156,7 +186,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
                 labelId="cv-skill-label"
                 value={selectedSkillId}
                 label={t("skill")}
-                disabled={modalMode === "update"}
+                disabled={modalMode === "update" || isSubmitting}
                 onChange={(event) => setSelectedSkillId(event.target.value)}
               >
                 {modalMode === "add"
@@ -178,6 +208,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
                 labelId="cv-mastery-label"
                 value={selectedMastery}
                 label={t("mastery")}
+                disabled={isSubmitting}
                 onChange={(event) => setSelectedMastery(event.target.value as SkillMastery | "")}
               >
                 {MASTERY_OPTIONS.map((mastery) => (
@@ -191,7 +222,12 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
         </DialogContent>
 
         <DialogActions className={styles.modalActions}>
-          <Button variant="outlined" onClick={handleClose} className={styles.cancelButton}>
+          <Button
+            variant="outlined"
+            onClick={handleClose}
+            disabled={isSubmitting}
+            className={styles.cancelButton}
+          >
             {t("cancel")}
           </Button>
 
@@ -201,7 +237,7 @@ export function CvSkillsSection({ groups: initialGroups, setGroups }: CvSkillsSe
             disabled={!canConfirm}
             className={styles.confirmButton}
           >
-            {t("confirm")}
+            {isSubmitting ? <CircularProgress size={20} color="inherit" /> : t("confirm")}
           </Button>
         </DialogActions>
       </Dialog>

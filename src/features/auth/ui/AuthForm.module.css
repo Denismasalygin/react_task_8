@@ -60,6 +60,20 @@
   margin-bottom: 0;
 }
 
+.passwordToggle {
+  color: var(--color-text-secondary) !important;
+  transition: var(--transition-all);
+}
+
+.passwordToggle:hover {
+  color: var(--color-text-primary) !important;
+  background-color: var(--color-background-hover);
+}
+
+.passwordToggle :global(.MuiSvgIcon-root) {
+  color: inherit;
+}
+
 .submitButton {
   width: 220px;
   height: 44px;

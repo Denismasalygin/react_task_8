@@ -30,7 +30,13 @@ export const createProject = async (data: {
   end_date?: string | null;
   description: string;
 }) => {
-  return prisma.project.create({ data });
+  return prisma.project.create({
+    data: {
+      ...data,
+      start_date: new Date(data.start_date),
+      end_date: data.end_date ? new Date(data.end_date) : null,
+    },
+  });
 };
 
 export const updateProject = async (
@@ -55,7 +61,15 @@ export const updateProject = async (
 
   return prisma.project.update({
     where: { id: projectId },
-    data,
+    data: {
+      ...data,
+      ...(data.start_date !== undefined && {
+        start_date: new Date(data.start_date),
+      }),
+      ...(data.end_date !== undefined && {
+        end_date: data.end_date ? new Date(data.end_date) : null,
+      }),
+    },
   });
 };
 

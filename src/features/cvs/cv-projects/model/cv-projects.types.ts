@@ -3,9 +3,11 @@ import type { Dispatch, SetStateAction } from "react";
 export interface AvailableProject {
   id: string;
   name: string;
+  internal_name: string;
   domain: string;
   description: string;
-  environment: string[];
+  start_date: string;
+  end_date: string | null;
 }
 
 export interface CvProject {
@@ -35,12 +37,13 @@ export interface CvProjectDialogProps {
   availableProjects: AvailableProject[];
   project: CvProjectDisplay | null;
   onClose: () => void;
-  onSubmit: (values: CvProjectFormValues) => void;
+  onSubmit: (values: CvProjectFormValues) => void | Promise<void>;
 }
 
 export type CvProjectSortDirection = "asc" | "desc";
 
 export interface CvProjectsSectionProps {
+  cvId: string;
   projects: CvProject[];
   setProjects: Dispatch<SetStateAction<CvProject[]>>;
 }

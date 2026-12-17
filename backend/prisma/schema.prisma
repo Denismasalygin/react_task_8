@@ -184,19 +184,18 @@ model CvLanguage {
 }
 
 model CvProject {
-  id            String   @id @default(uuid())
-  name          String
-  internal_name String
-  description   String
-  domain        String
-  start_date    DateTime
-  end_date      DateTime?
-
-  cv_id         String
-  cv            Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)
-
-  project_id    String
-  project       Project  @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  id               String   @id @default(uuid())
+  name             String
+  internal_name    String
+  description      String
+  responsibilities String   @default("")
+  domain           String
+  start_date       DateTime
+  end_date         DateTime?
+  cv_id            String
+  cv               Cv       @relation(fields: [cv_id], references: [id], onDelete: Cascade)
+  project_id       String
+  project          Project  @relation(fields: [project_id], references: [id], onDelete: Cascade)
 
   @@map("cv_projects")
 }

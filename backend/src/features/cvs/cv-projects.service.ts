@@ -26,6 +26,7 @@ export const addCvProject = async (userId: string, cvId: string, projectId: stri
       name: project.name,
       internal_name: project.internal_name,
       description: project.description,
+      responsibilities: "",
       domain: project.domain,
       start_date: project.start_date,
       end_date: project.end_date,
@@ -52,6 +53,7 @@ export const updateCvProject = async (
     name?: string;
     internal_name?: string;
     description?: string;
+    responsibilities?: string;
     domain?: string;
     start_date?: string;
     end_date?: string | null;

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import {
   Box,
+  CircularProgress,
   IconButton,
   InputAdornment,
   Menu,
@@ -35,12 +36,13 @@ import styles from "./cvProjectsSection.module.css";
 function formatProjectDate(date: string | null, tillNow: string) {
   if (!date) return tillNow;
 
-  const [year, month, day] = date.split("-");
+  const [year, month, day] = date.slice(0, 10).split("-");
 
   return `${day}/${month}/${year}`;
 }
 
 export function CvProjectsSection({
+  cvId,
   projects: initialProjects,
   setProjects,
 }: CvProjectsSectionProps) {
@@ -51,12 +53,14 @@ export function CvProjectsSection({
     availableProjects,
     searchQuery,
     sortDirection,
+    isLoading,
+    error,
     setSearchQuery,
     handleSortByEndDate,
     handleAddProject,
     handleUpdateProject,
     handleDeleteProject,
-  } = useCvProjects(initialProjects, setProjects);
+  } = useCvProjects(cvId, initialProjects, setProjects);
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [dialogMode, setDialogMode] = useState<CvProjectDialogMode>("create");
@@ -83,13 +87,14 @@ export function CvProjectsSection({
     setDialogMode("create");
   };
 
-  const handleSubmit = (values: CvProjectFormValues) => {
+  const handleSubmit = async (values: CvProjectFormValues) => {
     if (dialogMode === "update" && selectedProject) {
-      handleUpdateProject(selectedProject.id, values);
-      return;
+      await handleUpdateProject(selectedProject.id, values);
+    } else {
+      await handleAddProject(values);
     }
 
-    handleAddProject(values);
+    handleCloseDialog();
   };
 
   const handleOpenMenu = (event: React.MouseEvent<HTMLElement>, participationId: string) => {
@@ -102,12 +107,14 @@ export function CvProjectsSection({
     setSelectedParticipationId(null);
   };
 
-  const handleDelete = () => {
-    if (selectedParticipationId) {
-      handleDeleteProject(selectedParticipationId);
-    }
+  const handleDelete = async () => {
+    if (!selectedParticipationId) return;
 
-    handleCloseMenu();
+    try {
+      await handleDeleteProject(selectedParticipationId);
+    } finally {
+      handleCloseMenu();
+    }
   };
 
   return (
@@ -134,95 +141,99 @@ export function CvProjectsSection({
           type="button"
           className={styles.addButton}
           onClick={handleOpenCreate}
-          disabled={availableProjects.length === 0}
+          disabled={isLoading || availableProjects.length === 0}
         >
           <AddIcon />
           {t("addProject")}
         </button>
       </Box>
 
-      <Box className={styles.table}>
-        <Box className={styles.tableHeader}>
-          <Typography className={styles.nameColumn}>{t("projectName")}</Typography>
+      {error && (
+        <Typography color="error" role="alert">
+          {error}
+        </Typography>
+      )}
 
-          <Typography className={styles.domainColumn}>{t("domain")}</Typography>
-
-          <Typography className={styles.dateColumn}>{t("startDate")}</Typography>
-
-          <button type="button" className={styles.sortButton} onClick={handleSortByEndDate}>
-            {t("endDate")}
-            <ArrowDownwardIcon
-              className={sortDirection === "asc" ? styles.sortAscending : styles.sortDescending}
-            />
-          </button>
-
-          <Box className={styles.menuColumn} />
+      {isLoading ? (
+        <Box sx={{ display: "flex", justifyContent: "center", padding: 4 }}>
+          <CircularProgress />
         </Box>
+      ) : (
+        <Box className={styles.table}>
+          <Box className={styles.tableHeader}>
+            <Typography className={styles.nameColumn}>{t("projectName")}</Typography>
 
-        {projects.length === 0 ? (
-          <Typography className={styles.empty}>{t("projectsEmpty")}</Typography>
-        ) : (
-          projects.map((item) => (
-            <Box key={item.id} className={styles.projectRow}>
-              <Box className={styles.projectMain}>
-                <Typography
-                  className={`${styles.nameColumn} ${styles.projectNameButton}`}
-                  onClick={() => handleOpenUpdate(item)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      handleOpenUpdate(item);
-                    }
-                  }}
-                >
-                  {item.project.name}
-                </Typography>
+            <Typography className={styles.domainColumn}>{t("domain")}</Typography>
 
-                <Typography className={styles.domainColumn}>{item.project.domain}</Typography>
+            <Typography className={styles.dateColumn}>{t("startDate")}</Typography>
 
-                <Typography className={styles.dateColumn}>
-                  {formatProjectDate(item.startDate, "")}
-                </Typography>
+            <button type="button" className={styles.sortButton} onClick={handleSortByEndDate}>
+              {t("endDate")}
+              <ArrowDownwardIcon
+                className={sortDirection === "asc" ? styles.sortAscending : styles.sortDescending}
+              />
+            </button>
 
-                <Typography className={styles.dateColumn}>
-                  {formatProjectDate(item.endDate, t("tillNow"))}
-                </Typography>
+            <Box className={styles.menuColumn} />
+          </Box>
 
-                <Box className={styles.menuColumn}>
-                  <IconButton
-                    size="small"
-                    className={styles.menuButton}
-                    aria-label={t("projectActions")}
-                    onClick={(event) => handleOpenMenu(event, item.id)}
+          {projects.length === 0 ? (
+            <Typography className={styles.empty}>{t("projectsEmpty")}</Typography>
+          ) : (
+            projects.map((item) => (
+              <Box key={item.id} className={styles.projectRow}>
+                <Box className={styles.projectMain}>
+                  <Typography
+                    className={`${styles.nameColumn} ${styles.projectNameButton}`}
+                    onClick={() => handleOpenUpdate(item)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        handleOpenUpdate(item);
+                      }
+                    }}
                   >
-                    <MoreVertIcon />
-                  </IconButton>
+                    {item.project.name}
+                  </Typography>
+
+                  <Typography className={styles.domainColumn}>{item.project.domain}</Typography>
+
+                  <Typography className={styles.dateColumn}>
+                    {formatProjectDate(item.startDate, "")}
+                  </Typography>
+
+                  <Typography className={styles.dateColumn}>
+                    {formatProjectDate(item.endDate, t("tillNow"))}
+                  </Typography>
+
+                  <Box className={styles.menuColumn}>
+                    <IconButton
+                      size="small"
+                      className={styles.menuButton}
+                      aria-label={t("projectActions")}
+                      onClick={(event) => handleOpenMenu(event, item.id)}
+                    >
+                      <MoreVertIcon />
+                    </IconButton>
+                  </Box>
+                </Box>
+
+                <Typography className={styles.description}>{item.project.description}</Typography>
+
+                <Box className={styles.tags}>
+                  {item.responsibilities.map((responsibility, index) => (
+                    <span key={`${item.id}-responsibility-${index}`} className={styles.tag}>
+                      {responsibility}
+                    </span>
+                  ))}
                 </Box>
               </Box>
-
-              <Typography className={styles.description}>{item.project.description}</Typography>
-
-              <Box className={styles.tags}>
-                {item.project.environment.map((environment) => (
-                  <span key={environment} className={styles.tag}>
-                    {environment}
-                  </span>
-                ))}
-              </Box>
-
-              <Box className={styles.tags}>
-                {item.responsibilities.map((responsibility, index) => (
-                  <span key={`${item.id}-responsibility-${index}`} className={styles.tag}>
-                    {responsibility}
-                  </span>
-                ))}
-              </Box>
-            </Box>
-          ))
-        )}
-      </Box>
+            ))
+          )}
+        </Box>
+      )}
 
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
         <MenuItem onClick={handleDelete}>{t("delete")}</MenuItem>

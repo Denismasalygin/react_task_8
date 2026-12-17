@@ -142,6 +142,7 @@
 }
 
 .deleteCount {
+  margin-left: 1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -149,7 +150,7 @@
   height: 21px;
   flex: none;
   border-radius: 50%;
-  color: var(--color-text-primary);
+  color: var(--color-black);
   background: var(--color-white);
   font-size: var(--font-size-counter);
   font-weight: var(--font-weight-bold);

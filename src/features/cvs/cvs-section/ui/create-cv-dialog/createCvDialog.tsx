@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import {
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -23,28 +24,37 @@ export function CreateCvDialog({ open, onClose, onSubmit }: CvCreateDialogProps)
   const [name, setName] = useState("");
   const [education, setEducation] = useState("");
   const [description, setDescription] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleClose = () => {
+    if (isSubmitting) return;
+
     setName("");
     setEducation("");
     setDescription("");
     onClose();
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!name.trim()) return;
+    if (!name.trim() || isSubmitting) return;
 
-    onSubmit({
-      name: name.trim(),
-      education: education.trim(),
-      description: description.trim(),
-    });
+    setIsSubmitting(true);
 
-    setName("");
-    setEducation("");
-    setDescription("");
+    try {
+      await onSubmit({
+        name: name.trim(),
+        education: education.trim(),
+        description: description.trim(),
+      });
+
+      setName("");
+      setEducation("");
+      setDescription("");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -65,6 +75,7 @@ export function CreateCvDialog({ open, onClose, onSubmit }: CvCreateDialogProps)
             onChange={(event) => setName(event.target.value)}
             required
             fullWidth
+            disabled={isSubmitting}
             className={styles.textField}
           />
 
@@ -73,6 +84,7 @@ export function CreateCvDialog({ open, onClose, onSubmit }: CvCreateDialogProps)
             value={education}
             onChange={(event) => setEducation(event.target.value)}
             fullWidth
+            disabled={isSubmitting}
             className={styles.textField}
           />
 
@@ -83,22 +95,28 @@ export function CreateCvDialog({ open, onClose, onSubmit }: CvCreateDialogProps)
             multiline
             minRows={4}
             fullWidth
+            disabled={isSubmitting}
             className={styles.descriptionField}
           />
         </DialogContent>
 
         <DialogActions className={styles.dialogActions}>
-          <Button variant="outlined" onClick={handleClose} className={styles.cancelButton}>
+          <Button
+            variant="outlined"
+            onClick={handleClose}
+            disabled={isSubmitting}
+            className={styles.cancelButton}
+          >
             {t("cancel")}
           </Button>
 
           <Button
             type="submit"
             variant="contained"
-            disabled={!name.trim()}
+            disabled={!name.trim() || isSubmitting}
             className={styles.confirmButton}
           >
-            {t("create")}
+            {isSubmitting ? <CircularProgress size={20} color="inherit" /> : t("create")}
           </Button>
         </DialogActions>
       </Box>

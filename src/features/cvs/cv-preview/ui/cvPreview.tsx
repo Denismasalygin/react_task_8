@@ -2,6 +2,7 @@
 
 import { Box, Button, Typography } from "@mui/material";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
+
 import { CV_PROFESSIONAL_SKILLS_MOCK } from "../model/cv-professional-skills.mock";
 import { formatProjectPeriod } from "../model/cv-preview.utils";
 
@@ -149,14 +150,10 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
                 </Box>
 
                 <Box className={styles.projectDetail}>
-                  <Typography className={styles.detailLabel}>Environment</Typography>
+                  <Typography className={styles.detailLabel}>Domain</Typography>
 
                   <Box className={styles.tagList}>
-                    {item.project.environment.map((technology) => (
-                      <span key={technology} className={styles.tag}>
-                        {technology}
-                      </span>
-                    ))}
+                    <span className={styles.tag}>{item.project.domain}</span>
                   </Box>
                 </Box>
               </Box>
