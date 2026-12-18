@@ -35,6 +35,7 @@ export default function EmployeesTable({
   onEditEmployee,
   onDeleteEmployee,
   onViewEmployee,
+  refreshKey,
 }: EmployeesTableProps) {
   const t = useTranslations("Employees");
   const user = useAuthStore((state) => state.user);
@@ -55,7 +56,7 @@ export default function EmployeesTable({
     loading,
     error,
     handleRetry,
-  } = useEmployeesTable();
+  } = useEmployeesTable(refreshKey);
 
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);

@@ -6,7 +6,7 @@ import { useEmployeesData } from "./useEmployeesData";
 
 import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
 
-export function useEmployeesTable() {
+export function useEmployeesTable(refreshKey: number) {
   const t = useTranslations("Employees");
 
   const { searchInput, search, handleSearchInputChange } = useEmployeeSearch();
@@ -33,6 +33,7 @@ export function useEmployeesTable() {
     loadErrorMessage: t("loadError"),
     onPageLoaded: setLoadedPage,
     onInvalidPage: setRequestedPage,
+    refreshKey,
   });
 
   const handleSearchChange = (value: string) => {

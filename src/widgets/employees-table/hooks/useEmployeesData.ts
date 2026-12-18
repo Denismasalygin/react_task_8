@@ -16,6 +16,7 @@ export function useEmployeesData({
   loadErrorMessage,
   onPageLoaded,
   onInvalidPage,
+  refreshKey,
 }: UseEmployeesDataParams) {
   const [employees, setEmployees] = useState<Employee[]>([]);
 
@@ -84,6 +85,7 @@ export function useEmployeesData({
     loadErrorMessage,
     onPageLoaded,
     onInvalidPage,
+    refreshKey,
   ]);
 
   const handleRetry = useCallback(() => {

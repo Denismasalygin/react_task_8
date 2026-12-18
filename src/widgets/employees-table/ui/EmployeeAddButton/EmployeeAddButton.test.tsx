@@ -37,13 +37,9 @@ describe("EmployeeAddButton", () => {
   it("вызывает onClick при нажатии", () => {
     const onClick = vi.fn();
 
-    render(<EmployeeAddButton isAdmin={true} onClick={vi.fn()} />);
+    render(<EmployeeAddButton isAdmin={true} onClick={onClick} />);
 
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "Создать сотрудника",
-      }),
-    );
+    fireEvent.click(screen.getByTestId("employee-add-button"));
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });

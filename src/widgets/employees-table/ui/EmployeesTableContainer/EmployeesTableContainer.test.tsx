@@ -1,21 +1,50 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { Employee } from "@/features/employees/model/types/employee.types";
 import type { EmployeesTableProps } from "../../model/EmployeesTableProps.types";
+
 import EmployeesTableContainer from "./EmployeesTableContainer";
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => {
+  useTranslations: () => (key: string, values?: Record<string, string>) => {
     const messages: Record<string, string> = {
       addEmployee: "Создать сотрудника",
       edit: "Редактировать",
       delete: "Удалить",
       viewDetails: "Просмотр сотрудника",
       close: "Закрыть",
+
+      email: "Email",
+      firstName: "Имя",
+      lastName: "Фамилия",
+      department: "Отдел",
+      noDepartment: "Без отдела",
+      position: "Должность",
+      noPosition: "Без должности",
+      role: "Роль",
+      employeeRole: "Сотрудник",
+      adminRole: "Администратор",
+
+      cancel: "Отмена",
+      update: "Сохранить изменения",
+      updating: "Сохранение...",
+      updateError: "Не удалось обновить сотрудника",
+
+      confirmation: "Вы действительно хотите удалить сотрудника {name}?",
+      deleteError: "Не удалось удалить сотрудника",
+      deleting: "Удаление...",
     };
 
-    return messages[key] ?? key;
+    let message = messages[key] ?? key;
+
+    if (values) {
+      Object.entries(values).forEach(([name, value]) => {
+        message = message.replace(`{${name}}`, value);
+      });
+    }
+
+    return message;
   },
 }));
 
@@ -92,13 +121,17 @@ describe("EmployeesTableContainer", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Тест: редактировать" }));
 
-    expect(
-      await screen.findByRole("dialog", {
-        name: "Редактировать",
-      }),
-    ).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", {
+      name: "Редактировать",
+    });
 
-    expect(screen.getByText("Анна Иванова")).toBeInTheDocument();
+    expect(dialog).toBeInTheDocument();
+
+    expect(within(dialog).getByDisplayValue("anna@example.com")).toBeInTheDocument();
+
+    expect(within(dialog).getByDisplayValue("Анна")).toBeInTheDocument();
+
+    expect(within(dialog).getByDisplayValue("Иванова")).toBeInTheDocument();
   });
 
   it("открывает диалог удаления выбранного сотрудника", async () => {
@@ -106,13 +139,15 @@ describe("EmployeesTableContainer", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Тест: удалить" }));
 
-    expect(
-      await screen.findByRole("dialog", {
-        name: "Удалить",
-      }),
-    ).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", {
+      name: "Удалить",
+    });
 
-    expect(screen.getByText("Анна Иванова")).toBeInTheDocument();
+    expect(dialog).toBeInTheDocument();
+
+    expect(
+      await within(dialog).findByText("Вы действительно хотите удалить сотрудника Анна Иванова?"),
+    ).toBeInTheDocument();
   });
 
   it("открывает диалог просмотра выбранного сотрудника", async () => {
@@ -120,25 +155,25 @@ describe("EmployeesTableContainer", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Тест: просмотр" }));
 
-    expect(
-      await screen.findByRole("dialog", {
-        name: "Просмотр сотрудника",
-      }),
-    ).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", {
+      name: "Просмотр сотрудника",
+    });
 
-    expect(screen.getByText("Анна Иванова")).toBeInTheDocument();
+    expect(dialog).toBeInTheDocument();
+
+    expect(within(dialog).getByText("Анна Иванова")).toBeInTheDocument();
   });
 
-  it("закрывает диалог после нажатия на кнопку закрытия", async () => {
+  it("закрывает диалог после нажатия на кнопку отмены", async () => {
     render(<EmployeesTableContainer />);
 
     fireEvent.click(screen.getByRole("button", { name: "Тест: редактировать" }));
 
-    await screen.findByRole("dialog", {
+    const dialog = await screen.findByRole("dialog", {
       name: "Редактировать",
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Закрыть" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Отмена" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

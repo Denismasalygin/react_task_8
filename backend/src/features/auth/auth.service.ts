@@ -4,8 +4,12 @@ import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import { Prisma } from "@prisma/client";
 
-const ACCESS_TOKEN_TTL = "15m";
-const REFRESH_TOKEN_TTL_DAYS = 30;
+const ACCESS_TOKEN_TTL = process.env.ACCESS_TOKEN_TTL;
+const REFRESH_TOKEN_TTL_DAYS = Number(process.env.REFRESH_TOKEN_TTL_DAYS ?? 7);
+
+if (!Number.isInteger(REFRESH_TOKEN_TTL_DAYS) || REFRESH_TOKEN_TTL_DAYS <= 0) {
+  throw new Error("REFRESH_TOKEN_TTL_DAYS must be a positive integer");
+}
 
 const getJwtSecret = () => {
   const secret = process.env.JWT_SECRET;
