@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import {
   Box,
+  Button,
   CircularProgress,
   IconButton,
   InputAdornment,
@@ -137,15 +138,14 @@ export function CvProjectsSection({
           }}
         />
 
-        <button
-          type="button"
-          className={styles.addButton}
+        <Button
           onClick={handleOpenCreate}
           disabled={isLoading || availableProjects.length === 0}
+          className={styles.addButton}
+          startIcon={<AddIcon />}
         >
-          <AddIcon />
-          {t("addProject")}
-        </button>
+          <span className={styles.addLabel}>{t("addProject")}</span>
+        </Button>
       </Box>
 
       {error && (

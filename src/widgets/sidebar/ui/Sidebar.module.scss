@@ -1,3 +1,7 @@
+:root {
+  --mobile-sidebar-height: 64px;
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -49,7 +53,6 @@
   width: 100%;
   min-width: 0;
   padding: 16px;
-
   appearance: none;
   border: none;
   outline: none;
@@ -58,7 +61,6 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-
   transition:
     grid-template-columns var(--transition-normal),
     column-gap var(--transition-normal),
@@ -103,7 +105,7 @@
 
 .chevron {
   display: block;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-normal);
   transform: rotate(0deg);
 }
 
@@ -115,11 +117,14 @@
   .sidebar {
     z-index: 1;
     width: 100%;
-    flex-direction: row;
+    height: calc(var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px));
     min-height: 0;
+    flex-direction: row;
     position: fixed;
     bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     box-shadow: var(--shadow-sidebar);
+    background-color: var(--color-background);
   }
 
   .collapseButton {

@@ -12,7 +12,7 @@ export default async function EmployeesPage({ params }: LocalePageProps) {
 
   return (
     <main>
-      <h1>{t("employees")}</h1>
+      <h1 className="pageTitle">{t("employees")}</h1>
       <ThemeSwitch />
       <EmployeesTable />
     </main>

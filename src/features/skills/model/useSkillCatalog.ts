@@ -4,7 +4,6 @@ import {
   createSkill,
   createSkillCategory,
   deleteSkill,
-  deleteSkillCategory,
   getSkillCatalog,
   getSkillCategories,
 } from "../api/skills.api";
@@ -12,15 +11,23 @@ import {
 import type { BackendCategory } from "../api/skills.api";
 import type { SkillCatalogItem } from "./skills.types";
 
+const CREATE_NEW = "__create_new__";
+
 export function useSkillCatalog() {
   const [categories, setCategories] = useState<BackendCategory[]>([]);
   const [skills, setSkills] = useState<SkillCatalogItem[]>([]);
-  const [selectedCategoryId, setSelectedCategoryId] = useState("");
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([]);
-  const [selectedSkillIds, setSelectedSkillIds] = useState<string[]>([]);
-  const [categoryName, setCategoryName] = useState("");
+
   const [skillName, setSkillName] = useState("");
-  const [isCategoryDialogOpen, setIsCategoryDialogOpen] = useState(false);
+  const [selectedTypeId, setSelectedTypeId] = useState("");
+  const [selectedCategoryId, setSelectedCategoryId] = useState("");
+
+  const [newTypeName, setNewTypeName] = useState("");
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [isCreatingType, setIsCreatingType] = useState(false);
+  const [isCreatingCategory, setIsCreatingCategory] = useState(false);
+
+  const [skillToDelete, setSkillToDelete] = useState<SkillCatalogItem | null>(null);
+
   const [isSkillDialogOpen, setIsSkillDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -76,63 +83,59 @@ export function useSkillCatalog() {
     };
   }, []);
 
-  const selectedCategory = useMemo(
-    () => categories.find((category) => category.id === selectedCategoryId) ?? null,
-    [categories, selectedCategoryId],
+  const allCategories = useMemo(() => {
+    const uniqueCategories = new Map<string, BackendCategory>();
+
+    categories.forEach((category) => {
+      uniqueCategories.set(category.id, category);
+
+      category.children?.forEach((child) => {
+        uniqueCategories.set(child.id, child);
+      });
+    });
+
+    return Array.from(uniqueCategories.values());
+  }, [categories]);
+
+  const types = useMemo(() => categories.filter((category) => !category.parent_id), [categories]);
+
+  const availableCategories = useMemo(
+    () => allCategories.filter((category) => category.parent_id === selectedTypeId),
+    [allCategories, selectedTypeId],
   );
 
-  const categorySkills = useMemo(
-    () => skills.filter((skill) => skill.categoryId === selectedCategoryId),
-    [skills, selectedCategoryId],
+  const skillsWithCategories = useMemo(
+    () =>
+      skills.map((skill) => {
+        const category = allCategories.find((item) => item.id === skill.categoryId);
+
+        const type = category?.parent_id
+          ? types.find((item) => item.id === category.parent_id)
+          : category;
+
+        return {
+          ...skill,
+          typeName: type?.name ?? "",
+          categoryName: category?.parent_id ? category.name : "",
+        };
+      }),
+    [skills, allCategories, types],
   );
 
-  const categoriesToDelete = useMemo(
-    () => categories.filter((category) => selectedCategoryIds.includes(category.id)),
-    [categories, selectedCategoryIds],
+  const canCreateSkill = Boolean(
+    skillName.trim() &&
+    (isCreatingType ? newTypeName.trim() : selectedTypeId) &&
+    (isCreatingCategory ? newCategoryName.trim() : selectedCategoryId),
   );
-
-  const skillsToDelete = useMemo(
-    () => skills.filter((skill) => selectedSkillIds.includes(skill.id)),
-    [skills, selectedSkillIds],
-  );
-
-  const hasSelectedItems = selectedCategoryIds.length > 0 || selectedSkillIds.length > 0;
-
-  const canAddCategory = Boolean(categoryName.trim());
-  const canAddSkill = Boolean(skillName.trim() && selectedCategoryId);
-
-  const handleSelectCategory = (categoryId: string) => {
-    setSelectedCategoryId(categoryId);
-  };
-
-  const handleToggleCategory = (categoryId: string) => {
-    setSelectedCategoryIds((previous) =>
-      previous.includes(categoryId)
-        ? previous.filter((id) => id !== categoryId)
-        : [...previous, categoryId],
-    );
-  };
-
-  const handleToggleSkill = (skillId: string) => {
-    setSelectedSkillIds((previous) =>
-      previous.includes(skillId) ? previous.filter((id) => id !== skillId) : [...previous, skillId],
-    );
-  };
-
-  const handleOpenCategoryDialog = () => {
-    setCategoryName("");
-    setIsCategoryDialogOpen(true);
-  };
-
-  const handleCloseCategoryDialog = () => {
-    if (isSaving) return;
-    setIsCategoryDialogOpen(false);
-  };
 
   const handleOpenSkillDialog = () => {
-    if (!selectedCategoryId) return;
-
     setSkillName("");
+    setSelectedTypeId("");
+    setSelectedCategoryId("");
+    setNewTypeName("");
+    setNewCategoryName("");
+    setIsCreatingType(false);
+    setIsCreatingCategory(false);
     setIsSkillDialogOpen(true);
   };
 
@@ -141,44 +144,79 @@ export function useSkillCatalog() {
     setIsSkillDialogOpen(false);
   };
 
-  const handleCreateCategory = async () => {
-    if (!canAddCategory || isSaving) return;
-
-    setIsSaving(true);
-    setError("");
-
-    try {
-      const category = await createSkillCategory({
-        name: categoryName.trim(),
-      });
-
-      await loadCatalog();
-      setSelectedCategoryId(category.id);
-      setCategoryName("");
-      setIsCategoryDialogOpen(false);
-    } catch (error) {
-      console.error("Failed to create skill category:", error);
-      setError("saveError");
-    } finally {
-      setIsSaving(false);
+  const handleSelectType = (typeId: string) => {
+    if (typeId === CREATE_NEW) {
+      setIsCreatingType(true);
+      setIsCreatingCategory(true);
+      setSelectedTypeId("");
+      setSelectedCategoryId("");
+      return;
     }
+
+    setIsCreatingType(false);
+    setIsCreatingCategory(false);
+    setNewTypeName("");
+    setNewCategoryName("");
+    setSelectedTypeId(typeId);
+    setSelectedCategoryId("");
+  };
+
+  const handleSelectCategory = (categoryId: string) => {
+    if (categoryId === CREATE_NEW) {
+      setIsCreatingCategory(true);
+      setSelectedCategoryId("");
+      return;
+    }
+
+    setIsCreatingCategory(false);
+    setNewCategoryName("");
+    setSelectedCategoryId(categoryId);
   };
 
   const handleCreateSkill = async () => {
-    if (!canAddSkill || isSaving) return;
+    if (!canCreateSkill || isSaving) return;
 
     setIsSaving(true);
     setError("");
 
     try {
+      let typeId = selectedTypeId;
+
+      if (isCreatingType) {
+        const createdType = await createSkillCategory({
+          name: newTypeName.trim(),
+          parent_id: null,
+        });
+
+        typeId = createdType.id;
+      }
+
+      let categoryId = selectedCategoryId;
+
+      if (isCreatingCategory) {
+        const createdCategory = await createSkillCategory({
+          name: newCategoryName.trim(),
+          parent_id: typeId,
+        });
+
+        categoryId = createdCategory.id;
+      }
+
       await createSkill({
         name: skillName.trim(),
-        category_id: selectedCategoryId,
+        category_id: categoryId,
       });
 
       await loadCatalog();
-      setSkillName("");
+
       setIsSkillDialogOpen(false);
+      setSkillName("");
+      setSelectedTypeId("");
+      setSelectedCategoryId("");
+      setNewTypeName("");
+      setNewCategoryName("");
+      setIsCreatingType(false);
+      setIsCreatingCategory(false);
     } catch (error) {
       console.error("Failed to create skill:", error);
       setError("saveError");
@@ -187,45 +225,30 @@ export function useSkillCatalog() {
     }
   };
 
-  const handleOpenDeleteDialog = () => {
-    if (!hasSelectedItems) return;
+  const handleOpenDeleteDialog = (skill: SkillCatalogItem) => {
+    setSkillToDelete(skill);
     setIsDeleteDialogOpen(true);
   };
 
   const handleCloseDeleteDialog = () => {
     if (isDeleting) return;
     setIsDeleteDialogOpen(false);
+    setSkillToDelete(null);
   };
 
-  const handleDeleteSelected = async () => {
-    if (!hasSelectedItems || isDeleting) return;
+  const handleDeleteSkill = async () => {
+    if (!skillToDelete || isDeleting) return;
 
     setIsDeleting(true);
     setError("");
 
     try {
-      const categoryIds = new Set(selectedCategoryIds);
-
-      await Promise.all(selectedCategoryIds.map((categoryId) => deleteSkillCategory(categoryId)));
-
-      const remainingSkillIds = selectedSkillIds.filter((skillId) => {
-        const skill = skills.find((item) => item.id === skillId);
-        return skill && !categoryIds.has(skill.categoryId);
-      });
-
-      await Promise.all(remainingSkillIds.map((skillId) => deleteSkill(skillId)));
-
-      if (categoryIds.has(selectedCategoryId)) {
-        setSelectedCategoryId("");
-      }
-
-      setSelectedCategoryIds([]);
-      setSelectedSkillIds([]);
+      await deleteSkill(skillToDelete.id);
+      setSkills((previous) => previous.filter((skill) => skill.id !== skillToDelete.id));
       setIsDeleteDialogOpen(false);
-
-      await loadCatalog();
+      setSkillToDelete(null);
     } catch (error) {
-      console.error("Failed to delete selected catalog items:", error);
+      console.error("Failed to delete skill:", error);
       setError("deleteError");
       await loadCatalog();
     } finally {
@@ -234,41 +257,36 @@ export function useSkillCatalog() {
   };
 
   return {
-    categories,
-    skills,
-    selectedCategory,
-    selectedCategoryId,
-    categorySkills,
-    selectedCategoryIds,
-    selectedSkillIds,
-    categoriesToDelete,
-    skillsToDelete,
-    categoryName,
+    types,
+    availableCategories,
+    skillsWithCategories,
     skillName,
-    isCategoryDialogOpen,
+    selectedTypeId,
+    selectedCategoryId,
+    newTypeName,
+    newCategoryName,
+    isCreatingType,
+    isCreatingCategory,
+    skillToDelete,
     isSkillDialogOpen,
     isDeleteDialogOpen,
     isLoading,
     isSaving,
     isDeleting,
     error,
-    hasSelectedItems,
-    canAddCategory,
-    canAddSkill,
-    setCategoryName,
+    canCreateSkill,
     setSkillName,
+    setSelectedTypeId,
+    setSelectedCategoryId,
+    setNewTypeName,
+    setNewCategoryName,
+    handleSelectType,
     handleSelectCategory,
-    handleToggleCategory,
-    handleToggleSkill,
-    handleOpenCategoryDialog,
-    handleCloseCategoryDialog,
     handleOpenSkillDialog,
     handleCloseSkillDialog,
-    handleCreateCategory,
     handleCreateSkill,
     handleOpenDeleteDialog,
     handleCloseDeleteDialog,
-    handleDeleteSelected,
-    loadCatalog,
+    handleDeleteSkill,
   };
 }

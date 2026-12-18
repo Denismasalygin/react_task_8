@@ -40,17 +40,17 @@
 }
 
 .field :global(.MuiOutlinedInput-root:has(input:-webkit-autofill)) {
-  background-color: var(--auth-field-background) !important;
+  background-color: var(--auth-field-background);
 }
 
 .field :global(input:-webkit-autofill),
 .field :global(input:-webkit-autofill:hover),
 .field :global(input:-webkit-autofill:focus),
 .field :global(input:-webkit-autofill:active) {
-  -webkit-box-shadow: 0 0 0 1000px var(--auth-field-background) inset !important;
-  -webkit-text-fill-color: var(--color-text-primary) !important;
-  caret-color: var(--color-text-primary) !important;
-  background-color: var(--color-transparent) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--auth-field-background) inset;
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  background-color: var(--color-transparent);
   transition: var(--transition-autofill);
 }
 
@@ -60,13 +60,13 @@
   margin-bottom: 0;
 }
 
-.passwordToggle {
-  color: var(--color-text-secondary) !important;
+.passwordToggle:global(.MuiIconButton-root) {
+  color: var(--color-text-secondary);
   transition: var(--transition-all);
 }
 
-.passwordToggle:hover {
-  color: var(--color-text-primary) !important;
+.passwordToggle:global(.MuiIconButton-root):hover {
+  color: var(--color-text-primary);
   background-color: var(--color-background-hover);
 }
 
@@ -74,13 +74,13 @@
   color: inherit;
 }
 
-.submitButton {
+.submitButton:global(.MuiButton-root) {
   width: 220px;
   height: 44px;
   margin-top: 4px;
   border-radius: 999px;
-  background-color: var(--color-link) !important;
-  color: var(--color-white) !important;
+  background-color: var(--color-link);
+  color: var(--color-white);
   font-family: var(--font-family-base);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
@@ -89,15 +89,15 @@
   transition: var(--transition-auth-button);
 }
 
-.submitButton:hover {
-  background-color: var(--color-link-hover) !important;
+.submitButton:global(.MuiButton-root):hover {
+  background-color: var(--color-link-hover);
 }
 
-.submitButton:active {
+.submitButton:global(.MuiButton-root):active {
   transform: scale(0.98);
 }
 
-.submitButton:disabled {
+.submitButton:global(.MuiButton-root):disabled {
   opacity: 0.6;
 }
 
@@ -126,7 +126,7 @@
     gap: 16px;
   }
 
-  .submitButton {
+  .submitButton:global(.MuiButton-root) {
     width: 100%;
     max-width: 220px;
   }

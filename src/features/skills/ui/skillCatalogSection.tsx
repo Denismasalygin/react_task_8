@@ -1,82 +1,152 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import type { MouseEvent } from "react";
+
 import {
   Alert,
   Box,
   Button,
   ButtonBase,
-  Checkbox,
   CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControl,
+  IconButton,
+  InputLabel,
+  Menu,
+  MenuItem,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
+
 import AddIcon from "@mui/icons-material/Add";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { useTranslations } from "next-intl";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
+
+import { useLocale, useTranslations } from "next-intl";
 
 import { useSkillCatalog } from "../model/useSkillCatalog";
 
 import styles from "./skillCatalogSection.module.css";
 
+type SortField = "name" | "type" | "category";
+type SortOrder = "asc" | "desc";
+
 export function SkillCatalogSection() {
   const t = useTranslations("Skills");
+  const locale = useLocale();
 
   const {
-    categories,
-    skills,
-    selectedCategory,
-    selectedCategoryId,
-    categorySkills,
-    selectedCategoryIds,
-    selectedSkillIds,
-    categoriesToDelete,
-    skillsToDelete,
-    categoryName,
+    types,
+    availableCategories,
+    skillsWithCategories,
     skillName,
-    isCategoryDialogOpen,
+    selectedTypeId,
+    selectedCategoryId,
+    newTypeName,
+    newCategoryName,
+    isCreatingType,
+    isCreatingCategory,
+    skillToDelete,
     isSkillDialogOpen,
     isDeleteDialogOpen,
     isLoading,
     isSaving,
     isDeleting,
     error,
-    hasSelectedItems,
-    canAddCategory,
-    canAddSkill,
-    setCategoryName,
+    canCreateSkill,
     setSkillName,
+    setNewTypeName,
+    setNewCategoryName,
+    handleSelectType,
     handleSelectCategory,
-    handleToggleCategory,
-    handleToggleSkill,
-    handleOpenCategoryDialog,
-    handleCloseCategoryDialog,
     handleOpenSkillDialog,
     handleCloseSkillDialog,
-    handleCreateCategory,
     handleCreateSkill,
     handleOpenDeleteDialog,
     handleCloseDeleteDialog,
-    handleDeleteSelected,
+    handleDeleteSkill,
   } = useSkillCatalog();
 
-  const selectedCategorySkillIds = new Set(
-    skills
-      .filter((skill) => selectedCategoryIds.includes(skill.categoryId))
-      .map((skill) => skill.id),
-  );
+  const [search, setSearch] = useState("");
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [menuSkillId, setMenuSkillId] = useState("");
+  const [sortField, setSortField] = useState<SortField>("type");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
 
-  const visibleSkillsToDelete = skillsToDelete.filter(
-    (skill) => !selectedCategorySkillIds.has(skill.id),
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortOrder((previous) => (previous === "asc" ? "desc" : "asc"));
+      return;
+    }
+
+    setSortField(field);
+    setSortOrder("asc");
+  };
+
+  const filteredSkills = useMemo(() => {
+    const value = search.trim().toLowerCase();
+
+    return skillsWithCategories
+      .filter((skill) =>
+        [skill.name, skill.typeName, skill.categoryName].some((item) =>
+          item.toLowerCase().includes(value),
+        ),
+      )
+      .sort((a, b) => {
+        const field =
+          sortField === "name" ? "name" : sortField === "type" ? "typeName" : "categoryName";
+
+        const result = a[field].localeCompare(b[field], locale, {
+          sensitivity: "base",
+          numeric: true,
+        });
+
+        return sortOrder === "asc" ? result : -result;
+      });
+  }, [skillsWithCategories, search, sortField, sortOrder, locale]);
+
+  const handleOpenMenu = (event: MouseEvent<HTMLElement>, skillId: string) => {
+    setMenuAnchor(event.currentTarget);
+    setMenuSkillId(skillId);
+  };
+
+  const handleCloseMenu = () => {
+    setMenuAnchor(null);
+    setMenuSkillId("");
+  };
+
+  const handleDeleteFromMenu = () => {
+    const skill = skillsWithCategories.find((item) => item.id === menuSkillId);
+
+    handleCloseMenu();
+
+    if (skill) {
+      handleOpenDeleteDialog(skill);
+    }
+  };
+
+  const renderSortHeader = (field: SortField, label: string) => (
+    <ButtonBase className={styles.sortHeader} onClick={() => handleSort(field)} disableRipple>
+      <Typography>{label}</Typography>
+
+      {sortField === field && (
+        <ArrowUpwardIcon
+          className={`${styles.sortIcon} ${sortOrder === "desc" ? styles.sortIconDescending : ""}`}
+        />
+      )}
+    </ButtonBase>
   );
 
   return (
     <Box className={styles.catalogPage}>
       <Box className={styles.content}>
-        <Typography className={styles.title}>{t("catalogTitle")}</Typography>
+        <Typography className="pageTitle">{t("catalogTitle")}</Typography>
 
         {error && (
           <Alert severity="error" className={styles.error}>
@@ -84,174 +154,76 @@ export function SkillCatalogSection() {
           </Alert>
         )}
 
+        <Box className={styles.toolbar}>
+          <TextField
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t("searchPlaceholder")}
+            size="small"
+            className={styles.search}
+          />
+
+          <Button
+            variant="text"
+            startIcon={<AddIcon />}
+            onClick={handleOpenSkillDialog}
+            className={styles.createButton}
+            disabled={isLoading}
+          >
+            {t("addSkill").toUpperCase()}
+          </Button>
+        </Box>
+
         {isLoading ? (
           <Box className={styles.loader}>
             <CircularProgress />
           </Box>
         ) : (
-          <Box className={styles.catalog}>
-            <Box className={styles.categoriesPanel}>
-              <Typography className={styles.sectionTitle}>{t("category")}</Typography>
-
-              <Box className={styles.categoryList}>
-                {categories.length === 0 ? (
-                  <Typography className={styles.empty}>{t("emptyCategories")}</Typography>
-                ) : (
-                  categories.map((category) => {
-                    const isSelected = selectedCategoryId === category.id;
-                    const isMarked = selectedCategoryIds.includes(category.id);
-
-                    return (
-                      <Box
-                        key={category.id}
-                        className={`${styles.categoryRow} ${
-                          isSelected ? styles.activeCategory : ""
-                        }`}
-                      >
-                        <Checkbox
-                          checked={isMarked}
-                          onChange={() => handleToggleCategory(category.id)}
-                          disabled={isDeleting}
-                          size="small"
-                          className={styles.checkbox}
-                        />
-
-                        <ButtonBase
-                          className={styles.categoryButton}
-                          onClick={() => handleSelectCategory(category.id)}
-                          disabled={isDeleting}
-                          disableRipple
-                        >
-                          <Typography className={styles.categoryName}>{category.name}</Typography>
-
-                          <Typography className={styles.categoryCount}>
-                            {category._count.skills}
-                          </Typography>
-                        </ButtonBase>
-                      </Box>
-                    );
-                  })
-                )}
+          <Box className={styles.tableWrapper}>
+            <Box className={styles.table}>
+              <Box className={`${styles.tableRow} ${styles.tableHeader}`}>
+                {renderSortHeader("name", t("skillName"))}
+                {renderSortHeader("type", t("type"))}
+                {renderSortHeader("category", t("categoryColumn"))}
+                <Box />
               </Box>
 
-              <Button
-                variant="outlined"
-                startIcon={<AddIcon />}
-                onClick={handleOpenCategoryDialog}
-                disabled={isDeleting || isSaving}
-                className={styles.addButton}
-              >
-                {t("addCategory")}
-              </Button>
-            </Box>
+              {filteredSkills.length === 0 ? (
+                <Typography className={styles.empty}>
+                  {search ? t("noResults") : t("emptySkills")}
+                </Typography>
+              ) : (
+                filteredSkills.map((skill) => (
+                  <Box key={skill.id} className={styles.tableRow}>
+                    <Typography className={styles.cellName}>{skill.name}</Typography>
 
-            <Box className={styles.skillsPanel}>
-              <Typography className={styles.sectionTitle}>
-                {selectedCategory?.name ?? t("skill")}
-              </Typography>
+                    <Typography className={styles.cell}>{skill.typeName || "—"}</Typography>
 
-              <Box className={styles.skillList}>
-                {!selectedCategory ? (
-                  <Typography className={styles.empty}>{t("emptyCategories")}</Typography>
-                ) : categorySkills.length === 0 ? (
-                  <Typography className={styles.empty}>{t("emptySkills")}</Typography>
-                ) : (
-                  categorySkills.map((skill) => {
-                    const isMarked = selectedSkillIds.includes(skill.id);
+                    <Typography className={styles.cell}>{skill.categoryName || "—"}</Typography>
 
-                    return (
-                      <Box
-                        key={skill.id}
-                        className={`${styles.skillRow} ${isMarked ? styles.selectedSkill : ""}`}
+                    <Box className={styles.rowActions}>
+                      <IconButton
+                        onClick={(event) => handleOpenMenu(event, skill.id)}
+                        size="small"
+                        aria-label={t("deleteSkill")}
                       >
-                        <Checkbox
-                          checked={isMarked}
-                          onChange={() => handleToggleSkill(skill.id)}
-                          disabled={isDeleting}
-                          size="small"
-                          className={styles.checkbox}
-                        />
-
-                        <Typography className={styles.skillName}>{skill.name}</Typography>
-                      </Box>
-                    );
-                  })
-                )}
-              </Box>
-
-              <Button
-                variant="outlined"
-                startIcon={<AddIcon />}
-                onClick={handleOpenSkillDialog}
-                disabled={!selectedCategory || isDeleting || isSaving}
-                className={styles.addButton}
-              >
-                {t("addSkill")}
-              </Button>
+                        <MoreVertIcon />
+                      </IconButton>
+                    </Box>
+                  </Box>
+                ))
+              )}
             </Box>
           </Box>
         )}
-
-        <Box className={styles.actions}>
-          {hasSelectedItems && (
-            <Button
-              variant="contained"
-              startIcon={
-                isDeleting ? <CircularProgress size={18} color="inherit" /> : <DeleteIcon />
-              }
-              onClick={handleOpenDeleteDialog}
-              disabled={isDeleting || isLoading}
-              className={styles.deleteButton}
-            >
-              {t("removeSelected")}
-              <span className={styles.deleteCount}>
-                {selectedCategoryIds.length + selectedSkillIds.length}
-              </span>
-            </Button>
-          )}
-        </Box>
       </Box>
 
-      <Dialog
-        open={isCategoryDialogOpen}
-        onClose={handleCloseCategoryDialog}
-        fullWidth
-        maxWidth="xs"
-        classes={{ paper: styles.dialog }}
-      >
-        <DialogTitle className={styles.dialogTitle}>{t("addCategory")}</DialogTitle>
-
-        <DialogContent>
-          <TextField
-            fullWidth
-            autoFocus
-            label={t("categoryName")}
-            value={categoryName}
-            onChange={(event) => setCategoryName(event.target.value)}
-            className={styles.dialogField}
-          />
-        </DialogContent>
-
-        <DialogActions className={styles.modalActions}>
-          <Button
-            variant="outlined"
-            onClick={handleCloseCategoryDialog}
-            disabled={isSaving}
-            className={styles.cancelButton}
-          >
-            {t("cancel")}
-          </Button>
-
-          <Button
-            variant="contained"
-            onClick={handleCreateCategory}
-            disabled={!canAddCategory || isSaving}
-            className={styles.confirmButton}
-          >
-            {isSaving ? <CircularProgress size={20} color="inherit" /> : t("confirm")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
+        <MenuItem onClick={handleDeleteFromMenu}>
+          <DeleteIcon fontSize="small" className={styles.menuIcon} />
+          {t("deleteSkill")}
+        </MenuItem>
+      </Menu>
 
       <Dialog
         open={isSkillDialogOpen}
@@ -260,9 +232,9 @@ export function SkillCatalogSection() {
         maxWidth="xs"
         classes={{ paper: styles.dialog }}
       >
-        <DialogTitle className={styles.dialogTitle}>{t("addSkill")}</DialogTitle>
+        <DialogTitle className={styles.dialogTitle}>{t("createSkillTitle")}</DialogTitle>
 
-        <DialogContent>
+        <DialogContent className={styles.dialogContent}>
           <TextField
             fullWidth
             autoFocus
@@ -271,6 +243,68 @@ export function SkillCatalogSection() {
             onChange={(event) => setSkillName(event.target.value)}
             className={styles.dialogField}
           />
+
+          <FormControl fullWidth className={styles.dialogField}>
+            <InputLabel id="skill-type-label">{t("type")}</InputLabel>
+
+            <Select
+              labelId="skill-type-label"
+              value={isCreatingType ? "__create_new__" : selectedTypeId}
+              label={t("type")}
+              onChange={(event) => handleSelectType(event.target.value)}
+            >
+              {types.map((type) => (
+                <MenuItem key={type.id} value={type.id}>
+                  {type.name}
+                </MenuItem>
+              ))}
+
+              <MenuItem value="__create_new__">{t("createNewType")}</MenuItem>
+            </Select>
+          </FormControl>
+
+          {isCreatingType && (
+            <TextField
+              fullWidth
+              label={t("newTypeName")}
+              value={newTypeName}
+              onChange={(event) => setNewTypeName(event.target.value)}
+              className={styles.dialogField}
+            />
+          )}
+
+          <FormControl
+            fullWidth
+            className={styles.dialogField}
+            disabled={!selectedTypeId && !isCreatingType}
+          >
+            <InputLabel id="skill-category-label">{t("categoryColumn")}</InputLabel>
+
+            <Select
+              labelId="skill-category-label"
+              value={isCreatingCategory ? "__create_new__" : selectedCategoryId}
+              label={t("categoryColumn")}
+              onChange={(event) => handleSelectCategory(event.target.value)}
+            >
+              {availableCategories.map((category) => (
+                <MenuItem key={category.id} value={category.id}>
+                  {category.name}
+                </MenuItem>
+              ))}
+
+              <MenuItem value="__create_new__">{t("createNewCategory")}</MenuItem>
+            </Select>
+          </FormControl>
+
+          {isCreatingCategory && (
+            <TextField
+              fullWidth
+              label={t("newCategoryName")}
+              value={newCategoryName}
+              onChange={(event) => setNewCategoryName(event.target.value)}
+              className={styles.dialogField}
+            />
+          )}
         </DialogContent>
 
         <DialogActions className={styles.modalActions}>
@@ -286,7 +320,7 @@ export function SkillCatalogSection() {
           <Button
             variant="contained"
             onClick={handleCreateSkill}
-            disabled={!canAddSkill || isSaving}
+            disabled={!canCreateSkill || isSaving}
             className={styles.confirmButton}
           >
             {isSaving ? <CircularProgress size={20} color="inherit" /> : t("confirm")}
@@ -298,63 +332,13 @@ export function SkillCatalogSection() {
         open={isDeleteDialogOpen}
         onClose={handleCloseDeleteDialog}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
         classes={{ paper: styles.dialog }}
       >
-        <DialogTitle className={styles.dialogTitle}>
-          {categoriesToDelete.length > 0 ? t("deleteCategoryTitle") : t("deleteSkillTitle")}
-        </DialogTitle>
+        <DialogTitle className={styles.dialogTitle}>{t("deleteSkillTitle")}</DialogTitle>
 
-        <DialogContent>
-          {categoriesToDelete.map((category) => {
-            const categorySkillsToDelete = skills.filter(
-              (skill) => skill.categoryId === category.id,
-            );
-
-            return (
-              <Box key={category.id} className={styles.deleteGroup}>
-                <Typography className={styles.deleteMessage}>
-                  {t("deleteCategoryMessage", { name: category.name })}
-                </Typography>
-
-                <Typography className={styles.warning}>{t("deleteCategoryWarning")}</Typography>
-
-                {categorySkillsToDelete.length > 0 ? (
-                  <Box className={styles.deleteList}>
-                    {categorySkillsToDelete.map((skill) => (
-                      <Typography key={skill.id} className={styles.deleteItem}>
-                        • {skill.name}
-                      </Typography>
-                    ))}
-                  </Box>
-                ) : (
-                  <Typography className={styles.empty}>{t("deleteCategoryEmpty")}</Typography>
-                )}
-              </Box>
-            );
-          })}
-
-          {visibleSkillsToDelete.length > 0 && (
-            <Box className={styles.deleteGroup}>
-              <Typography className={styles.deleteMessage}>
-                {visibleSkillsToDelete.length === 1
-                  ? t("deleteSkillMessage", {
-                      name: visibleSkillsToDelete[0].name,
-                    })
-                  : t("deleteSkill")}
-              </Typography>
-
-              {visibleSkillsToDelete.length > 1 && (
-                <Box className={styles.deleteList}>
-                  {visibleSkillsToDelete.map((skill) => (
-                    <Typography key={skill.id} className={styles.deleteItem}>
-                      • {skill.name}
-                    </Typography>
-                  ))}
-                </Box>
-              )}
-            </Box>
-          )}
+        <DialogContent className={styles.dialogContent}>
+          <Typography>{t("deleteSkillMessage", { name: skillToDelete?.name ?? "" })}</Typography>
         </DialogContent>
 
         <DialogActions className={styles.modalActions}>
@@ -369,11 +353,11 @@ export function SkillCatalogSection() {
 
           <Button
             variant="contained"
-            onClick={handleDeleteSelected}
+            onClick={handleDeleteSkill}
             disabled={isDeleting}
             className={styles.confirmButton}
           >
-            {isDeleting ? <CircularProgress size={20} color="inherit" /> : t("deleteCategory")}
+            {isDeleting ? <CircularProgress size={20} color="inherit" /> : t("deleteSkill")}
           </Button>
         </DialogActions>
       </Dialog>

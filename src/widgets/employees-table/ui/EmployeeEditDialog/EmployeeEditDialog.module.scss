@@ -12,11 +12,11 @@
   padding: 24px 24px 12px;
 }
 
-.dialogContent {
+.dialogContent:global(.MuiDialogContent-root) {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px 24px 24px !important;
+  padding: 16px 24px 24px;
 
   :global(.MuiInputLabel-root) {
     color: var(--color-text-secondary);
@@ -64,23 +64,23 @@
   gap: 8px;
 
   :global(.MuiButton-root) {
-    border-radius: 8px;
+    border-radius: var(--radius-button);
     text-transform: uppercase;
     font-weight: var(--font-weight-semibold);
   }
 }
 
-.cancelButton {
-  color: var(--color-text-secondary) !important;
+.cancelButton:global(.MuiButton-root) {
+  color: var(--color-text-secondary);
 }
 
-.saveButton {
-  background-color: var(--color-accent) !important;
-  color: var(--color-text-badge) !important;
-  box-shadow: none !important;
+.saveButton:global(.MuiButton-contained) {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+  box-shadow: none;
 
   &:hover {
-    opacity: 0.9;
+    background-color: var(--color-danger-hover);
   }
 }
 
@@ -98,8 +98,8 @@
     padding: 20px 20px 12px;
   }
 
-  .dialogContent {
-    padding: 16px 20px 20px !important;
+  .dialogContent:global(.MuiDialogContent-root) {
+    padding: 16px 20px 20px;
   }
 
   .dialogActions {

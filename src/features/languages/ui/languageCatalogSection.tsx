@@ -49,40 +49,35 @@ export function LanguageCatalogSection() {
   return (
     <Box className={styles.catalogPage}>
       <Box className={styles.content}>
-        <Typography className={styles.title}>{t("catalogTitle")}</Typography>
+        <Box className={styles.pageHeader}>
+          <Typography className="pageTitle">{t("catalogTitle")}</Typography>
 
-        <Box className={styles.languageList}>
-          {isLoading ? (
-            <Box className={styles.loader}>
-              <CircularProgress />
-            </Box>
-          ) : error === "loadError" ? (
-            <Typography className={styles.error}>{t("loadError")}</Typography>
-          ) : languages.length === 0 ? (
-            <Typography className={styles.empty}>{t("empty")}</Typography>
-          ) : (
-            languages.map((language) => {
-              const isSelected = selectedLanguages.includes(language.id);
+          <Box className={styles.headerActions}>
+            {hasSelectedLanguages && (
+              <Button
+                variant="contained"
+                startIcon={
+                  isDeleting ? <CircularProgress size={18} color="inherit" /> : <DeleteIcon />
+                }
+                onClick={handleDeleteSelected}
+                disabled={isDeleting}
+                className={styles.deleteButton}
+              >
+                {t("removeSelected")}
+                <span className={styles.deleteCount}>{selectedLanguages.length}</span>
+              </Button>
+            )}
 
-              return (
-                <ButtonBase
-                  key={language.id}
-                  className={`${styles.language} ${isSelected ? styles.selectedLanguage : ""}`}
-                  onClick={() => handleToggleLanguage(language.id)}
-                  disabled={isDeleting}
-                  disableRipple
-                >
-                  <Box className={styles.languageInfo}>
-                    <Typography className={styles.languageName}>{language.name}</Typography>
-
-                    <Typography className={styles.nativeName}>{language.native_name}</Typography>
-                  </Box>
-
-                  <Typography className={styles.iso2}>{language.iso2.toUpperCase()}</Typography>
-                </ButtonBase>
-              );
-            })
-          )}
+            <Button
+              variant="text"
+              startIcon={<AddIcon />}
+              onClick={handleOpenAddDialog}
+              className={styles.addButton}
+              disabled={isDeleting}
+            >
+              {t("add")}
+            </Button>
+          </Box>
         </Box>
 
         {error && error !== "loadError" && (
@@ -91,31 +86,52 @@ export function LanguageCatalogSection() {
           </Typography>
         )}
 
-        <Box className={styles.actions}>
-          <Button
-            variant="outlined"
-            startIcon={<AddIcon />}
-            onClick={handleOpenAddDialog}
-            className={styles.addButton}
-            disabled={isDeleting}
-          >
-            {t("add")}
-          </Button>
+        <Box className={styles.tableWrapper}>
+          <Box className={styles.table}>
+            <Box className={`${styles.tableRow} ${styles.tableHeader}`}>
+              <Typography className={styles.headerCell}>{t("language")}</Typography>
 
-          {hasSelectedLanguages && (
-            <Button
-              variant="contained"
-              startIcon={
-                isDeleting ? <CircularProgress size={18} color="inherit" /> : <DeleteIcon />
-              }
-              onClick={handleDeleteSelected}
-              disabled={isDeleting}
-              className={styles.deleteButton}
-            >
-              {t("removeSelected")}
-              <span className={styles.deleteCount}>{selectedLanguages.length}</span>
-            </Button>
-          )}
+              <Typography className={styles.headerCell}>{t("nativeName")}</Typography>
+
+              <Typography className={`${styles.headerCell} ${styles.codeHeader}`}>
+                {t("iso2")}
+              </Typography>
+            </Box>
+
+            {isLoading ? (
+              <Box className={styles.loader}>
+                <CircularProgress />
+              </Box>
+            ) : error === "loadError" ? (
+              <Typography className={styles.empty}>{t("loadError")}</Typography>
+            ) : languages.length === 0 ? (
+              <Typography className={styles.empty}>{t("empty")}</Typography>
+            ) : (
+              languages.map((language) => {
+                const isSelected = selectedLanguages.includes(language.id);
+
+                return (
+                  <ButtonBase
+                    key={language.id}
+                    className={`${styles.tableRow} ${isSelected ? styles.selectedLanguage : ""}`}
+                    onClick={() => handleToggleLanguage(language.id)}
+                    disabled={isDeleting}
+                    disableRipple
+                  >
+                    <Box className={styles.languageInfo}>
+                      <Typography className={styles.languageName}>{language.name}</Typography>
+                    </Box>
+
+                    <Typography className={styles.nativeName}>{language.native_name}</Typography>
+
+                    <Box className={styles.codeCell}>
+                      <Typography className={styles.iso2}>{language.iso2.toUpperCase()}</Typography>
+                    </Box>
+                  </ButtonBase>
+                );
+              })
+            )}
+          </Box>
         </Box>
       </Box>
 

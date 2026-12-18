@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Theme } from "../model/theme.enum";
+
+import { Theme } from "../model/theme.types";
 import { useThemeStore } from "../model/theme.store";
 import ToggleSwitch from "@/widgets/ToggleSwitch/ToggleSwitch";
 

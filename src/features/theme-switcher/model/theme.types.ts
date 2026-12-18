@@ -1,4 +1,7 @@
-import type { Theme } from "./theme.enum";
+export enum Theme {
+  Light = "light",
+  Dark = "dark",
+}
 
 export interface ThemeState {
   theme: Theme;

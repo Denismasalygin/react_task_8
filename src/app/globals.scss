@@ -1,32 +1,26 @@
 :root {
   color-scheme: light;
 
-  /* Base colors */
-  --background: #ffffff;
-  --foreground: #171717;
   --auth-field-background: #ffffff;
 
-  /* Text */
   --color-text-primary: #171717;
   --color-text-secondary: #444444;
   --color-text-muted: rgba(0, 0, 0, 0.54);
   --color-text-badge: #333333;
-  --text-secondary: #767676;
 
-  /* Background */
+  --color-background-disabled: #666666;
+  --color-text-disabled: #bdbdbd;
+
   --color-background: #ffffff;
   --color-background-hover: #f2f2f2;
   --color-background-badge: #f2f2f2;
   --color-background-accent: #eaf3ff;
 
-  /* Borders */
   --color-border: #e5e5e5;
   --color-border-hover: #bdbdbd;
   --color-border-tabs: #e0e0e0;
 
-  /* Accent and links */
   --color-accent: #1976d2;
-  --color-accent-hover: #b71c1c;
   --color-link: #c62828;
   --color-link-hover: #b71c1c;
   --color-error: #c62828;
@@ -37,16 +31,13 @@
   --color-on-action: #ffffff;
   --color-focus: #93c5fd;
 
-  /* Navigation */
   --color-text-active: #2e2e2e;
   --color-background-hover-subtle: rgba(0, 0, 0, 0.06);
   --color-background-active: rgba(0, 0, 0, 0.1);
 
-  /* Other colors */
   --color-black: #000000;
   --color-white: #ffffff;
   --color-transparent: transparent;
-  --color-primary-shadow: rgba(198, 40, 40, 0.25);
 
   --color-level-beginner: #3986d7;
   --color-level-intermediate: #399b65;
@@ -59,7 +50,6 @@
   --color-skill-expert: #ed8b25;
   --color-skill-master: #b03a3e;
 
-  /* Typography */
   --font-family-base: var(--font-family-roboto), Arial, sans-serif;
   --font-family-roboto: "Roboto", sans-serif;
 
@@ -68,21 +58,21 @@
   --font-size-proficiency: 14px;
   --font-size-button-small: 11px;
   --font-size-counter: 11px;
+  --font-size-xs: 12px;
+  --font-size-caption: 12px;
   --font-size-small: 14px;
+  --font-size-sm: 14px;
   --font-size-medium: 15px;
   --font-size-link: 15px;
   --font-size-input: 15px;
+  --font-size-md: 16px;
   --font-size-button: 13px;
+  --font-size-large: 20px;
   --font-size-heading: 32px;
   --font-size-heading-mobile: 26px;
-  --font-size-caption: 12px;
-  --font-size-title: 32px;
-  --font-size-title-mobile: 26px;
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
   --font-size-collapse-button: 30px;
 
+  --font-weight-regular: 400;
   --font-weight-small: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -93,35 +83,30 @@
   --letter-spacing-button-wide: 0.6px;
   --font-letter-spacing-sidebar: 0.15px;
 
-  /* Shadows */
   --shadow-auth-button: 0 3px 6px rgba(198, 40, 40, 0.25);
   --shadow-sidebar: 0 -2px 12px #0000000d;
 
-  /* Transitions */
   --transition-all: all 0.2s ease;
   --transition-color: color 0.2s ease;
-  --transition-button: background-color 0.2s ease, transform 0.2s ease;
   --transition-autofill: background-color 99999s ease-in-out 0s;
   --transition-tab: color 0.2s ease, border-color 0.2s ease;
-  --transition-auth-tab: color 0.2s ease, border-color 0.2s ease;
   --transition-auth-button: background-color 0.2s ease, transform 0.2s ease;
-  --transition-auth-link: color 0.2s ease;
   --transition-fast: 0.15s ease;
   --transition-normal: 0.2s ease;
+  --transition-base: 0.2s ease;
+
+  --radius-button: 999px;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #353535;
-  --foreground: #f5f5f5;
   --auth-field-background: #2a2a2a;
 
   --color-text-primary: #f5f5f5;
   --color-text-secondary: #ffffffb2;
   --color-text-muted: rgba(255, 255, 255, 0.7);
   --color-text-badge: #f5f5f5;
-  --text-secondary: #ffffffb2;
 
   --color-background: #353535;
   --color-background-hover: #2a2a2a;
@@ -140,7 +125,6 @@ html[data-theme="dark"] {
 
   --color-action: #60a5fa;
   --color-action-hover: #3b82f6;
-  --color-focus: #93c5fd;
 
   --shadow-sidebar: 0 -2px 12px rgba(0, 0, 0, 0.28);
 }
@@ -159,6 +143,13 @@ body {
   font-family: var(--font-family-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.pageTitle {
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  color: rgb(103, 103, 103);
 }
 
 *,

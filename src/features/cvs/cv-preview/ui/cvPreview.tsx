@@ -19,44 +19,36 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
   return (
     <Box className={styles.previewPage}>
-      <Box className={styles.toolbar}>
-        <Typography className={styles.toolbarTitle}>CV Preview</Typography>
-
-        <Button
-          variant="contained"
-          startIcon={<FileDownloadOutlinedIcon />}
-          onClick={handleExport}
-          className={styles.exportButton}
-        >
-          Export PDF
-        </Button>
-      </Box>
-
       <Box className={styles.document}>
         <Box className={styles.documentHeader}>
           <Box>
             <Typography className={styles.employeeName}>{employeeName}</Typography>
-
             <Typography className={styles.professionalTitle}>{professionalTitle}</Typography>
           </Box>
+
+          <Button
+            variant="outlined"
+            startIcon={<FileDownloadOutlinedIcon />}
+            onClick={handleExport}
+            className={styles.exportButton}
+          >
+            Export PDF
+          </Button>
         </Box>
 
         <Box className={styles.mainGrid}>
           <Box className={styles.leftColumn}>
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>Education</Typography>
-
               <Typography className={styles.bodyText}>{cv.education || "Not specified"}</Typography>
             </Box>
 
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>Language proficiency</Typography>
-
               <Box className={styles.languageList}>
                 {languages.map((language) => (
                   <Box key={language.id} className={styles.languageItem}>
                     <Typography className={styles.languageName}>{language.name}</Typography>
-
                     <Typography className={styles.languageLevel}>{language.proficiency}</Typography>
                   </Box>
                 ))}
@@ -65,7 +57,6 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>Domains</Typography>
-
               <Box className={styles.tagList}>
                 {Array.from(new Set(projects.map((item) => item.project.domain))).map((domain) => (
                   <span key={domain} className={styles.tag}>
@@ -79,13 +70,11 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
           <Box className={styles.rightColumn}>
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>CV title</Typography>
-
               <Typography className={styles.cvTitle}>{cv.name}</Typography>
             </Box>
 
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>Description</Typography>
-
               <Typography className={styles.bodyText}>
                 {cv.description || "No description"}
               </Typography>
@@ -93,11 +82,9 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
             <Box className={styles.section}>
               <Typography className={styles.sectionTitle}>Skills</Typography>
-
               {skills.map((group) => (
                 <Box key={group.id} className={styles.skillGroup}>
                   <Typography className={styles.groupTitle}>{group.title}</Typography>
-
                   <Box className={styles.tagList}>
                     {group.skills.map((skill) => (
                       <span key={skill.id} className={styles.tag}>
@@ -118,14 +105,12 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
             <Box key={item.id} className={styles.project}>
               <Box className={styles.projectInfo}>
                 <Typography className={styles.projectName}>{item.project.name}</Typography>
-
                 <Typography className={styles.bodyText}>{item.project.description}</Typography>
               </Box>
 
               <Box className={styles.projectDetails}>
                 <Box className={styles.projectDetail}>
                   <Typography className={styles.detailLabel}>Project role</Typography>
-
                   <Typography className={styles.bodyText}>
                     {item.responsibilities[0] || "Not specified"}
                   </Typography>
@@ -133,7 +118,6 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
                 <Box className={styles.projectDetail}>
                   <Typography className={styles.detailLabel}>Period</Typography>
-
                   <Typography className={styles.bodyText}>
                     {formatProjectPeriod(item.startDate, item.endDate)}
                   </Typography>
@@ -141,7 +125,6 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
                 <Box className={styles.projectDetail}>
                   <Typography className={styles.detailLabel}>Responsibilities</Typography>
-
                   <ul className={styles.responsibilities}>
                     {item.responsibilities.map((responsibility, index) => (
                       <li key={`${item.id}-${index}`}>{responsibility}</li>
@@ -151,7 +134,6 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
 
                 <Box className={styles.projectDetail}>
                   <Typography className={styles.detailLabel}>Domain</Typography>
-
                   <Box className={styles.tagList}>
                     <span className={styles.tag}>{item.project.domain}</span>
                   </Box>
@@ -167,11 +149,9 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
           <Box className={styles.professionalSkillsTable}>
             <Box className={styles.professionalSkillsHeader}>
               <Typography className={styles.professionalSkillsColumn}>Skills</Typography>
-
               <Typography className={styles.professionalSkillsColumn}>
                 Experience in years
               </Typography>
-
               <Typography className={styles.professionalSkillsColumn}>Last used</Typography>
             </Box>
 
@@ -181,7 +161,6 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
                   <Typography className={styles.professionalSkillsCategory}>
                     {item.category}
                   </Typography>
-
                   <Typography className={styles.professionalSkillsNames}>
                     {item.skills.join(", ")}
                   </Typography>

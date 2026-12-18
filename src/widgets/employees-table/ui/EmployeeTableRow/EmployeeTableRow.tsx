@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { Avatar, IconButton, TableCell, TableRow, Tooltip } from "@mui/material";
 import { ChevronRight, MoreVert } from "@mui/icons-material";
 import { useTranslations } from "next-intl";
@@ -31,6 +31,7 @@ export default function EmployeeTableRow({
     : undefined;
 
   const handleOpenMenu = (event: MouseEvent<HTMLElement>) => {
+    event.stopPropagation();
     onOpenMenu(event, employee);
   };
 
@@ -38,8 +39,21 @@ export default function EmployeeTableRow({
     onViewEmployee(employee);
   };
 
+  const handleRowKeyDown = (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleViewEmployee();
+    }
+  };
+
   return (
-    <TableRow hover>
+    <TableRow
+      hover
+      onClick={handleViewEmployee}
+      onKeyDown={handleRowKeyDown}
+      tabIndex={0}
+      sx={{ cursor: "pointer" }}
+    >
       <TableCell className={styles.avatarCell}>
         <Avatar src={avatarUrl} alt={getEmployeeName()}>
           {getEmployeeInitials()}

@@ -71,40 +71,50 @@ export function SkillsSection({ userId, isEditable }: SkillsSectionProps) {
   return (
     <Box className={styles.skillsPage}>
       <Box className={styles.content}>
-        {groups.map((group) => (
-          <Box key={group.id} className={styles.group}>
-            <Typography className={styles.groupTitle}>{group.title}</Typography>
+        <Typography component="h1" className="pageTitle">
+          {t("title")}
+        </Typography>
 
-            <Stack className={styles.skillList}>
-              {group.skills.map((skill) => {
-                const isSelected = selectedForRemoval.includes(skill.id);
-                const level = isSelected ? 0 : (MASTERY_LEVELS[skill.mastery] ?? 0);
+        <Box className={styles.groups}>
+          {groups.map((group) => (
+            <Box key={group.id} className={styles.group}>
+              <Typography className={styles.groupTitle}>{group.title}</Typography>
 
-                return (
-                  <ButtonBase
-                    key={skill.id}
-                    className={styles.skill}
-                    disabled={!isEditable}
-                    onClick={() => (isRemoving ? handleToggleRemoval(skill.id) : handleEdit(skill))}
-                    disableRipple
-                  >
-                    <LinearProgress
-                      variant="determinate"
-                      value={level}
-                      className={styles.progress}
-                      classes={{
-                        bar: isSelected ? styles.progressBarEmpty : getMasteryClass(skill.mastery),
-                      }}
-                      aria-label={`${skill.name}: ${t(`masteryLevels.${skill.mastery}`)}`}
-                    />
+              <Stack className={styles.skillList}>
+                {group.skills.map((skill) => {
+                  const isSelected = selectedForRemoval.includes(skill.id);
+                  const level = isSelected ? 0 : (MASTERY_LEVELS[skill.mastery] ?? 0);
 
-                    <Typography className={styles.skillName}>{skill.name}</Typography>
-                  </ButtonBase>
-                );
-              })}
-            </Stack>
-          </Box>
-        ))}
+                  return (
+                    <ButtonBase
+                      key={skill.id}
+                      className={styles.skill}
+                      disabled={!isEditable}
+                      onClick={() =>
+                        isRemoving ? handleToggleRemoval(skill.id) : handleEdit(skill)
+                      }
+                      disableRipple
+                    >
+                      <LinearProgress
+                        variant="determinate"
+                        value={level}
+                        className={styles.progress}
+                        classes={{
+                          bar: isSelected
+                            ? styles.progressBarEmpty
+                            : getMasteryClass(skill.mastery),
+                        }}
+                        aria-label={`${skill.name}: ${t(`masteryLevels.${skill.mastery}`)}`}
+                      />
+
+                      <Typography className={styles.skillName}>{skill.name}</Typography>
+                    </ButtonBase>
+                  );
+                })}
+              </Stack>
+            </Box>
+          ))}
+        </Box>
 
         {isEditable && (
           <Stack className={styles.actions}>

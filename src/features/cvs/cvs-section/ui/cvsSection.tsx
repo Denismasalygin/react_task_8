@@ -113,7 +113,7 @@ export function CvsSection() {
   return (
     <Box className={styles.cvsPage}>
       <Box className={styles.content}>
-        <Typography className={styles.pageTitle}>{t("title")}</Typography>
+        <Typography className="pageTitle">{t("title")}</Typography>
 
         <Box className={styles.toolbar}>
           <TextField
@@ -131,12 +131,11 @@ export function CvsSection() {
           />
 
           <Button
-            variant="contained"
             onClick={handleOpenCreateModal}
             className={styles.createButton}
             startIcon={<AddIcon />}
           >
-            {t("create")}
+            <span className={styles.createLabel}>{t("create")}</span>
           </Button>
         </Box>
 

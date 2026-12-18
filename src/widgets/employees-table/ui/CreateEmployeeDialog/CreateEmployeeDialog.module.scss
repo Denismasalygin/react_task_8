@@ -19,8 +19,8 @@
   color: var(--color-text-secondary);
 }
 
-.dialogContent {
-  padding: 16px 24px 24px !important;
+.dialogContent:global(.MuiDialogContent-root) {
+  padding: 16px 24px 24px;
 
   :global(.MuiOutlinedInput-root) {
     min-height: 48px;
@@ -76,19 +76,19 @@
 
   :global(.MuiButton-root) {
     min-width: 110px;
-    border-radius: 8px;
+    border-radius: var(--radius-button);
     font-weight: var(--font-weight-semibold);
   }
 }
 
-.cancelButton {
-  color: var(--color-text-secondary) !important;
+.cancelButton:global(.MuiButton-root) {
+  color: var(--color-text-secondary);
 }
 
-.createButton {
-  color: #fff !important;
-  background-color: var(--color-error) !important;
-  box-shadow: none !important;
+.createButton:global(.MuiButton-contained) {
+  color: var(--color-white);
+  background-color: var(--color-error);
+  box-shadow: none;
 
   &:hover {
     opacity: 0.9;
@@ -117,8 +117,8 @@
     padding: 20px 20px 12px;
   }
 
-  .dialogContent {
-    padding: 16px 20px 20px !important;
+  .dialogContent:global(.MuiDialogContent-root) {
+    padding: 16px 20px 20px;
   }
 
   .dialogActions {

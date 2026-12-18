@@ -49,62 +49,68 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
   return (
     <Box className={styles.languagesPage}>
       <Box className={styles.content}>
-        <Box className={styles.languageList}>
-          {languages.map((language) => {
-            const isSelected = selectedForRemoval.includes(language.id);
-            const translationKey = getLanguageTranslationKey(language.name);
+        <Typography component="h1" className="pageTitle">
+          {t("title")}
+        </Typography>
 
-            return (
-              <Box
-                key={language.id}
-                className={`${styles.language} ${isSelected ? styles.selectedLanguage : ""}`}
-                onClick={() =>
-                  isRemoving ? handleToggleRemoval(language.id) : handleEdit(language)
-                }
-              >
-                <Typography
-                  className={`${styles.proficiency} ${
-                    styles[getProficiencyClass(language.proficiency)]
-                  }`}
+        <Box className={styles.languageContent}>
+          <Box className={styles.languageList}>
+            {languages.map((language) => {
+              const isSelected = selectedForRemoval.includes(language.id);
+              const translationKey = getLanguageTranslationKey(language.name);
+
+              return (
+                <Box
+                  key={language.id}
+                  className={`${styles.language} ${isSelected ? styles.selectedLanguage : ""}`}
+                  onClick={() =>
+                    isRemoving ? handleToggleRemoval(language.id) : handleEdit(language)
+                  }
                 >
-                  {language.proficiency}
-                </Typography>
+                  <Typography
+                    className={`${styles.proficiency} ${
+                      styles[getProficiencyClass(language.proficiency)]
+                    }`}
+                  >
+                    {language.proficiency}
+                  </Typography>
 
-                <Typography className={styles.languageName}>
-                  {translationKey ? t(translationKey) : language.name}
-                </Typography>
-              </Box>
-            );
-          })}
-        </Box>
-
-        {isEditable && (
-          <Box className={styles.actions}>
-            <Button
-              variant="outlined"
-              onClick={isRemoving ? handleCancelRemoving : handleAdd}
-              className={styles.actionButton}
-            >
-              {isRemoving ? t("cancel") : t("add")}
-            </Button>
-
-            <Button
-              variant="contained"
-              onClick={isRemoving ? handleDelete : handleStartRemoving}
-              disabled={isRemoving && selectedForRemoval.length === 0}
-              className={styles.deleteButton}
-            >
-              {isRemoving ? (
-                <>
-                  {t("removeSelected")}
-                  <span className={styles.deleteCount}>{selectedForRemoval.length}</span>
-                </>
-              ) : (
-                t("remove")
-              )}
-            </Button>
+                  <Typography className={styles.languageName}>
+                    {translationKey ? t(translationKey) : language.name}
+                  </Typography>
+                </Box>
+              );
+            })}
           </Box>
-        )}
+
+          {isEditable && (
+            <Box className={styles.actions}>
+              <Button
+                variant="outlined"
+                onClick={isRemoving ? handleCancelRemoving : handleAdd}
+                className={styles.actionButton}
+              >
+                {isRemoving ? t("cancel") : t("add")}
+              </Button>
+
+              <Button
+                variant="contained"
+                onClick={isRemoving ? handleDelete : handleStartRemoving}
+                disabled={isRemoving && selectedForRemoval.length === 0}
+                className={styles.deleteButton}
+              >
+                {isRemoving ? (
+                  <>
+                    {t("removeSelected")}
+                    <span className={styles.deleteCount}>{selectedForRemoval.length}</span>
+                  </>
+                ) : (
+                  t("remove")
+                )}
+              </Button>
+            </Box>
+          )}
+        </Box>
       </Box>
 
       <Dialog

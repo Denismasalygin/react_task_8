@@ -71,78 +71,79 @@
   gap: 4px;
 }
 
-.uploadButton {
-  color: var(--color-link) !important;
-  font-size: var(--font-size-small) !important;
-  font-weight: var(--font-weight-medium) !important;
-  text-transform: none !important;
+.uploadButton:global(.MuiButton-root) {
+  color: var(--color-link);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  text-transform: none;
 }
 
-.fileHint {
+.fileHint:global(.MuiTypography-root) {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-caption) !important;
+  font-size: var(--font-size-caption);
   text-align: left;
 }
 
-.logoutButton {
-  position: absolute !important;
+.logoutButton:global(.MuiIconButton-root) {
+  position: absolute;
   top: 0;
   right: 0;
   width: 44px;
   height: 44px;
-  color: var(--color-link) !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: 50% !important;
+  color: var(--color-link);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
 }
 
-.logoutButton:hover {
-  background-color: var(--color-background-hover) !important;
-  border-color: var(--color-link) !important;
+.logoutButton:global(.MuiIconButton-root:hover) {
+  background-color: var(--color-background-hover);
+  border-color: var(--color-link);
 }
 
-.logoutButton:disabled {
+.logoutButton:global(.MuiIconButton-root.Mui-disabled) {
   opacity: 0.5;
 }
 
-.userName {
-  margin-top: 16px !important;
+.userName:global(.MuiTypography-root) {
+  margin-top: 16px;
   color: var(--color-text-primary);
-  font-weight: var(--font-weight-semibold) !important;
+  font-weight: var(--font-weight-semibold);
   text-align: center;
 }
 
-.userEmail,
-.memberSince {
+.userEmail:global(.MuiTypography-root),
+.memberSince:global(.MuiTypography-root) {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-small) !important;
+  font-size: var(--font-size-small);
   text-align: center;
 }
 
-.memberSince {
+.memberSince:global(.MuiTypography-root) {
   margin-top: 2px;
 }
 
 .fieldsGrid {
   width: 100%;
-  display: grid !important;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px !important;
+  gap: 20px;
 }
 
-.updateButton {
-  align-self: flex-end;
-  min-width: 160px;
+.updateButton:global(.MuiButton-root) {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
   height: 44px;
-  border-radius: 999px !important;
-  background-color: var(--color-link) !important;
-  color: var(--color-white) !important;
-  font-size: var(--font-size-button) !important;
-  font-weight: var(--font-weight-medium) !important;
-  letter-spacing: 0.6px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-link);
+  color: var(--color-white);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-button-wide);
 }
 
-.updateButton:hover {
-  background-color: var(--color-link-hover) !important;
+.updateButton:global(.MuiButton-root:hover) {
+  background-color: var(--color-link-hover);
 }
 
 .errorContainer {
@@ -155,23 +156,23 @@
 }
 
 .field :global(.MuiInputLabel-root) {
-  color: var(--color-text-secondary) !important;
+  color: var(--color-text-secondary);
 }
 
 .field :global(.MuiInputLabel-root.Mui-focused) {
-  color: var(--color-link) !important;
+  color: var(--color-link);
 }
 
 .field :global(.MuiInputLabel-root.Mui-disabled) {
-  color: var(--color-text-secondary) !important;
+  color: var(--color-text-secondary);
 }
 
 .field :global(.MuiSelect-select) {
-  color: var(--color-text-primary) !important;
+  color: var(--color-text-primary);
 }
 
 .field :global(.MuiInputBase-input) {
-  color: var(--color-text-primary) !important;
+  color: var(--color-text-primary);
 }
 
 .field :global(.MuiSelect-icon) {
@@ -179,9 +180,15 @@
 }
 
 .field :global(.MuiSelect-select.Mui-disabled) {
-  -webkit-text-fill-color: var(--color-text-primary) !important;
-  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary);
+  color: var(--color-text-primary);
   opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -189,16 +196,8 @@
     margin-top: 24px;
   }
 
-  .fieldsGrid {
-    grid-template-columns: 1fr;
-  }
-
   .logoutButton {
     right: 0;
     top: 0;
-  }
-
-  .updateButton {
-    align-self: center;
   }
 }

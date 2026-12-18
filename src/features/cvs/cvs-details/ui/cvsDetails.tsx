@@ -189,6 +189,8 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
     employeeEmail,
   };
 
+  const activeTabLabel = activeTab === "details" ? null : t(activeTab);
+
   return (
     <Box className={styles.detailsPage}>
       <Box className={styles.breadcrumbs}>
@@ -199,6 +201,13 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
         <Typography className={styles.breadcrumbSeparator}>&gt;</Typography>
 
         <Typography className={styles.breadcrumbCurrent}>{name}</Typography>
+
+        {activeTabLabel && (
+          <>
+            <Typography className={styles.breadcrumbSeparator}>&gt;</Typography>
+            <Typography className={styles.breadcrumbTab}>{activeTabLabel}</Typography>
+          </>
+        )}
       </Box>
 
       <Box className={styles.tabs}>

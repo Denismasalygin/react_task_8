@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Box, Breadcrumbs, Link, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Breadcrumbs, Link, Tab, Tabs, Typography, SvgIcon } from "@mui/material";
 
 import { ProfileEditForm } from "@/features/profile-edit/ui/profileEditForm";
 import { useAuthStore } from "@/features/auth/model/auth.store";
@@ -52,12 +52,17 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
 
   return (
     <Box className={styles.page}>
-      <Breadcrumbs className={styles.breadcrumbs}>
+      <Breadcrumbs className={styles.breadcrumbs} separator="›">
         <Link underline="hover" href="/employees" className={styles.breadcrumbLink}>
           {t("employees")}
         </Link>
 
-        <Typography className={styles.breadcrumbCurrent}>{employeeName || "..."}</Typography>
+        <Typography className={styles.breadcrumbCurrent}>
+          <SvgIcon className={styles.employeeIcon} viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </SvgIcon>
+          {employeeName || "..."}
+        </Typography>
       </Breadcrumbs>
 
       <Tabs

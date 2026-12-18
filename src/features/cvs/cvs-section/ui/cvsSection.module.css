@@ -9,12 +9,14 @@
   flex-direction: column;
   gap: 24px;
   width: 100%;
+  padding: 20px 0 40px;
 }
 
 .pageTitle {
   color: var(--color-text-primary);
-  font-size: var(--font-size-medium);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-regular);
 }
 
 .toolbar {
@@ -66,26 +68,48 @@
 }
 
 .createButton {
-  min-width: 120px;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 24px;
-  background: var(--color-danger);
-  color: var(--color-white);
-  font-size: var(--font-size-button-small);
-  font-weight: var(--font-weight-semibold);
-  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  color: var(--color-danger);
+  background: transparent;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
   box-shadow: none;
+  cursor: pointer;
   transition: var(--transition-all);
 }
 
 .createButton:hover {
-  background: var(--color-danger-hover);
+  color: var(--color-danger-hover);
+  background: transparent;
   box-shadow: none;
+}
+
+.createButton:global(.Mui-disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
 }
 
 .createButton :global(.MuiButton-startIcon) {
   margin-right: 6px;
+  color: var(--color-danger);
+}
+
+.createButton:hover :global(.MuiButton-startIcon) {
+  color: var(--color-danger-hover);
+}
+
+.createButton:global(.Mui-disabled) :global(.MuiButton-startIcon) {
+  color: var(--color-text-muted);
+}
+
+.createLabel {
+  display: inline;
 }
 
 .tableContainer {
@@ -271,8 +295,9 @@
   min-width: 120px;
   height: 40px;
   border-radius: 20px;
-  font-size: var(--font-size-button-small);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-button);
   text-transform: none;
   box-shadow: none;
   transition: var(--transition-all);
@@ -301,6 +326,29 @@
   box-shadow: none;
 }
 
+@media (max-width: 900px) {
+  .createButton {
+    flex-shrink: 0;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+
+  .createLabel {
+    display: none;
+  }
+
+  .createButton :global(.MuiButton-startIcon) {
+    margin: 0;
+  }
+
+  .createButton :global(.MuiButton-startIcon .MuiSvgIcon-root) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 @media (max-width: 768px) {
   .content {
     gap: 18px;
@@ -314,11 +362,6 @@
     max-width: none;
   }
 
-  .createButton {
-    min-width: 120px;
-    padding: 0 14px;
-  }
-
   .table {
     min-width: 700px;
   }
@@ -330,6 +373,6 @@
   }
 
   .createButton {
-    width: 100%;
+    align-self: flex-end;
   }
 }

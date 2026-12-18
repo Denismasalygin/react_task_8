@@ -10,6 +10,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  IconButton,
   Menu,
   MenuItem,
   Paper,
@@ -20,6 +21,7 @@ import {
   TableRow,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
+import CloseIcon from "@mui/icons-material/Close";
 import { useTranslations } from "next-intl";
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
@@ -218,29 +220,53 @@ export default function EmployeesTable() {
 
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
         <MenuItem onClick={handleOpenEditDialog}>{t("edit")}</MenuItem>
-
         <MenuItem onClick={handleOpenDeleteDialog}>{t("delete")}</MenuItem>
       </Menu>
 
-      <Dialog open={isDeleteDialogOpen} onClose={handleCloseDeleteDialog} fullWidth maxWidth="xs">
-        <DialogTitle>{t("deleteTitle")}</DialogTitle>
+      <Dialog
+        open={isDeleteDialogOpen}
+        onClose={handleCloseDeleteDialog}
+        fullWidth
+        maxWidth="sm"
+        classes={{ paper: buttonStyles.deleteDialog }}
+      >
+        <DialogTitle className={buttonStyles.deleteDialogTitle}>
+          {t("deleteTitle")}
 
-        <DialogContent>
-          <DialogContentText>
+          <IconButton
+            onClick={handleCloseDeleteDialog}
+            disabled={isDeleting}
+            className={buttonStyles.closeDeleteDialog}
+            aria-label={t("cancel")}
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+
+        <DialogContent className={buttonStyles.deleteDialogContent}>
+          <DialogContentText className={buttonStyles.deleteDialogText}>
             {t("deleteConfirmation", {
               email: selectedEmployee?.email ?? "",
             })}
           </DialogContentText>
 
-          {deleteError && <Box sx={{ mt: 2, color: "error.main" }}>{deleteError}</Box>}
+          {deleteError && <Box className={buttonStyles.deleteError}>{deleteError}</Box>}
         </DialogContent>
 
-        <DialogActions>
-          <Button onClick={handleCloseDeleteDialog} disabled={isDeleting}>
+        <DialogActions className={buttonStyles.deleteDialogActions}>
+          <Button
+            onClick={handleCloseDeleteDialog}
+            disabled={isDeleting}
+            className={buttonStyles.cancelDeleteButton}
+          >
             {t("cancel")}
           </Button>
 
-          <Button onClick={handleDeleteEmployee} color="error" disabled={isDeleting}>
+          <Button
+            onClick={handleDeleteEmployee}
+            disabled={isDeleting}
+            className={buttonStyles.confirmDeleteButton}
+          >
             {isDeleting ? <CircularProgress size={20} /> : t("delete")}
           </Button>
         </DialogActions>

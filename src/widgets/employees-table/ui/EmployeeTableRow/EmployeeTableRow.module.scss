@@ -1,13 +1,21 @@
 .paper {
+  width: 100%;
+  min-width: 0;
   color: var(--color-text-primary);
   background-color: var(--color-background);
   border-color: var(--color-border);
 }
 
 .table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+
   :global(.MuiTableCell-root) {
+    min-width: 0;
     color: var(--color-text-primary);
     border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
   }
 
   :global(.MuiTableHead-root .MuiTableCell-root) {
@@ -50,11 +58,13 @@
   }
 }
 
-.avatarCell,
-.actionsCell {
+.avatarCell {
+  width: 64px;
   white-space: nowrap;
 }
 
 .actionsCell {
+  width: 64px;
   text-align: center;
+  white-space: nowrap;
 }

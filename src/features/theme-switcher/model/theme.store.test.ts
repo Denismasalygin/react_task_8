@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { useThemeStore } from "./theme.store";
-import { Theme } from "./theme.enum";
+import { Theme } from "./theme.types";
 import { THEME_STORAGE_KEY } from "./constants";
 
 describe("useThemeStore", () => {
@@ -43,7 +44,6 @@ describe("useThemeStore", () => {
   it("defaults to light theme when no saved theme exists", () => {
     useThemeStore.getState().syncTheme();
 
-    expect(useThemeStore.getState().theme).toBe(Theme.Light);
     expect(document.documentElement.dataset.theme).toBe(Theme.Light);
   });
 

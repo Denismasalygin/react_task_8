@@ -12,24 +12,31 @@
   color: var(--color-text-secondary);
 }
 
-.breadcrumbLink {
-  color: var(--color-text-secondary) !important;
+.breadcrumbLink:global(.MuiTypography-root) {
+  color: var(--color-text-secondary);
   font-family: var(--font-family-base);
   font-size: var(--font-size-small);
 }
 
-.breadcrumbLink:hover {
-  color: var(--color-link) !important;
+.breadcrumbLink:global(.MuiTypography-root:hover) {
+  color: var(--color-link);
 }
 
-.breadcrumbCurrent {
-  color: var(--color-text-primary) !important;
+.breadcrumbCurrent:global(.MuiTypography-root) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary);
   font-family: var(--font-family-base);
   font-size: var(--font-size-small);
+}
+
+.employeeIcon {
+  font-size: 20px;
 }
 
 .breadcrumbs :global(.MuiBreadcrumbs-separator) {
-  color: var(--color-text-secondary) !important;
+  color: var(--color-text-secondary);
 }
 
 .tabs {
@@ -41,23 +48,20 @@
   gap: 24px;
 }
 
-.tab {
+.tab:global(.MuiTab-root) {
   min-width: auto;
   min-height: 64px;
   padding: 0 24px;
-  color: var(--color-text-secondary) !important;
+  color: var(--color-text-secondary);
   font-size: var(--font-size-tab);
   font-weight: var(--font-weight-medium);
   text-transform: none;
   letter-spacing: 0.2px;
 }
 
-.tab:hover {
-  color: var(--color-link) !important;
-}
-
-.tab:global(.Mui-selected) {
-  color: var(--color-link) !important;
+.tab:global(.MuiTab-root:hover),
+.tab:global(.MuiTab-root.Mui-selected) {
+  color: var(--color-link);
 }
 
 .indicator {
@@ -74,7 +78,7 @@
     gap: 16px;
   }
 
-  .tab {
+  .tab:global(.MuiTab-root) {
     padding: 0 16px;
     font-size: var(--font-size-link);
   }

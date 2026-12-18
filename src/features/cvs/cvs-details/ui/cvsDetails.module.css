@@ -41,6 +41,14 @@
   white-space: nowrap;
 }
 
+.breadcrumbTab {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .tabs {
   display: flex;
   align-items: center;
@@ -104,9 +112,9 @@
   background: var(--color-background);
 }
 
-.descriptionField :global(textarea) {
-  padding: 8px !important;
-  margin: 6px !important;
+.descriptionField :global(textarea).descriptionTextarea {
+  padding: 8px;
+  margin: 6px;
   text-indent: 0;
   box-sizing: border-box;
   font-size: var(--font-size-small);
@@ -159,8 +167,8 @@
 }
 
 .updateButton:disabled {
-  background: #666666;
-  color: #bdbdbd;
+  background: var(--color-background-disabled);
+  color: var(--color-text-disabled);
   opacity: 1;
 }
 

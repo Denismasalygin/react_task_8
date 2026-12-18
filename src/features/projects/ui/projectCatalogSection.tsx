@@ -58,7 +58,7 @@ export function ProjectCatalogSection() {
   return (
     <Box className={styles.catalogPage}>
       <Box className={styles.content}>
-        <Typography className={styles.title}>{t("catalogTitle")}</Typography>
+        <Typography className="pageTitle">{t("catalogTitle")}</Typography>
 
         {error && (
           <Alert severity="error" className={styles.error}>

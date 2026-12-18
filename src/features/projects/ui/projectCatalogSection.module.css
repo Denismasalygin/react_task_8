@@ -4,13 +4,16 @@
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: 100%;
   max-width: none;
-  padding: 20px 35px 40px 0;
+  padding: 20px 0 40px;
 }
 
 .title {
-  margin-bottom: 30px;
+  margin-bottom: 0;
   padding-left: 0;
   color: var(--color-text-primary);
   font-size: var(--font-size-heading);
@@ -22,50 +25,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 24px;
+  width: 100%;
+  margin-bottom: 0;
   padding: 0;
 }
 
 .searchField {
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
 }
 
-.searchField :global(.MuiInputBase-root) {
-  height: 44px;
-  border-radius: 24px;
+.searchField :global(.MuiOutlinedInput-root) {
+  height: 40px;
+  padding-left: 14px;
   color: var(--color-text-primary);
-  background: transparent;
-}
-
-.searchField :global(.MuiInputBase-input) {
-  padding: 10px 12px;
-  font-size: var(--font-size-small);
-}
-
-.searchField :global(.MuiInputBase-input::placeholder) {
-  color: var(--color-text-secondary);
-  opacity: 1;
+  background: var(--color-background);
+  border-radius: 24px;
 }
 
 .searchField :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-text-secondary);
+  border-color: var(--color-border);
 }
 
 .searchField :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
 }
 
 .searchField :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
   border-color: var(--color-accent);
 }
 
+.searchField :global(.MuiInputBase-input) {
+  font-size: var(--font-size-small);
+}
+
+.searchField :global(.MuiInputBase-input::placeholder) {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .searchIcon {
-  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   margin-right: 8px;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 }
 
 .addButton {
@@ -285,7 +289,7 @@
 }
 
 .error {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .dialog {
