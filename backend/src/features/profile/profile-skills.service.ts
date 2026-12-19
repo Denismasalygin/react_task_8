@@ -1,13 +1,7 @@
+import type { UpdateProfileSkillData, AddProfileSkillData } from "./profile-skills.service.type";
 import { prisma } from "../../lib/prisma";
 
-export const addProfileSkill = async (
-  userId: string,
-  data: {
-    name: string;
-    categoryId: string;
-    mastery?: string;
-  },
-) => {
+export const addProfileSkill = async (userId: string, data: AddProfileSkillData) => {
   const profile = await prisma.profile.findUnique({
     where: { user_id: userId },
     select: { id: true },
@@ -38,11 +32,7 @@ export const addProfileSkill = async (
 export const updateProfileSkill = async (
   userId: string,
   skillId: string,
-  data: {
-    name?: string;
-    categoryId?: string;
-    mastery?: string;
-  },
+  data: UpdateProfileSkillData,
 ) => {
   const profile = await prisma.profile.findUnique({
     where: { user_id: userId },

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { applyTheme } from "./applyTheme";
-import { Theme } from "../theme.types";
+import { Theme } from "../theme.type";
 
 describe("applyTheme", () => {
   beforeEach(() => {

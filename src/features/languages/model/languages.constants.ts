@@ -1,4 +1,4 @@
-import { Proficiency } from "./languages.types";
+import { Proficiency } from "./languages.type";
 
 export const PROFICIENCY_OPTIONS: Proficiency[] = [
   Proficiency.A1,

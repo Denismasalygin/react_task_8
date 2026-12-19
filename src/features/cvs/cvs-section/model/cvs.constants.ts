@@ -1,4 +1,4 @@
-import type { CvSortField, SortDirection } from "./cvs.types";
+import type { CvSortField, SortDirection } from "./cvs.type";
 
 export const DEFAULT_SORT_FIELD: CvSortField = "name";
 

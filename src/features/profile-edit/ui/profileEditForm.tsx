@@ -1,157 +1,111 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  Avatar,
   Box,
   Button,
   FormControl,
-  IconButton,
   InputLabel,
   MenuItem,
   Select,
-  Stack,
   TextField,
   Typography,
 } from "@mui/material";
-import { CloudUploadOutlined, Close, Logout } from "@mui/icons-material";
 
-import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
-import { logout as logoutRequest } from "@/features/auth/api/logout.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
-import { useProfileEdit } from "../model/useProfileEdit";
-import type { ProfileEditFormProps } from "../model/profileEdit.types";
+import { useProfileData } from "../model/useProfileData";
+import { useProfileDraft } from "../model/useProfileDraft";
+import { useProfileAvatar } from "../model/useProfileAvatar";
+import { useProfileSave } from "../model/useProfileSave";
+import type { ProfileEditFormProps } from "../model/profileEdit.type";
 
+import { useLogout } from "../model/useLogout";
+import { ProfileInfo } from "./ProfileInfo";
 import styles from "./profileEditForm.module.css";
 
 export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
   const t = useTranslations("Profile");
-  const router = useRouter();
 
   const currentUser = useAuthStore((state) => state.user);
-  const clearAuth = useAuthStore((state) => state.logout);
-
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [logoutError, setLogoutError] = useState("");
-
-  const {
-    firstName,
-    lastName,
-    departmentId,
-    positionId,
-    departments,
-    positions,
-    avatar,
-    avatarError,
-    saveError,
-    isSaving,
-    fullName,
-    email,
-    memberSince,
-    setFirstName,
-    setLastName,
-    setDepartmentId,
-    setPositionId,
-    handleAvatarChange,
-    handleUpdate,
-  } = useProfileEdit(userId);
-
-  const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
-  const avatarUrl = getAvatarUrl(avatar);
+  const setUser = useAuthStore((state) => state.setUser);
+  const { handleLogout, isLoggingOut, logoutError } = useLogout();
   const isOwnProfile = currentUser?.id === userId;
 
-  const handleLogout = async () => {
-    if (isLoggingOut) return;
+  const profile = useProfileData(userId);
+  const draft = useProfileDraft();
+  const avatarState = useProfileAvatar();
 
-    setIsLoggingOut(true);
-    setLogoutError("");
-
-    try {
-      await logoutRequest();
-      clearAuth();
-      router.replace("/auth/login");
-    } catch (error) {
-      console.error("Logout failed:", error);
-      setLogoutError("Не удалось выйти из аккаунта. Попробуйте ещё раз.");
-      setIsLoggingOut(false);
-    }
+  const {
+    profileUser,
+    departments,
+    positions,
+    error: loadError,
+    loadProfile,
+  } = {
+    ...profile.data,
+    ...profile.handlers,
   };
+
+  const firstName = draft.state.firstNameDraft ?? profileUser?.profile?.first_name ?? "";
+
+  const lastName = draft.state.lastNameDraft ?? profileUser?.profile?.last_name ?? "";
+
+  const departmentId = draft.state.departmentIdDraft ?? profileUser?.department?.id ?? "";
+
+  const positionId = draft.state.positionIdDraft ?? profileUser?.position?.id ?? "";
+
+  const avatar = avatarState.state.avatarPreview ?? profileUser?.profile?.avatar ?? null;
+  const isDirty =
+    Boolean(avatarState.state.avatarFile) ||
+    firstName !== (profileUser?.profile?.first_name ?? "") ||
+    lastName !== (profileUser?.profile?.last_name ?? "") ||
+    departmentId !== (profileUser?.department?.id ?? "") ||
+    positionId !== (profileUser?.position?.id ?? "");
+
+  const { isSaving, saveError, handleUpdate } = useProfileSave({
+    userId,
+    isOwnProfile,
+    currentUser,
+    profile: {
+      profileUser,
+      departments,
+      positions,
+      loadProfile,
+    },
+    form: {
+      firstName,
+      lastName,
+      departmentId,
+      positionId,
+      avatarFile: avatarState.state.avatarFile,
+    },
+    actions: {
+      setUser,
+      resetDraft: draft.handlers.resetDraft,
+      resetAvatar: avatarState.handlers.resetAvatar,
+    },
+  });
 
   return (
     <Box className={styles.form}>
-      <Stack className={styles.profileInfo}>
-        <Box className={styles.profileHeader}>
-          <Stack className={styles.avatarUploadSection}>
-            <Avatar src={avatarUrl ?? undefined} className={styles.avatar}>
-              {!avatarUrl && initials}
-            </Avatar>
-
-            <Stack className={styles.uploadInfo}>
-              <Button
-                component="label"
-                disabled={!isEditable}
-                startIcon={<CloudUploadOutlined />}
-                className={styles.uploadButton}
-              >
-                {t("uploadAvatar")}
-
-                <input
-                  hidden
-                  type="file"
-                  accept="image/png,image/jpeg"
-                  onChange={handleAvatarChange}
-                  disabled={!isEditable}
-                />
-              </Button>
-
-              <Typography className={styles.fileHint}>{t("fileHint")}</Typography>
-
-              <Box className={styles.errorContainer}>
-                {avatarError && (
-                  <Box className={styles.errorMessage}>
-                    <Close className={styles.errorIcon} />
-                    <Typography className={styles.avatarError}>{avatarError}</Typography>
-                  </Box>
-                )}
-              </Box>
-            </Stack>
-          </Stack>
-
-          {isOwnProfile && (
-            <IconButton
-              onClick={handleLogout}
-              disabled={isLoggingOut}
-              className={styles.logoutButton}
-              aria-label="Выйти из аккаунта"
-              title="Выйти из аккаунта"
-            >
-              <Logout />
-            </IconButton>
-          )}
-        </Box>
-
-        <Typography variant="h5" className={styles.userName}>
-          {fullName}
-        </Typography>
-
-        <Typography className={styles.userEmail}>{email}</Typography>
-
-        {memberSince && (
-          <Typography className={styles.memberSince}>
-            {t("memberSince")} {memberSince}
-          </Typography>
-        )}
-      </Stack>
-
+      <ProfileInfo
+        profileUser={profileUser}
+        firstName={firstName}
+        lastName={lastName}
+        avatar={avatar}
+        avatarState={avatarState}
+        isEditable={isEditable}
+        isOwnProfile={isOwnProfile}
+        isLoggingOut={isLoggingOut}
+        handleLogout={handleLogout}
+      />
       <Box className={styles.fieldsGrid}>
         <TextField
           className={styles.field}
           label={t("firstName")}
           value={firstName}
-          onChange={(event) => setFirstName(event.target.value)}
+          onChange={(event) => draft.handlers.setFirstNameDraft(event.target.value)}
           fullWidth
           slotProps={{ input: { readOnly: !isEditable } }}
         />
@@ -160,56 +114,77 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
           className={styles.field}
           label={t("lastName")}
           value={lastName}
-          onChange={(event) => setLastName(event.target.value)}
+          onChange={(event) => draft.handlers.setLastNameDraft(event.target.value)}
           fullWidth
           slotProps={{ input: { readOnly: !isEditable } }}
         />
 
-        <FormControl fullWidth className={styles.field}>
-          <InputLabel id="department-label">{t("department")}</InputLabel>
+        {isEditable ? (
+          <FormControl fullWidth className={styles.field}>
+            <InputLabel id="department-label">{t("department")}</InputLabel>
 
-          <Select
-            labelId="department-label"
-            value={departmentId}
+            <Select
+              labelId="department-label"
+              value={departmentId}
+              label={t("department")}
+              onChange={(event) => draft.handlers.setDepartmentIdDraft(event.target.value)}
+            >
+              {departments.map((item) => (
+                <MenuItem key={item.id} value={item.id}>
+                  {item.name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        ) : (
+          <TextField
+            fullWidth
+            className={styles.field}
             label={t("department")}
-            onChange={(event) => setDepartmentId(event.target.value)}
-            disabled={!isEditable}
-          >
-            {departments.map((item) => (
-              <MenuItem key={item.id} value={item.id}>
-                {item.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+            value={departments.find((item) => item.id === departmentId)?.name ?? "—"}
+            slotProps={{ input: { readOnly: true } }}
+          />
+        )}
 
-        <FormControl fullWidth className={styles.field}>
-          <InputLabel id="position-label">{t("position")}</InputLabel>
+        {isEditable ? (
+          <FormControl fullWidth className={styles.field}>
+            <InputLabel id="position-label">{t("position")}</InputLabel>
 
-          <Select
-            labelId="position-label"
-            value={positionId}
+            <Select
+              labelId="position-label"
+              value={positionId}
+              label={t("position")}
+              onChange={(event) => draft.handlers.setPositionIdDraft(event.target.value)}
+            >
+              {positions.map((item) => (
+                <MenuItem key={item.id} value={item.id}>
+                  {item.name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        ) : (
+          <TextField
+            fullWidth
+            className={styles.field}
             label={t("position")}
-            onChange={(event) => setPositionId(event.target.value)}
-            disabled={!isEditable}
-          >
-            {positions.map((item) => (
-              <MenuItem key={item.id} value={item.id}>
-                {item.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+            value={positions.find((item) => item.id === positionId)?.name ?? "—"}
+            slotProps={{ input: { readOnly: true } }}
+          />
+        )}
       </Box>
 
-      {saveError && <Typography className={styles.avatarError}>{saveError}</Typography>}
+      {(saveError || loadError) && (
+        <Typography className={styles.avatarError}>{saveError || loadError}</Typography>
+      )}
+
       {logoutError && <Typography className={styles.avatarError}>{logoutError}</Typography>}
 
       {isEditable && (
         <Button
           variant="contained"
           onClick={handleUpdate}
-          disabled={isSaving}
+          disabled={isSaving || !isDirty || !profileUser}
           className={styles.updateButton}
         >
           {isSaving ? t("saving") : t("update")}

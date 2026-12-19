@@ -1,21 +1,7 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api";
+import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api.type";
 
-interface CvResponse {
-  cv: Cv;
-}
-
-export interface AddCvSkillData {
-  name: string;
-  categoryId: string;
-  mastery: string;
-}
-
-export interface UpdateCvSkillData {
-  name?: string;
-  categoryId?: string;
-  mastery?: string | null;
-}
+import type { CvResponse, AddCvSkillData, UpdateCvSkillData } from "./cv-skills.api.type";
 
 async function handleResponse(response: Response): Promise<Cv> {
   const result = await response.json();

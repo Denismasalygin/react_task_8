@@ -10,9 +10,8 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-
+import { Alert } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-
 import { useLocale, useTranslations } from "next-intl";
 
 import { useCvProjectDialog } from "../../model/useCvProjectDialog";
@@ -21,10 +20,9 @@ import {
   getDatePlaceholder,
   getDateSeparator,
 } from "../../model/cv-projects.utils";
-
 import { INITIAL_CV_PROJECT_FORM } from "../../model/cv-projects.constants";
 
-import type { CvProjectDialogProps, CvProjectFormValues } from "../../model/cv-projects.types";
+import type { CvProjectDialogProps, CvProjectFormValues } from "../../model/cv-projects.type";
 
 import styles from "./cvProjectDialog.module.css";
 
@@ -38,10 +36,13 @@ export function CvProjectDialog({
 }: CvProjectDialogProps) {
   const t = useTranslations("cvs");
   const locale = useLocale();
-  const separator = getDateSeparator(locale);
+
+  const separator = getDateSeparator();
+  const datePlaceholder = getDatePlaceholder();
+  const isUpdate = mode === "update";
 
   const initialValues: CvProjectFormValues =
-    mode === "update" && project
+    isUpdate && project
       ? {
           projectId: project.projectId,
           startDate: formatStoredDate(project.startDate, separator),
@@ -50,29 +51,19 @@ export function CvProjectDialog({
         }
       : INITIAL_CV_PROJECT_FORM;
 
-  const {
-    values,
-    isStartDateInvalid,
-    isEndDateInvalid,
-    isEndDateBeforeStart,
-    isSubmitDisabled,
-    handleChange,
-    handleDateChange,
-    handleClose,
-    handleSubmit,
-  } = useCvProjectDialog({
+  const { form, validation, handlers } = useCvProjectDialog({
     locale,
     initialValues,
     onSubmit,
     onClose,
   });
 
+  const { values, isSubmitDisabled } = form;
+  const { isStartDateInvalid, isEndDateInvalid, isEndDateBeforeStart } = validation;
+  const { handleChange, handleDateChange, handleClose, handleSubmit } = handlers;
+
   const selectedProject =
     project?.project ?? availableProjects.find((item) => item.id === values.projectId);
-
-  const isUpdate = mode === "update";
-
-  const datePlaceholder = getDatePlaceholder(locale);
 
   return (
     <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md" className={styles.dialog}>
@@ -100,7 +91,12 @@ export function CvProjectDialog({
               fullWidth
               label={t("project")}
               value={values.projectId}
-              onChange={(event) => handleChange("projectId", event.target.value)}
+              onChange={(event) => {
+                const chosen = availableProjects.find((item) => item.id === event.target.value);
+                handleChange("projectId", event.target.value);
+                handleChange("startDate", formatStoredDate(chosen?.start_date ?? null, separator));
+                handleChange("endDate", "");
+              }}
               className={styles.field}
             >
               {availableProjects.map((item) => (
@@ -171,6 +167,14 @@ export function CvProjectDialog({
         <TextField
           fullWidth
           multiline
+          label={t("environment")}
+          value={selectedProject?.environment.map((skill) => skill.name).join(", ") ?? ""}
+          className={styles.field}
+          slotProps={{ input: { readOnly: true } }}
+        />
+        <TextField
+          fullWidth
+          multiline
           minRows={2}
           label={t("responsibilities")}
           value={values.responsibilities}
@@ -179,6 +183,7 @@ export function CvProjectDialog({
         />
       </DialogContent>
 
+      {form.saveError && <Alert severity="error">{form.saveError}</Alert>}
       <DialogActions className={styles.actions}>
         <Button onClick={handleClose} className={styles.cancelButton}>
           {t("cancel")}

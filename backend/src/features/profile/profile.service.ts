@@ -1,3 +1,4 @@
+import type { UpdateProfileData, CreateProfileData } from "./profile.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const getProfileByUserId = async (userId: string) => {
@@ -12,14 +13,7 @@ export const getProfileByUserId = async (userId: string) => {
   });
 };
 
-export const createProfile = async (
-  userId: string,
-  data: {
-    first_name: string;
-    last_name: string;
-    avatar?: string | null;
-  },
-) => {
+export const createProfile = async (userId: string, data: CreateProfileData) => {
   return prisma.profile.create({
     data: {
       ...data,
@@ -36,16 +30,7 @@ export const createProfile = async (
   });
 };
 
-export const updateProfile = async (
-  userId: string,
-  data: {
-    first_name?: string;
-    last_name?: string;
-    avatar?: string | null;
-    department_id?: string | null;
-    position_id?: string | null;
-  },
-) => {
+export const updateProfile = async (userId: string, data: UpdateProfileData) => {
   return prisma.$transaction(async (transaction) => {
     const { department_id, position_id, ...profileData } = data;
 

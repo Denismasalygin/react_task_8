@@ -1,36 +1,9 @@
+import type { GetUsersParams, CreateUserData, UpdateUserData } from "./users.service.type";
 import bcrypt from "bcryptjs";
 
 import { prisma } from "../../lib/prisma";
 
 export const allowedSortFields = ["email", "created_at", "role"] as const;
-
-export type SortField = (typeof allowedSortFields)[number];
-export type SortOrder = "asc" | "desc";
-
-interface GetUsersParams {
-  search?: string;
-  sortBy?: SortField;
-  order?: SortOrder;
-}
-
-interface CreateUserData {
-  email: string;
-  password: string;
-  first_name: string;
-  last_name: string;
-  role: "Employee" | "Admin";
-  department_id?: string | null;
-  position_id?: string | null;
-}
-
-interface UpdateUserData {
-  email?: string;
-  first_name?: string;
-  last_name?: string;
-  role?: "Employee" | "Admin";
-  department_id?: string | null;
-  position_id?: string | null;
-}
 
 export const getUsers = async ({
   search,

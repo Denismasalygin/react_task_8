@@ -13,7 +13,7 @@
 }
 
 .resetLink {
-  margin-top: 4px;
+  margin-top: var(--spacing-xs);
   color: var(--color-link);
   font-family: var(--font-family-base);
   font-size: var(--font-size-link);
@@ -25,4 +25,12 @@
 
 .resetLink:hover {
   color: var(--color-link-hover);
+}
+@media (max-width: 768px) {
+  .forgotPassword {
+    margin-top: 0;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-button);
+  }
 }

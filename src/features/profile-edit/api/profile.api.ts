@@ -1,10 +1,6 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { UpdateProfileResponse } from "../model/profileEdit.types";
-
-interface CreateProfileRequest {
-  first_name: string;
-  last_name: string;
-}
+import type { UpdateProfileResponse } from "../model/profileEdit.type";
+import type { CreateProfileRequest } from "./profileEdit.api.type";
 
 export async function createProfile(data: CreateProfileRequest): Promise<UpdateProfileResponse> {
   const response = await apiFetch("/profile", {

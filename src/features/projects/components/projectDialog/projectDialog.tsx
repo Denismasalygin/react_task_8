@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import type { ChangeEvent } from "react";
-
+import { Autocomplete, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import { useProjectEnvironment } from "../../model/useProjectEnvironment";
 import {
   Button,
   CircularProgress,
@@ -15,19 +15,12 @@ import {
 
 import { useTranslations } from "next-intl";
 
-import type { ProjectDialogProps, ProjectFormValues } from "../../model/projects.types";
+import type { ProjectDialogProps } from "../../model/projects.type";
 
 import styles from "./projectDialog.module.css";
 
-const INITIAL_VALUES: ProjectFormValues = {
-  name: "",
-  internal_name: "",
-  domain: "",
-  start_date: "",
-  end_date: "",
-  description: "",
-};
-
+import { useProjectForm } from "../../model/useProjectForm";
+import { Alert } from "@mui/material";
 export function ProjectDialog(props: ProjectDialogProps) {
   const { open, onClose } = props;
 
@@ -45,190 +38,102 @@ export function ProjectDialog(props: ProjectDialogProps) {
 function ProjectDialogForm({ mode, project, onClose, onSubmit }: ProjectDialogProps) {
   const t = useTranslations("Projects");
 
-  const [values, setValues] = useState<ProjectFormValues>(() => {
-    if (mode === "update" && project) {
-      return {
-        name: project.name,
-        internal_name: project.internal_name,
-        domain: project.domain,
-        start_date: project.start_date.slice(0, 10),
-        end_date: project.end_date?.slice(0, 10) ?? "",
-        description: project.description,
-      };
-    }
-
-    return INITIAL_VALUES;
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange =
-    (field: keyof ProjectFormValues) => (event: ChangeEvent<HTMLInputElement>) => {
-      setValues((previous) => ({
-        ...previous,
-        [field]: event.target.value,
-      }));
-    };
-
-  const isEndDateValid =
-    !values.end_date || !values.start_date || values.end_date >= values.start_date;
-
-  const isValid =
-    Boolean(values.name.trim()) &&
-    Boolean(values.internal_name.trim()) &&
-    Boolean(values.domain.trim()) &&
-    Boolean(values.start_date) &&
-    Boolean(values.description.trim()) &&
-    isEndDateValid;
-
-  const handleSubmit = async () => {
-    if (!isValid || isSubmitting) return;
-
-    try {
-      setIsSubmitting(true);
-      await onSubmit(values);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+  const { values, isSubmitting, handleChange, isEndDateValid, isValid, handleSubmit, failed } =
+    useProjectForm({ mode, project, onSubmit });
+  const { options, loading, error } = useProjectEnvironment();
+  const disabled = !isValid || isSubmitting || loading || error;
   return (
     <Dialog
       open
       onClose={isSubmitting ? undefined : onClose}
       fullWidth
-      maxWidth="sm"
+      maxWidth={false}
       classes={{ paper: styles.dialog }}
+      aria-labelledby="project-title"
     >
-      <DialogTitle className={styles.dialogTitle}>
-        {mode === "create" ? t("addProject") : t("editProject")}
+      <DialogTitle id="project-title" className={styles.title}>
+        {t(mode === "create" ? "addProject" : "editProject")}
+        <IconButton aria-label={t("cancel")} disabled={isSubmitting} onClick={onClose}>
+          <CloseIcon />
+        </IconButton>
       </DialogTitle>
-
-      <DialogContent className={styles.dialogContent}>
-        <TextField
-          fullWidth
-          required
-          label={t("name")}
-          value={values.name}
-          onChange={handleChange("name")}
-          disabled={isSubmitting}
-          className={styles.dialogField}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
+      <DialogContent className={styles.content}>
+        <form
+          id="project-editor"
+          className={styles.grid}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!disabled) void handleSubmit();
           }}
-        />
-
-        <TextField
-          fullWidth
-          required
-          label={t("internalName")}
-          value={values.internal_name}
-          onChange={handleChange("internal_name")}
-          disabled={isSubmitting}
-          className={styles.dialogField}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
-          }}
-        />
-
-        <TextField
-          fullWidth
-          required
-          label={t("domain")}
-          value={values.domain}
-          onChange={handleChange("domain")}
-          disabled={isSubmitting}
-          className={styles.dialogField}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
-          }}
-        />
-
-        <TextField
-          fullWidth
-          required
-          type="date"
-          label={t("startDate")}
-          value={values.start_date}
-          onChange={handleChange("start_date")}
-          disabled={isSubmitting}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
-            htmlInput: {
-              max: values.end_date || undefined,
-            },
-          }}
-          className={styles.dialogField}
-        />
-
-        <TextField
-          fullWidth
-          type="date"
-          label={t("endDate")}
-          value={values.end_date}
-          onChange={handleChange("end_date")}
-          disabled={isSubmitting}
-          error={!isEndDateValid}
-          helperText={!isEndDateValid ? t("invalidEndDate") : ""}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
-            htmlInput: {
-              min: values.start_date || undefined,
-            },
-          }}
-          className={styles.dialogField}
-        />
-
-        <TextField
-          fullWidth
-          required
-          multiline
-          minRows={4}
-          label={t("description")}
-          value={values.description}
-          onChange={handleChange("description")}
-          disabled={isSubmitting}
-          className={styles.dialogField}
-          slotProps={{
-            inputLabel: {
-              shrink: true,
-            },
-          }}
-        />
-      </DialogContent>
-
-      <DialogActions className={styles.modalActions}>
-        <Button
-          variant="outlined"
-          onClick={onClose}
-          disabled={isSubmitting}
-          className={styles.cancelButton}
         >
+          {failed && (
+            <Alert className={styles.full} severity="error">
+              {t("saveError")}
+            </Alert>
+          )}
+          {(["name", "domain", "start_date", "end_date", "description"] as const).map((field) => {
+            const date = field === "start_date" || field === "end_date";
+            const description = field === "description";
+            const invalid = field === "end_date" && !isEndDateValid;
+            return (
+              <TextField
+                key={field}
+                label={t(
+                  field === "start_date" ? "startDate" : field === "end_date" ? "endDate" : field,
+                )}
+                type={date ? "date" : "text"}
+                autoComplete="off"
+                disabled={isSubmitting}
+                className={description ? styles.full : undefined}
+                multiline={description}
+                rows={description ? 5 : undefined}
+                value={values[field]}
+                error={invalid}
+                helperText={invalid ? t("invalidEndDate") : undefined}
+                slotProps={date ? { inputLabel: { shrink: true } } : undefined}
+                onChange={(event) => handleChange(field, event.target.value)}
+              />
+            );
+          })}
+          <Autocomplete
+            multiple
+            disableCloseOnSelect
+            className={styles.full}
+            options={options}
+            loading={loading}
+            loadingText={t("loadingSkills")}
+            noOptionsText={t("noSkills")}
+            disabled={error || loading || isSubmitting}
+            getOptionKey={(option) => option.id}
+            getOptionLabel={(option) => option.name}
+            isOptionEqualToValue={(a, b) => a.id === b.id}
+            value={options.filter((item) => values.skillIds.includes(item.id))}
+            onChange={(_, items) =>
+              handleChange(
+                "skillIds",
+                items.map((item) => item.id),
+              )
+            }
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label={t("environment")}
+                error={error}
+                helperText={error ? t("skillsError") : undefined}
+              />
+            )}
+          />
+        </form>
+      </DialogContent>
+      <DialogActions className={styles.actions}>
+        <Button variant="outlined" color="inherit" disabled={isSubmitting} onClick={onClose}>
           {t("cancel")}
         </Button>
-
-        <Button
-          variant="contained"
-          onClick={handleSubmit}
-          disabled={!isValid || isSubmitting}
-          className={styles.confirmButton}
-        >
+        <Button form="project-editor" type="submit" variant="contained" disabled={disabled}>
           {isSubmitting ? (
-            <CircularProgress size={20} color="inherit" />
-          ) : mode === "create" ? (
-            t("confirm")
+            <CircularProgress size={20} />
           ) : (
-            t("update")
+            t(mode === "create" ? "confirm" : "update")
           )}
         </Button>
       </DialogActions>

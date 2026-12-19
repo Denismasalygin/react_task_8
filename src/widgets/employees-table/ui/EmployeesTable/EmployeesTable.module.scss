@@ -2,38 +2,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.createUserButton:global(.MuiButton-root):global(.MuiButton-text) {
-  flex-shrink: 0;
-  color: var(--color-error);
-  background: transparent;
-  box-shadow: none;
-  font-size: var(--font-size-button);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-button);
-
-  &:hover {
-    color: var(--color-danger-hover);
-    background: transparent;
-    box-shadow: none;
-  }
-
-  :global(.MuiButton-startIcon) {
-    margin-right: 6px;
-  }
-
-  :global(.MuiSvgIcon-root) {
-    font-size: 20px;
-  }
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .deleteDialog {
   width: 100%;
   max-width: 610px;
-  border-radius: 4px;
+  border-radius: var(--radius-small);
   color: var(--color-text-primary);
   background: var(--color-background);
 }
@@ -42,15 +18,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px;
+  padding: var(--spacing-xl) var(--spacing-2xl);
   color: var(--color-text-primary);
   font-family: var(--font-family-base);
-  font-size: 20px;
+  font-size: var(--font-size-large);
   font-weight: var(--font-weight-medium);
 }
 
 .closeDeleteDialog {
-  padding: 4px;
+  padding: var(--spacing-xs);
   color: var(--color-text-primary);
 }
 
@@ -59,7 +35,7 @@
 }
 
 .deleteDialogContent {
-  padding: 12px 24px 24px;
+  padding: var(--spacing-md) var(--spacing-2xl) var(--spacing-2xl);
 }
 
 .deleteDialogText {
@@ -69,23 +45,23 @@
 }
 
 .deleteError {
-  margin-top: 16px;
+  margin-top: var(--spacing-lg);
   color: var(--color-error);
   font-size: var(--font-size-small);
 }
 
 .deleteDialogActions {
   display: flex;
-  gap: 8px;
-  padding: 8px 8px 8px;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm);
 }
 
 .cancelDeleteButton,
 .confirmDeleteButton {
   flex: 1;
   min-width: 0;
-  height: 48px;
-  border-radius: 24px;
+  height: var(--size-48);
+  border-radius: var(--radius-24);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-button);
@@ -95,8 +71,8 @@
 
 .cancelDeleteButton {
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-transparent);
 }
 
 .cancelDeleteButton:hover {
@@ -107,7 +83,7 @@
 
 .confirmDeleteButton {
   color: var(--color-white);
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   background: var(--color-danger);
 }
 
@@ -131,14 +107,28 @@
   }
 
   .deleteDialogTitle {
-    padding: 16px 20px;
+    padding: var(--spacing-lg) var(--spacing-xl);
   }
 
   .deleteDialogContent {
-    padding: 8px 20px 20px;
+    padding: var(--spacing-sm) var(--spacing-xl) var(--spacing-xl);
   }
 
   .deleteDialogActions {
-    padding: 8px 16px 16px;
+    padding: var(--spacing-sm) var(--spacing-lg) var(--spacing-lg);
+  }
+}
+
+.loadError {
+  margin-bottom: var(--spacing-lg);
+}
+.emptyState {
+  text-align: center;
+  padding: var(--spacing-3xl);
+}
+@media (min-width: 601px) and (max-width: 768px) {
+  .tableToolbar {
+    padding-inline: var(--tablet-title-inset);
+    margin: 0;
   }
 }

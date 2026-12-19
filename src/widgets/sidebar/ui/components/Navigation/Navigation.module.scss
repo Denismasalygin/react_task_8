@@ -1,10 +1,10 @@
 .separator {
-  width: calc(100% - 24px);
-  height: 1px;
-  flex: 0 0 1px;
+  width: calc(100% - var(--size-24));
+  height: var(--border-width);
+  flex: 0 0 var(--border-width);
   align-self: center;
 
-  margin: 8px 0;
+  margin: var(--spacing-sm) 0;
 
   background-color: currentColor;
   opacity: 0.2;

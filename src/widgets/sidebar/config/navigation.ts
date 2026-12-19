@@ -1,4 +1,4 @@
-import type { NavigationLink } from "./navigationLink.types";
+import type { NavigationLink } from "./navigationLink.type";
 
 import { APP_ROUTES } from "@/shared/constants/app-routes";
 
@@ -61,3 +61,5 @@ export const adminNavigationLinks = {
     icon: LanguagesIcon,
   },
 } satisfies Record<string, NavigationLink>;
+
+export const primaryLinks = new Set(["employees", "skills", "languages"]);

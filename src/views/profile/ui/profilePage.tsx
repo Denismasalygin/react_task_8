@@ -1,4 +1,5 @@
 "use client";
+import type { ProfilePageProps } from "./profilePage.type";
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -11,10 +12,6 @@ import { LanguagesSection } from "@/features/languages/ui/languagesSection";
 import { getUserById } from "@/features/employees/api/getUserById";
 
 import styles from "./profilePage.module.css";
-
-interface ProfilePageProps {
-  userId: string;
-}
 
 export default function ProfilePage({ userId }: ProfilePageProps) {
   const [activeTab, setActiveTab] = useState(0);

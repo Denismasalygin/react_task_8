@@ -1,38 +1,41 @@
 "use client";
-
 import { useEffect } from "react";
-
 import { getCurrentUser } from "@/features/auth/api/user.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-
+import { useRouter, usePathname } from "@/i18n/navigation";
+import { APP_ROUTES } from "@/shared/constants/app-routes";
 import ThemeInitializer from "./ThemeInitializer";
-import type { ProvidersProps } from "./providers.types";
+import type { ProvidersProps } from "./providers.type";
 
 export default function Providers({ children }: ProvidersProps) {
-  const setUser = useAuthStore((state) => state.setUser);
-  const logout = useAuthStore((state) => state.logout);
-  const setAuthChecked = useAuthStore((state) => state.setAuthChecked);
-  const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
-
+  const { isAuthChecked, isAuthenticated, setUser, logout } = useAuthStore();
+  const pathname = usePathname();
+  const router = useRouter();
+  const protectedPage =
+    /^\/(?:users|employees|cvs|resume|projects|languages|departments|positions|skills)(?:\/|$)/.test(
+      pathname,
+    );
   useEffect(() => {
     if (isAuthChecked) return;
-
+    let active = true;
     getCurrentUser()
       .then((user) => {
-        setUser(user);
+        if (active) setUser(user);
       })
       .catch(() => {
-        logout();
-      })
-      .finally(() => {
-        setAuthChecked(true);
+        if (active) logout();
       });
-  }, [isAuthChecked, setUser, logout, setAuthChecked]);
-
+    return () => {
+      active = false;
+    };
+  }, [isAuthChecked, setUser, logout]);
+  useEffect(() => {
+    if (isAuthChecked && !isAuthenticated && protectedPage) router.replace(APP_ROUTES.login);
+  }, [isAuthChecked, isAuthenticated, protectedPage, router]);
   return (
     <>
       <ThemeInitializer />
-      {children}
+      {(!protectedPage || (isAuthChecked && isAuthenticated)) && children}
     </>
   );
 }

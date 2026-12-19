@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Dispatch, SetStateAction } from "react";
 
 import {
   addCvProject,
@@ -14,28 +13,24 @@ import type {
   CvProjectDisplay,
   CvProjectFormValues,
   CvProjectSortDirection,
-} from "./cv-projects.types";
+} from "./cv-projects.type";
 
-import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api";
-
-const mapCvProjects = (cv: Cv): CvProject[] =>
-  cv.projects.map((project) => ({
-    id: project.id,
-    projectId: project.project_id,
-    startDate: project.start_date,
-    endDate: project.end_date,
-    responsibilities: project.responsibilities
-      ? project.responsibilities.split("\n").filter(Boolean)
-      : [],
-  }));
+import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api.type";
 
 const formatDate = (value: string) => new Date(value).toISOString();
 
-export function useCvProjects(
-  cvId: string,
-  projects: CvProject[],
-  setProjects: Dispatch<SetStateAction<CvProject[]>>,
-) {
+function projectDetails(values: CvProjectFormValues) {
+  return {
+    start_date: formatDate(values.startDate),
+    end_date: values.endDate ? formatDate(values.endDate) : null,
+    responsibilities: values.responsibilities
+      .split("\n")
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .join("\n"),
+  };
+}
+export function useCvProjects(cvId: string, projects: CvProject[], onUpdated: (cv: Cv) => void) {
   const [availableProjects, setAvailableProjects] = useState<AvailableProject[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortDirection, setSortDirection] = useState<CvProjectSortDirection>("desc");
@@ -114,27 +109,25 @@ export function useCvProjects(
     setError("");
 
     try {
+      const existing = projects.find((item) => item.projectId === values.projectId);
+      if (existing) {
+        onUpdated(await updateCvProject(cvId, existing.id, projectDetails(values)));
+        return;
+      }
       const cv = await addCvProject(cvId, {
         projectId: values.projectId,
       });
 
+      onUpdated(cv);
       const addedProject = cv.projects.find((project) => project.project_id === values.projectId);
 
       if (!addedProject) {
         throw new Error("Added project was not returned by the server");
       }
 
-      const updatedCv = await updateCvProject(cvId, addedProject.id, {
-        start_date: formatDate(values.startDate),
-        end_date: values.endDate ? formatDate(values.endDate) : null,
-        responsibilities: values.responsibilities
-          .split("\n")
-          .map((item) => item.trim())
-          .filter(Boolean)
-          .join("\n"),
-      });
+      const updatedCv = await updateCvProject(cvId, addedProject.id, projectDetails(values));
 
-      setProjects(mapCvProjects(updatedCv));
+      onUpdated(updatedCv);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Failed to add project");
       throw error;
@@ -145,17 +138,9 @@ export function useCvProjects(
     setError("");
 
     try {
-      const cv = await updateCvProject(cvId, participationId, {
-        start_date: formatDate(values.startDate),
-        end_date: values.endDate ? formatDate(values.endDate) : null,
-        responsibilities: values.responsibilities
-          .split("\n")
-          .map((item) => item.trim())
-          .filter(Boolean)
-          .join("\n"),
-      });
+      const cv = await updateCvProject(cvId, participationId, projectDetails(values));
 
-      setProjects(mapCvProjects(cv));
+      onUpdated(cv);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Failed to update project");
       throw error;
@@ -167,24 +152,29 @@ export function useCvProjects(
 
     try {
       const cv = await deleteCvProject(cvId, participationId);
-      setProjects(mapCvProjects(cv));
+      onUpdated(cv);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Failed to delete project");
-      throw error;
     }
   };
 
   return {
-    projects: displayedProjects,
-    availableProjects: availableProjectsForCv,
-    searchQuery,
-    sortDirection,
-    isLoading,
-    error,
-    setSearchQuery,
-    handleSortByEndDate,
-    handleAddProject,
-    handleUpdateProject,
-    handleDeleteProject,
+    data: {
+      projects: displayedProjects,
+      availableProjects: availableProjectsForCv,
+    },
+    state: {
+      searchQuery,
+      sortDirection,
+      isLoading,
+      error,
+    },
+    handlers: {
+      setSearchQuery,
+      handleSortByEndDate,
+      handleAddProject,
+      handleUpdateProject,
+      handleDeleteProject,
+    },
   };
 }

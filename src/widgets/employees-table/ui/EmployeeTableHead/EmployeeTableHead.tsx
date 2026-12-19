@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { TableCell, TableHead, TableRow } from "@mui/material";
-import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.types";
-import type { EmployeeTableHeadProps } from "../../model/EmployeeTableHeadProps.types";
+import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.type";
+import type { EmployeeTableHeadProps } from "../../model/EmployeeTableHeadProps.type";
 import EmployeeSortLabel from "../EmployeeSortLabel/EmployeeSortLabel";
 import styles from "../EmployeeTableRow/EmployeeTableRow.module.scss";
 

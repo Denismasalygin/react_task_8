@@ -3,7 +3,8 @@ import { z } from "zod";
 
 import { createUser, deleteUser, getUserById, getUsers, updateUser } from "./users.service";
 
-import { allowedSortFields, type SortField, type SortOrder } from "./users.service";
+import { allowedSortFields } from "./users.service";
+import type { SortField, SortOrder } from "./users.service.type";
 
 const createUserSchema = z.object({
   email: z.string().trim().email(),

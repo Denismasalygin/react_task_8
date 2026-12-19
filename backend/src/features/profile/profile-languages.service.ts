@@ -1,12 +1,10 @@
+import type {
+  UpdateProfileLanguageData,
+  AddProfileLanguageData,
+} from "./profile-languages.service.type";
 import { prisma } from "../../lib/prisma";
 
-export const addProfileLanguage = async (
-  userId: string,
-  data: {
-    name: string;
-    proficiency?: string;
-  },
-) => {
+export const addProfileLanguage = async (userId: string, data: AddProfileLanguageData) => {
   const profile = await prisma.profile.findUnique({
     where: { user_id: userId },
     select: { id: true },
@@ -36,10 +34,7 @@ export const addProfileLanguage = async (
 export const updateProfileLanguage = async (
   userId: string,
   languageId: string,
-  data: {
-    name?: string;
-    proficiency?: string;
-  },
+  data: UpdateProfileLanguageData,
 ) => {
   const profile = await prisma.profile.findUnique({
     where: { user_id: userId },

@@ -1,56 +1,19 @@
 import { apiFetch } from "@/shared/lib/api";
 import { getUserById } from "@/features/employees/api/getUserById";
 
-import type { SkillCatalogItem, ProfileSkill } from "../model/skills.types";
-
-interface BackendSkill {
-  id: string;
-  name: string;
-  category_id: string;
-  category: {
-    id: string;
-    name: string;
-    parent_id: string | null;
-  };
-}
-
-export interface BackendCategory {
-  id: string;
-  name: string;
-  order: number;
-  parent_id: string | null;
-  children: BackendCategory[];
-  _count: {
-    skills: number;
-  };
-}
-
-interface SkillsResponse {
-  skills: BackendSkill[];
-}
-
-interface CategoriesResponse {
-  categories: BackendCategory[];
-}
-
-interface SkillResponse {
-  skill: BackendSkill;
-}
-
-interface CategoryResponse {
-  category: BackendCategory;
-}
-
-export interface CreateSkillCategoryData {
-  name: string;
-  order?: number;
-  parent_id?: string | null;
-}
-
-export interface CreateSkillData {
-  name: string;
-  category_id: string;
-}
+import type { SkillCatalogItem, ProfileSkill } from "@/entities/skill/skills.type";
+import type {
+  BackendSkill,
+  BackendCategory,
+  SkillsResponse,
+  CategoriesResponse,
+  SkillResponse,
+  CategoryResponse,
+  CreateSkillCategoryData,
+  CreateSkillData,
+  AddProfileSkillData,
+  UpdateProfileSkillData,
+} from "./skills.api.type";
 
 async function request<T>(url: string): Promise<T> {
   const response = await apiFetch(url);
@@ -123,24 +86,18 @@ export async function deleteSkill(id: string): Promise<void> {
   await sendRequest<void>(`/skills/${id}`, "DELETE");
 }
 
-export async function getProfileSkills(userId: string): Promise<ProfileSkill[]> {
+export async function getProfileSkills(userId: string) {
   const employee = await getUserById(userId);
 
   return (employee.profile?.skills ?? []).map((skill) => ({
     id: skill.id,
     name: skill.name,
+    categoryId: skill.categoryId,
     mastery: skill.mastery as ProfileSkill["mastery"],
   }));
 }
 
-export async function addProfileSkill(
-  userId: string,
-  data: {
-    name: string;
-    categoryId: string;
-    mastery: string;
-  },
-): Promise<void> {
+export async function addProfileSkill(userId: string, data: AddProfileSkillData): Promise<void> {
   const response = await apiFetch("/profile/skills", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -156,7 +113,7 @@ export async function addProfileSkill(
 export async function updateProfileSkill(
   userId: string,
   skillId: string,
-  data: { mastery: string },
+  data: UpdateProfileSkillData,
 ): Promise<void> {
   const response = await apiFetch(`/profile/skills/${skillId}`, {
     method: "PATCH",

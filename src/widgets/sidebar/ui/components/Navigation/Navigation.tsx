@@ -7,7 +7,7 @@ import SidebarItem from "../../SidebarItem";
 import sidebarStyles from "../../Sidebar.module.scss";
 import separatorStyles from "./Navigation.module.scss";
 
-import { NavigationProps } from "./NavigationProps.types";
+import { NavigationProps } from "./NavigationProps.type";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
 export default function Navigation({ collapsed }: NavigationProps) {

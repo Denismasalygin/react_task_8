@@ -1,6 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { SCREEN_EDGE_THRESHOLD } from "../../constantSwipe";
-import type { SwipeStartRef } from "../../SwipeStartRef.types";
+import type { SwipeStartRef } from "../../SwipeStartRef.type";
 import { INTERACTIVE_SELECTOR } from "./handlePointerDownConstant";
 
 export function handlePointerDown(

@@ -1,45 +1,33 @@
+import type { UseCvProjectDialogProps } from "./useCvProjectDialog.type";
 import { useState } from "react";
-
-import { INITIAL_CV_PROJECT_FORM } from "./cv-projects.constants";
 
 import { formatDateInput, getDateSeparator, getTodayDate, parseDate } from "./cv-projects.utils";
 
-import type { CvProjectFormValues } from "./cv-projects.types";
+import type { CvProjectFormValues } from "./cv-projects.type";
 
-interface UseCvProjectDialogProps {
-  locale: string;
-  initialValues: CvProjectFormValues;
-  onSubmit: (values: CvProjectFormValues) => void;
-  onClose: () => void;
-}
-
-export function useCvProjectDialog({
-  locale,
-  initialValues,
-  onSubmit,
-  onClose,
-}: UseCvProjectDialogProps) {
+export function useCvProjectDialog({ initialValues, onSubmit, onClose }: UseCvProjectDialogProps) {
   const [values, setValues] = useState<CvProjectFormValues>(() => initialValues);
 
-  const separator = getDateSeparator(locale);
+  const separator = getDateSeparator();
   const today = getTodayDate();
 
   const startDate = parseDate(values.startDate, separator);
   const endDate = values.endDate ? parseDate(values.endDate, separator) : null;
 
-  const isStartDateInvalid = Boolean(values.startDate) && (startDate === null || startDate > today);
-
-  const isEndDateBeforeStart = startDate !== null && endDate !== null && endDate < startDate;
-
-  const isEndDateInvalid =
-    Boolean(values.endDate) && (endDate === null || endDate > today || isEndDateBeforeStart);
+  const validation = {
+    isStartDateInvalid: Boolean(values.startDate) && (startDate === null || startDate > today),
+    isEndDateBeforeStart: startDate !== null && endDate !== null && endDate < startDate,
+    isEndDateInvalid:
+      Boolean(values.endDate) &&
+      (endDate === null || endDate > today || (startDate !== null && endDate < startDate)),
+  };
 
   const isSubmitDisabled =
     !values.projectId ||
     !values.startDate ||
     startDate === null ||
-    isStartDateInvalid ||
-    isEndDateInvalid ||
+    validation.isStartDateInvalid ||
+    validation.isEndDateInvalid ||
     !values.responsibilities.trim();
 
   const handleChange = (field: keyof CvProjectFormValues, value: string) => {
@@ -53,37 +41,37 @@ export function useCvProjectDialog({
     handleChange(field, formatDateInput(value, separator));
   };
 
-  const resetForm = () => {
-    setValues(INITIAL_CV_PROJECT_FORM);
-  };
-
+  const [isSaving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const handleClose = () => {
-    resetForm();
-    onClose();
+    if (!isSaving) onClose();
   };
-
-  const handleSubmit = () => {
-    if (isSubmitDisabled || !startDate) return;
-
-    onSubmit({
-      ...values,
-      startDate,
-      endDate: endDate ?? "",
-    });
-
-    resetForm();
-    onClose();
+  const handleSubmit = async () => {
+    if (isSubmitDisabled || !startDate || isSaving) return;
+    setSaving(true);
+    setSaveError("");
+    try {
+      await onSubmit({ ...values, startDate, endDate: endDate ?? "" });
+      onClose();
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Failed to save project");
+    } finally {
+      setSaving(false);
+    }
   };
-
   return {
-    values,
-    isStartDateInvalid,
-    isEndDateInvalid,
-    isEndDateBeforeStart,
-    isSubmitDisabled,
-    handleChange,
-    handleDateChange,
-    handleClose,
-    handleSubmit,
+    form: {
+      values,
+      isSubmitDisabled: isSaving || isSubmitDisabled,
+      saveError,
+      isSaving,
+    },
+    validation,
+    handlers: {
+      handleChange,
+      handleDateChange,
+      handleClose,
+      handleSubmit,
+    },
   };
 }

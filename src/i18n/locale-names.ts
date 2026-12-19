@@ -1,4 +1,4 @@
-import { Locale } from "./locale.enum";
+import { Locale } from "./locale.type";
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   [Locale.Ru]: "Русский",

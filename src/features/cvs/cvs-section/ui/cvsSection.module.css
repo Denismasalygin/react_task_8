@@ -7,9 +7,9 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--spacing-2xl);
   width: 100%;
-  padding: 20px 0 40px;
+  padding: var(--spacing-xl) 0 var(--spacing-40);
 }
 
 .pageTitle {
@@ -23,20 +23,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--spacing-lg);
   width: 100%;
 }
 
 .searchField {
-  max-width: 420px;
+  max-width: var(--size-420);
 }
 
 .searchField :global(.MuiOutlinedInput-root) {
-  height: 40px;
-  padding-left: 14px;
+  height: var(--size-40);
+  padding-left: var(--spacing-14);
   color: var(--color-text-primary);
   background: var(--color-background);
-  border-radius: 24px;
+  border-radius: var(--radius-24);
 }
 
 .searchField :global(.MuiOutlinedInput-notchedOutline) {
@@ -61,51 +61,10 @@
 }
 
 .searchIcon {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-right: var(--spacing-sm);
   color: var(--color-text-secondary);
-}
-
-.createButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 0;
-  color: var(--color-danger);
-  background: transparent;
-  font-size: var(--font-size-button);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-button);
-  text-transform: uppercase;
-  box-shadow: none;
-  cursor: pointer;
-  transition: var(--transition-all);
-}
-
-.createButton:hover {
-  color: var(--color-danger-hover);
-  background: transparent;
-  box-shadow: none;
-}
-
-.createButton:global(.Mui-disabled) {
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
-.createButton :global(.MuiButton-startIcon) {
-  margin-right: 6px;
-  color: var(--color-danger);
-}
-
-.createButton:hover :global(.MuiButton-startIcon) {
-  color: var(--color-danger-hover);
-}
-
-.createButton:global(.Mui-disabled) :global(.MuiButton-startIcon) {
-  color: var(--color-text-muted);
 }
 
 .createLabel {
@@ -115,8 +74,8 @@
 .tableContainer {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
   background: var(--color-background);
 }
 
@@ -130,9 +89,9 @@
 }
 
 .tableHeadRow :global(.MuiTableCell-root) {
-  height: 56px;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--color-border);
+  height: var(--size-56);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-bottom: var(--border-width) solid var(--color-border);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-semibold);
@@ -146,16 +105,16 @@
 
 .educationColumn {
   width: 25%;
-  min-width: 180px;
+  min-width: var(--size-180);
 }
 
 .employeeColumn {
   width: 25%;
-  min-width: 180px;
+  min-width: var(--size-180);
 }
 
 .actionsColumn {
-  width: 56px;
+  width: var(--size-56);
 }
 
 .sortButton {
@@ -167,12 +126,12 @@
 }
 
 .sortButton:hover {
-  background: transparent;
+  background: var(--color-transparent);
   color: var(--color-text-primary);
 }
 
 .sortButton :global(.MuiButton-endIcon) {
-  margin-left: 4px;
+  margin-left: var(--spacing-xs);
 }
 
 .tableRow {
@@ -189,8 +148,8 @@
 }
 
 .tableRow :global(.MuiTableCell-root) {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-18) var(--spacing-xl);
+  border-bottom: var(--border-width) solid var(--color-border);
   color: var(--color-text-primary);
   vertical-align: middle;
 }
@@ -210,7 +169,7 @@
 .cvDescription {
   display: -webkit-box;
   overflow: hidden;
-  margin-top: 6px;
+  margin-top: var(--spacing-6);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   line-height: 1.5;
@@ -226,7 +185,7 @@
 }
 
 .actionsCell {
-  width: 56px;
+  width: var(--size-56);
   text-align: center;
 }
 
@@ -240,23 +199,23 @@
 }
 
 .emptyCell {
-  height: 120px;
+  height: var(--size-120);
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   text-align: center;
 }
 
 .menuPaper {
-  min-width: 140px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  min-width: var(--size-140);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-8);
   background: var(--color-background);
   color: var(--color-text-primary);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-menu);
 }
 
 .deleteMenuItem {
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   font-size: var(--font-size-small);
 }
 
@@ -265,36 +224,36 @@
 }
 
 .dialog {
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
   background: var(--color-background);
   color: var(--color-text-primary);
 }
 
 .dialogTitle {
-  padding: 24px 24px 16px;
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-lg);
   color: var(--color-text-primary);
   font-size: var(--font-size-medium);
   font-weight: var(--font-weight-semibold);
 }
 
 .deleteDialogContent {
-  padding: 8px 24px 24px;
+  padding: var(--spacing-sm) var(--spacing-2xl) var(--spacing-2xl);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
 }
 
 .dialogActions {
   display: flex;
-  gap: 12px;
-  padding: 16px 24px 20px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-xl);
 }
 
 .cancelButton,
 .deleteButton {
-  min-width: 120px;
-  height: 40px;
-  border-radius: 20px;
+  min-width: var(--size-120);
+  height: var(--size-40);
+  border-radius: var(--radius-20);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-button);
@@ -304,9 +263,9 @@
 }
 
 .cancelButton {
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   color: var(--color-text-secondary);
-  background: transparent;
+  background: var(--color-transparent);
 }
 
 .cancelButton:hover {
@@ -315,7 +274,7 @@
 }
 
 .deleteButton {
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   color: var(--color-white);
   background: var(--color-danger);
 }
@@ -329,10 +288,10 @@
 @media (max-width: 900px) {
   .createButton {
     flex-shrink: 0;
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    padding: 6px;
+    width: var(--size-36);
+    min-width: var(--size-36);
+    height: var(--size-36);
+    padding: var(--spacing-6);
   }
 
   .createLabel {
@@ -344,35 +303,84 @@
   }
 
   .createButton :global(.MuiButton-startIcon .MuiSvgIcon-root) {
-    width: 24px;
-    height: 24px;
+    width: var(--size-24);
+    height: var(--size-24);
   }
 }
 
 @media (max-width: 768px) {
   .content {
-    gap: 18px;
+    padding: 0;
+    gap: 0;
   }
-
   .toolbar {
-    align-items: stretch;
+    padding-inline: var(--tablet-title-inset);
   }
-
   .searchField {
+    max-width: var(--size-320);
+    min-width: 0;
+  }
+  .tableContainer {
+    border: none;
+    border-radius: 0;
+  }
+  .table,
+  .table :global(.MuiTableBody-root),
+  .table :global(.MuiTableHead-root) {
+    display: block;
+  }
+  .tableHeadRow,
+  .tableRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) var(--size-40);
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    background: var(--color-background);
+  }
+  .tableHeadRow :global(.MuiTableCell-root),
+  .tableRow :global(.MuiTableCell-root) {
+    display: block;
+    width: auto;
+    min-width: 0;
     max-width: none;
+    padding: 0;
+    height: auto;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
-
-  .table {
-    min-width: 700px;
+  .tableRow .educationCell,
+  .tableHeadRow .educationColumn {
+    display: none;
   }
-}
-
-@media (max-width: 480px) {
-  .toolbar {
-    flex-direction: column;
+  .tableRow .nameCell {
+    display: contents;
   }
-
-  .createButton {
-    align-self: flex-end;
+  .cvDescription {
+    display: block;
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+    font-size: var(--font-size-md);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+  }
+  .cvName {
+    overflow-wrap: anywhere;
+  }
+  .employeeCell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .actionsCell {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .emptyCell {
+    display: block;
+    width: 100%;
   }
 }

@@ -7,8 +7,8 @@
 
 .header {
   width: 100%;
-  height: 56px;
-  min-height: 56px;
+  height: var(--size-56);
+  min-height: var(--size-56);
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -18,20 +18,20 @@
   display: flex;
   align-items: stretch;
   justify-content: center;
-  gap: 32px;
+  gap: var(--spacing-3xl);
 }
 
 .tab {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
+  padding: 0 var(--spacing-sm);
   color: var(--color-text-secondary);
   font-family: var(--font-family-base);
   font-size: var(--font-size-link);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--border-width-2) solid var(--color-transparent);
   transition: var(--transition-tab);
 }
 
@@ -50,12 +50,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 24px;
+  padding: var(--spacing-40) var(--spacing-2xl);
 }
 
 .authLayout {
   width: 100%;
-  max-width: 560px;
+  max-width: var(--size-560);
   margin: 0 auto;
 }
 
@@ -63,8 +63,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-3xl);
 }
 
 .title {
@@ -88,7 +88,7 @@
 
 @media (max-width: 480px) {
   .tabs {
-    gap: 16px;
+    gap: var(--spacing-lg);
   }
 
   .tab {
@@ -96,7 +96,7 @@
   }
 
   .main {
-    padding: 32px 20px;
+    padding: var(--spacing-3xl) var(--spacing-xl);
   }
 
   .title {
@@ -104,6 +104,28 @@
   }
 
   .heading {
-    margin-bottom: 24px;
+    margin-bottom: var(--spacing-2xl);
+  }
+}
+@media (max-width: 768px) {
+  .tabs {
+    gap: 0;
+    max-width: 100%;
+  }
+  .tab {
+    width: var(--size-150);
+    max-width: 50vw;
+    text-transform: uppercase;
+    font-size: var(--font-size-small);
+  }
+  .title {
+    font-weight: var(--font-weight-regular);
+  }
+  .heading {
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-40);
+  }
+  .main {
+    flex: 1 0 auto;
   }
 }

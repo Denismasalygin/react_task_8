@@ -1,114 +1,93 @@
-.dialog {
-  border-radius: 12px;
+.dialog:global(.MuiDialog-paper) {
+  max-width: var(--size-900);
+  border-radius: var(--radius-small);
   color: var(--color-text-primary);
   background: var(--color-background);
 }
-
-.dialogTitle {
-  color: var(--color-text-primary);
-  font-family: var(--font-family-base);
-}
-
-.dialogContent {
+.title:global(.MuiDialogTitle-root) {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-large);
+  padding: var(--spacing-lg) var(--spacing-2xl);
 }
-
-.dialogField {
-  margin-top: 12px;
+.content:global(.MuiDialogContent-root) {
+  padding: 0 var(--spacing-2xl) var(--spacing-2xl);
 }
-
-.dialogField :global(.MuiInputLabel-root) {
-  color: var(--color-text-secondary);
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3xl);
+  padding-top: var(--spacing-md);
 }
-
-.dialogField :global(.MuiInputLabel-root.Mui-focused) {
-  color: var(--color-accent);
+.grid :global(.MuiOutlinedInput-root) {
+  border-radius: 0;
 }
-
-.dialogField :global(.MuiInputBase-input) {
-  color: var(--color-text-primary);
+.grid input[type="date"] {
+  color-scheme: inherit;
 }
-
-.dialogField :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-border);
+.full {
+  grid-column: 1/-1;
 }
-
-.dialogField :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-border-hover);
+.actions:global(.MuiDialogActions-root) {
+  padding: var(--spacing-sm);
 }
-
-.dialogField :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-  border-color: var(--color-accent);
+.actions :global(.MuiButton-root) {
+  width: var(--size-220);
+  height: var(--size-48);
+  border-radius: var(--radius-button);
 }
-
-.dialogField :global(.MuiInputBase-input[type="date"]) {
-  color-scheme: light;
+.actions :global(.MuiButton-contained:not(:disabled)) {
+  background: var(--color-brand);
 }
-
-:global([data-theme="dark"]) .dialogField :global(.MuiInputBase-input[type="date"]) {
-  color-scheme: dark;
-}
-
-.modalActions {
-  display: flex;
-  gap: 12px;
-  padding: 16px 24px 20px;
-}
-
-.cancelButton,
-.confirmButton {
-  min-width: 140px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 20px;
-  font-size: var(--font-size-button-small);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: var(--transition-all);
-  box-shadow: none;
-}
-
-.cancelButton {
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-text-secondary);
-  background: transparent;
-}
-
-.cancelButton:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-text-primary);
-  background: var(--color-background-hover);
-}
-
-.confirmButton {
-  color: var(--color-white);
-  border: 1px solid var(--color-danger);
-  background: var(--color-danger);
-}
-
-.confirmButton:hover {
-  color: var(--color-white);
-  border-color: var(--color-danger-hover);
+.actions :global(.MuiButton-contained:hover:not(:disabled)) {
   background: var(--color-danger-hover);
 }
-
-.confirmButton:disabled {
-  opacity: 0.45;
-}
-
 @media (max-width: 600px) {
-  .modalActions {
-    flex-wrap: wrap;
-    padding: 12px 16px 16px;
+  .dialog:global(.MuiDialog-paper) {
+    margin: var(--spacing-md);
+    width: calc(100% - var(--spacing-2xl));
   }
-
-  .cancelButton,
-  .confirmButton {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+.grid > * {
+  min-width: 0;
+}
+.grid :global(.MuiOutlinedInput-root:not(.MuiInputBase-multiline)) {
+  min-height: var(--size-56);
+}
+.grid :global(.MuiInputBase-input:not(textarea):not(.MuiAutocomplete-input)) {
+  box-sizing: border-box;
+  height: var(--size-56);
+  padding-block: 0;
+  min-width: 0;
+}
+.grid :global(.MuiAutocomplete-inputRoot) {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.grid :global(.MuiAutocomplete-tag) {
+  max-width: calc(100% - var(--spacing-sm));
+}
+.grid :global(.MuiAutocomplete-inputRoot .MuiAutocomplete-input) {
+  box-sizing: content-box;
+}
+.grid :global(.MuiInputLabel-root:not(.MuiInputLabel-shrink)) {
+  line-height: var(--size-24);
+}
+@media (max-width: 600px) {
+  .content:global(.MuiDialogContent-root) {
+    padding-inline: var(--spacing-lg);
+  }
+  .title:global(.MuiDialogTitle-root) {
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  .actions :global(.MuiButton-root) {
     flex: 1;
-    min-width: 120px;
+    min-width: 0;
+    padding-inline: var(--spacing-xs);
   }
 }

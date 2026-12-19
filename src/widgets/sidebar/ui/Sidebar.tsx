@@ -1,5 +1,6 @@
 "use client";
 
+import TabletOptions from "./TabletOptions";
 import clsx from "clsx";
 import CollapseButton from "./components/CollapseButton/CollapseButton";
 import Navigation from "./components/Navigation/Navigation";
@@ -26,6 +27,7 @@ export default function Sidebar() {
       <Navigation collapsed={collapsed} />
 
       <Bottom collapsed={collapsed} />
+      <TabletOptions />
     </aside>
   );
 }

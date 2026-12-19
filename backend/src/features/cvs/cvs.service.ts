@@ -1,15 +1,9 @@
+import { projectsWithEnvironment } from "../projects/environment";
+import type { UpdateCvData, CreateCvData } from "./cvs.service.type";
+import type { GetCvsParams } from "./cvs.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const allowedCvSortFields = ["name", "created_at"] as const;
-
-export type CvSortField = (typeof allowedCvSortFields)[number];
-export type CvSortOrder = "asc" | "desc";
-
-interface GetCvsParams {
-  search?: string;
-  sortBy?: CvSortField;
-  order?: CvSortOrder;
-}
 
 export const getCvs = async (userId: string, params: GetCvsParams) => {
   const { search, sortBy = "created_at", order = "desc" } = params;
@@ -27,7 +21,7 @@ export const getCvs = async (userId: string, params: GetCvsParams) => {
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };
@@ -41,19 +35,12 @@ export const getCvById = async (userId: string, cvId: string) => {
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };
 
-export const createCv = async (
-  userId: string,
-  data: {
-    name: string;
-    education?: string;
-    description?: string;
-  },
-) => {
+export const createCv = async (userId: string, data: CreateCvData) => {
   return prisma.cv.create({
     data: {
       name: data.name,
@@ -64,20 +51,12 @@ export const createCv = async (
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };
 
-export const updateCv = async (
-  userId: string,
-  cvId: string,
-  data: {
-    name?: string;
-    education?: string | null;
-    description?: string | null;
-  },
-) => {
+export const updateCv = async (userId: string, cvId: string, data: UpdateCvData) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -96,7 +75,7 @@ export const updateCv = async (
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };

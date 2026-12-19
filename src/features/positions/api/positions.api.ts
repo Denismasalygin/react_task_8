@@ -1,14 +1,8 @@
 import { apiFetch } from "@/shared/lib/api";
 
-import type { CreatePositionData, Position, UpdatePositionData } from "../model/positions.types";
+import type { CreatePositionData, Position, UpdatePositionData } from "../model/positions.type";
 
-interface PositionsResponse {
-  positions: Position[];
-}
-
-interface PositionResponse {
-  position: Position;
-}
+import type { PositionResponse, PositionsResponse } from "./positions.api.type";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   const result = await response.json();

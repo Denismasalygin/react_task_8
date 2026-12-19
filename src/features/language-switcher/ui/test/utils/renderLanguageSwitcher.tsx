@@ -2,7 +2,7 @@ import { vi } from "vitest";
 import useLanguageSwitcher from "../../../hooks/useLanguageSwitcher";
 import LanguageSwitcher from "../../LanguageSwitcher";
 import { renderWithIntl } from "./renderWithIntl/renderWithIntl";
-import { Locale } from "@/i18n/locale.enum";
+import { Locale } from "@/i18n/locale.type";
 import { handleToggle } from "../constant";
 
 vi.mock("@/features/language-switcher/hooks/useLanguageSwitcher", () => ({

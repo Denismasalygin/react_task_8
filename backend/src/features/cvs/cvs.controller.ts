@@ -7,9 +7,8 @@ import {
   getCvById,
   getCvs,
   updateCv,
-  type CvSortField,
-  type CvSortOrder,
 } from "./cvs.service";
+import type { CvSortField, CvSortOrder } from "./cvs.service.type";
 
 const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0] : value);
 

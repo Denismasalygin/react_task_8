@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { saveTheme } from "./saveTheme";
-import { Theme } from "../theme.types";
+import { Theme } from "../theme.type";
 import { THEME_STORAGE_KEY } from "../constants";
 
 describe("saveTheme", () => {

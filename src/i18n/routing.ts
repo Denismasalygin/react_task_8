@@ -1,5 +1,5 @@
 import { defineRouting } from "next-intl/routing";
-import { Locale } from "./locale.enum";
+import { Locale } from "./locale.type";
 import { SUPPORTED_LOCALES } from "./supported-locales";
 
 export const routing = defineRouting({

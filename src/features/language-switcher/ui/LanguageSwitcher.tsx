@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
 import useLanguageSwitcher from "../hooks/useLanguageSwitcher";
-import type { LanguageSwitcherProps } from "./LanguageSwitcherProps.types";
+import type { LanguageSwitcherProps } from "./LanguageSwitcherProps.type";
 import styles from "./LanguageSwitcher.module.scss";
 
 export default function LanguageSwitcher({ collapsed }: LanguageSwitcherProps) {

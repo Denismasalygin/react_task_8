@@ -1,12 +1,12 @@
 .field {
   width: 100%;
-  height: 48px;
+  height: var(--size-48);
 }
 
 .field :global(.MuiOutlinedInput-root) {
-  height: 48px;
-  border-radius: 4px;
-  background-color: transparent;
+  height: var(--size-48);
+  border-radius: var(--radius-small);
+  background-color: var(--color-transparent);
   font-size: var(--font-size-input);
   color: var(--color-text-primary);
 }
@@ -21,17 +21,17 @@
 
 .field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
   border-color: var(--color-link);
-  border-width: 1px;
+  border-width: var(--border-width);
 }
 
 .form {
   width: 100%;
   max-width: 720px;
-  margin: 32px auto 0;
+  margin: var(--spacing-3xl) auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: var(--spacing-28);
 }
 
 .profileInfo {
@@ -39,7 +39,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .profileHeader {
@@ -54,13 +54,13 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
+  gap: var(--spacing-xl);
 }
 
 .avatar {
-  width: 112px;
-  height: 112px;
-  margin-bottom: 4px;
+  width: var(--size-112);
+  height: var(--size-112);
+  margin-bottom: var(--spacing-xs);
   flex-shrink: 0;
 }
 
@@ -68,7 +68,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .uploadButton:global(.MuiButton-root) {
@@ -88,11 +88,11 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 44px;
-  height: 44px;
+  width: var(--size-44);
+  height: var(--size-44);
   color: var(--color-link);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-round);
 }
 
 .logoutButton:global(.MuiIconButton-root:hover) {
@@ -105,7 +105,7 @@
 }
 
 .userName:global(.MuiTypography-root) {
-  margin-top: 16px;
+  margin-top: var(--spacing-lg);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
   text-align: center;
@@ -119,21 +119,21 @@
 }
 
 .memberSince:global(.MuiTypography-root) {
-  margin-top: 2px;
+  margin-top: var(--spacing-2);
 }
 
 .fieldsGrid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--spacing-xl);
 }
 
 .updateButton:global(.MuiButton-root) {
   align-self: stretch;
   width: 100%;
   min-width: 0;
-  height: 44px;
+  height: var(--size-44);
   border-radius: var(--radius-button);
   background-color: var(--color-link);
   color: var(--color-white);
@@ -147,7 +147,7 @@
 }
 
 .errorContainer {
-  min-height: 18px;
+  min-height: var(--size-18);
 }
 
 .avatarError {
@@ -193,11 +193,76 @@
 
 @media (max-width: 600px) {
   .form {
-    margin-top: 24px;
+    margin-top: var(--spacing-2xl);
   }
 
   .logoutButton {
     right: 0;
     top: 0;
   }
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-error);
+}
+.errorIcon {
+  font-size: var(--font-size-md);
+}
+@media (max-width: 768px) {
+  .form {
+    gap: var(--tablet-form-gap);
+    padding-inline: var(--tablet-inset);
+  }
+  .fieldsGrid {
+    gap: var(--tablet-form-gap);
+  }
+  .profileInfo {
+    margin-bottom: var(--spacing-2xl);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .avatar {
+    width: var(--size-120);
+    height: var(--size-120);
+    font-size: var(--font-size-avatar);
+    background-color: var(--color-avatar-neutral);
+  }
+  .avatarUploadSection {
+    gap: var(--spacing-3xl);
+  }
+  .uploadButton:global(.MuiButton-root) {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-md);
+  }
+  .userName:global(.MuiTypography-root) {
+    font-size: var(--font-size-profile);
+    font-weight: var(--font-weight-regular);
+    margin-top: var(--spacing-2xl);
+  }
+  .updateButton:global(.MuiButton-root) {
+    height: var(--size-48);
+  }
+}
+@media (max-width: 600px) {
+  .form {
+    padding-inline: 0;
+  }
+  .avatarUploadSection {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  .uploadInfo {
+    align-items: center;
+  }
+  .profileInfo {
+    margin-bottom: 0;
+  }
+}
+.updateButton:global(.MuiButton-root.Mui-disabled) {
+  background-color: var(--color-background-active);
+  color: var(--color-text-muted);
+  box-shadow: none;
 }

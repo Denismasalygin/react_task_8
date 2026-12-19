@@ -1,8 +1,6 @@
+import type { LanguageTranslationKey } from "./languages.utils.type";
 import { LANGUAGE_TRANSLATION_KEYS } from "./languages.constants";
-import { Proficiency, type LanguageProficiencyClass } from "./languages.types";
-
-export type LanguageTranslationKey =
-  (typeof LANGUAGE_TRANSLATION_KEYS)[keyof typeof LANGUAGE_TRANSLATION_KEYS];
+import { Proficiency, type LanguageProficiencyClass } from "./languages.type";
 
 export function getLanguageTranslationKey(name: string): LanguageTranslationKey | null {
   return LANGUAGE_TRANSLATION_KEYS[name as keyof typeof LANGUAGE_TRANSLATION_KEYS] ?? null;

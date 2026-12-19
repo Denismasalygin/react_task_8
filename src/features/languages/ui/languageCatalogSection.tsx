@@ -1,50 +1,45 @@
 "use client";
+import { LanguageCreateDialog } from "./LanguageCreateDialog";
 
-import {
-  Box,
-  Button,
-  ButtonBase,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, Button, ButtonBase, CircularProgress, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTranslations } from "next-intl";
 
-import { useLanguageCatalog } from "../model/useLanguageCatalog";
+import { useLanguagesData } from "../model/useLanguagesData";
+import { useLanguageForm } from "../model/useLanguageForm";
+import { useLanguageCreate } from "../model/useLanguageCreate";
+import { useLanguageDelete } from "../model/useLanguageDelete";
 
 import styles from "./languageCatalogSection.module.css";
 
 export function LanguageCatalogSection() {
   const t = useTranslations("Languages");
 
-  const {
-    languages,
-    isLoading,
-    isSaving,
-    isDeleting,
-    error,
-    isAddDialogOpen,
-    languageName,
-    nativeName,
-    iso2,
-    selectedLanguages,
-    hasSelectedLanguages,
-    canAdd,
-    handleOpenAddDialog,
-    handleCloseAddDialog,
-    handleAddLanguage,
-    handleToggleLanguage,
-    handleDeleteSelected,
-    setLanguageName,
-    setNativeName,
-    setIso2,
-  } = useLanguageCatalog();
+  const data = useLanguagesData();
+
+  const form = useLanguageForm({
+    setError: data.handlers.setError,
+  });
+
+  const create = useLanguageCreate({
+    languageName: form.state.languageName,
+    nativeName: form.state.nativeName,
+    iso2: form.state.iso2,
+    setLanguages: data.handlers.setLanguages,
+    setError: data.handlers.setError,
+    onSuccess: form.handlers.handleCloseAddDialog,
+  });
+
+  const deletion = useLanguageDelete({
+    setLanguages: data.handlers.setLanguages,
+    setError: data.handlers.setError,
+    loadLanguages: data.handlers.loadLanguages,
+  });
+
+  const { languages, isLoading, error } = data.data;
+  const { selectedLanguages, isDeleting } = deletion.state;
+  const { hasSelectedLanguages } = deletion.data;
 
   return (
     <Box className={styles.catalogPage}>
@@ -59,7 +54,7 @@ export function LanguageCatalogSection() {
                 startIcon={
                   isDeleting ? <CircularProgress size={18} color="inherit" /> : <DeleteIcon />
                 }
-                onClick={handleDeleteSelected}
+                onClick={deletion.handlers.handleDeleteSelected}
                 disabled={isDeleting}
                 className={styles.deleteButton}
               >
@@ -69,10 +64,11 @@ export function LanguageCatalogSection() {
             )}
 
             <Button
+              disableRipple
               variant="text"
               startIcon={<AddIcon />}
-              onClick={handleOpenAddDialog}
-              className={styles.addButton}
+              onClick={form.handlers.handleOpenAddDialog}
+              className="catalogAction"
               disabled={isDeleting}
             >
               {t("add")}
@@ -114,7 +110,7 @@ export function LanguageCatalogSection() {
                   <ButtonBase
                     key={language.id}
                     className={`${styles.tableRow} ${isSelected ? styles.selectedLanguage : ""}`}
-                    onClick={() => handleToggleLanguage(language.id)}
+                    onClick={() => deletion.handlers.handleToggleLanguage(language.id)}
                     disabled={isDeleting}
                     disableRipple
                   >
@@ -135,65 +131,7 @@ export function LanguageCatalogSection() {
         </Box>
       </Box>
 
-      <Dialog
-        open={isAddDialogOpen}
-        onClose={handleCloseAddDialog}
-        fullWidth
-        maxWidth="xs"
-        classes={{ paper: styles.dialog }}
-      >
-        <DialogTitle className={styles.dialogTitle}>{t("add")}</DialogTitle>
-
-        <DialogContent>
-          <Box className={styles.dialogContent}>
-            <TextField
-              fullWidth
-              label={t("language")}
-              value={languageName}
-              onChange={(event) => setLanguageName(event.target.value)}
-            />
-
-            <TextField
-              fullWidth
-              label={t("nativeName")}
-              value={nativeName}
-              onChange={(event) => setNativeName(event.target.value)}
-            />
-
-            <TextField
-              fullWidth
-              label={t("iso2")}
-              value={iso2}
-              onChange={(event) => setIso2(event.target.value.replace(/[^a-z]/gi, "").slice(0, 2))}
-              slotProps={{
-                htmlInput: {
-                  maxLength: 2,
-                },
-              }}
-            />
-          </Box>
-        </DialogContent>
-
-        <DialogActions className={styles.modalActions}>
-          <Button
-            variant="outlined"
-            onClick={handleCloseAddDialog}
-            disabled={isSaving}
-            className={styles.cancelButton}
-          >
-            {t("cancel")}
-          </Button>
-
-          <Button
-            variant="contained"
-            onClick={handleAddLanguage}
-            disabled={!canAdd || isSaving}
-            className={styles.confirmButton}
-          >
-            {isSaving ? <CircularProgress size={20} color="inherit" /> : t("confirm")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <LanguageCreateDialog form={form} create={create} />
     </Box>
   );
 }

@@ -5,6 +5,14 @@ const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0
 
 export const addCvProjectController = async (req: Request, res: Response) => {
   try {
+    if (
+      req.body &&
+      typeof req.body === "object" &&
+      ("environment" in req.body || "skillIds" in req.body)
+    ) {
+      res.status(400).json({ message: "Project environment is read-only" });
+      return;
+    }
     const cvId = getParamId(req.params.cvId);
     const { projectId } = req.body;
 
@@ -34,6 +42,14 @@ export const addCvProjectController = async (req: Request, res: Response) => {
 
 export const updateCvProjectController = async (req: Request, res: Response) => {
   try {
+    if (
+      req.body &&
+      typeof req.body === "object" &&
+      ("environment" in req.body || "skillIds" in req.body)
+    ) {
+      res.status(400).json({ message: "Project environment is read-only" });
+      return;
+    }
     const cvId = getParamId(req.params.cvId);
     const cvProjectId = getParamId(req.params.cvProjectId);
 

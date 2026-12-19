@@ -1,28 +1,13 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api";
-import type { AvailableProject } from "../model/cv-projects.types";
 
-export interface AddCvProjectData {
-  projectId: string;
-}
-
-export interface UpdateCvProjectData {
-  name?: string;
-  internal_name?: string;
-  description?: string;
-  responsibilities?: string;
-  domain?: string;
-  start_date?: string;
-  end_date?: string | null;
-}
-
-interface CvResponse {
-  cv: Cv;
-}
-
-interface ProjectsResponse {
-  projects: AvailableProject[];
-}
+import type {
+  AddCvProjectData,
+  CvResponse,
+  ProjectsResponse,
+  UpdateCvProjectData,
+} from "./cv-projects.api.type";
+import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api.type";
+import type { AvailableProject } from "../model/cv-projects.type";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   const result = await response.json();

@@ -1,12 +1,25 @@
-import { describe, expect, it } from "vitest";
-import { render, screen, within, waitForElementToBeRemoved } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { SkillsSection } from "./skillsSection";
 
+import { NextIntlClientProvider } from "next-intl";
+import messages from "../../../../messages/en.json";
+import { setupSkillApi } from "../model/testSkills";
+vi.mock("../api/skills.api");
+setupSkillApi();
+async function setup(isEditable = true) {
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <SkillsSection userId="user" isEditable={isEditable} />
+    </NextIntlClientProvider>,
+  );
+  await screen.findByText("JavaScript");
+}
 describe("SkillsSection", () => {
-  it("renders skill groups and their skills", () => {
-    render(<SkillsSection isEditable={true} />);
+  it("renders skill groups and their skills", async () => {
+    await setup(true);
 
     expect(screen.getByText("Programming languages")).toBeInTheDocument();
     expect(screen.getByText("Frontend")).toBeInTheDocument();
@@ -16,8 +29,8 @@ describe("SkillsSection", () => {
     expect(screen.getByText("React")).toBeInTheDocument();
   });
 
-  it("hides editing actions and disables skills for read-only users", () => {
-    render(<SkillsSection isEditable={false} />);
+  it("hides editing actions and disables skills for read-only users", async () => {
+    await setup(false);
 
     expect(screen.queryByRole("button", { name: "Add skill" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Remove skills" })).not.toBeInTheDocument();
@@ -28,7 +41,7 @@ describe("SkillsSection", () => {
   it("adds a skill through the modal", async () => {
     const user = userEvent.setup();
 
-    render(<SkillsSection isEditable={true} />);
+    await setup(true);
 
     await user.click(screen.getByRole("button", { name: "Add skill" }));
 
@@ -46,7 +59,7 @@ describe("SkillsSection", () => {
 
     await user.click(within(dialog).getByRole("button", { name: "Confirm" }));
 
-    await waitForElementToBeRemoved(dialog);
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
 
     expect(screen.getByText("Python")).toBeInTheDocument();
   });
@@ -54,7 +67,7 @@ describe("SkillsSection", () => {
   it("updates the mastery level of a skill", async () => {
     const user = userEvent.setup();
 
-    render(<SkillsSection isEditable={true} />);
+    await setup(true);
 
     await user.click(screen.getByRole("button", { name: /JavaScript/ }));
 
@@ -67,15 +80,15 @@ describe("SkillsSection", () => {
     await user.click(selects[1]);
     await user.click(screen.getByRole("option", { name: "Competent" }));
 
-    await user.click(within(dialog).getByRole("button", { name: "Update" }));
+    await user.click(within(dialog).getByRole("button", { name: "Confirm" }));
 
-    expect(screen.getByLabelText("JavaScript: Competent")).toBeInTheDocument();
+    expect(await screen.findByLabelText("JavaScript: Competent")).toBeInTheDocument();
   });
 
   it("removes a selected skill", async () => {
     const user = userEvent.setup();
 
-    render(<SkillsSection isEditable={true} />);
+    await setup(true);
 
     await user.click(screen.getByRole("button", { name: "Remove skills" }));
 
@@ -89,6 +102,6 @@ describe("SkillsSection", () => {
 
     await user.click(removeButton);
 
-    expect(screen.queryByText("JavaScript")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("JavaScript")).not.toBeInTheDocument());
   });
 });

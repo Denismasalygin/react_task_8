@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
-import { authTabs } from "../model/auth-texts";
+import { useAuthTexts } from "../model/auth-texts";
 import styles from "./AuthPageLayout.module.css";
-import type { AuthPageLayoutProps } from "./AuthPageLayout.types";
+import type { AuthPageLayoutProps } from "./AuthPageLayout.type";
 
 export function AuthPageLayout({
   activeTab,
@@ -12,8 +12,9 @@ export function AuthPageLayout({
   children,
   showTabs = true,
 }: AuthPageLayoutProps) {
+  const t = useAuthTexts();
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-auth-page>
       {showTabs && (
         <header className={styles.header}>
           <nav className={styles.tabs}>
@@ -24,7 +25,7 @@ export function AuthPageLayout({
               })}
               aria-current={activeTab === "login" ? "page" : undefined}
             >
-              {authTabs.login}
+              {t("authTabs.login")}
             </Link>
 
             <Link
@@ -34,7 +35,7 @@ export function AuthPageLayout({
               })}
               aria-current={activeTab === "signup" ? "page" : undefined}
             >
-              {authTabs.signup}
+              {t("authTabs.signup")}
             </Link>
           </nav>
         </header>

@@ -1,11 +1,12 @@
 "use client";
 
-import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.types";
+import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.type";
 import EmployeeTableRow from "./EmployeeTableRow";
 
 export default function EmployeeTableRows({
   employees,
   isAdmin,
+  currentUserId,
   onOpenMenu,
   onViewEmployee,
 }: EmployeeTableRowsProps) {
@@ -13,7 +14,7 @@ export default function EmployeeTableRows({
     <EmployeeTableRow
       key={employee.id}
       employee={employee}
-      canManage={isAdmin}
+      canManage={isAdmin || employee.id === currentUserId}
       onOpenMenu={onOpenMenu}
       onViewEmployee={onViewEmployee}
     />

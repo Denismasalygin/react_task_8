@@ -1,10 +1,11 @@
 "use client";
 
+import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { Avatar, IconButton, TableCell, TableRow, Tooltip } from "@mui/material";
 import { ChevronRight, MoreVert } from "@mui/icons-material";
 import { useTranslations } from "next-intl";
-import type { EmployeeTableRowProps } from "../../model/EmployeeTableRowProps.types";
+import type { EmployeeTableRowProps } from "../../model/EmployeeTableRowProps.type";
 import styles from "./EmployeeTableRow.module.scss";
 
 export default function EmployeeTableRow({
@@ -26,10 +27,7 @@ export default function EmployeeTableRow({
     return `${firstName}${lastName}`.toUpperCase() || employee.email[0]?.toUpperCase() || "?";
   };
 
-  const avatarUrl = employee.profile?.avatar
-    ? `http://localhost:3001${employee.profile.avatar}`
-    : undefined;
-
+  const avatarUrl = getAvatarUrl(employee.profile?.avatar ?? null) ?? undefined;
   const handleOpenMenu = (event: MouseEvent<HTMLElement>) => {
     event.stopPropagation();
     onOpenMenu(event, employee);
@@ -40,6 +38,7 @@ export default function EmployeeTableRow({
   };
 
   const handleRowKeyDown = (event: KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.currentTarget !== event.target) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       handleViewEmployee();
@@ -49,6 +48,7 @@ export default function EmployeeTableRow({
   return (
     <TableRow
       hover
+      className={styles.employee}
       onClick={handleViewEmployee}
       onKeyDown={handleRowKeyDown}
       tabIndex={0}
@@ -60,15 +60,17 @@ export default function EmployeeTableRow({
         </Avatar>
       </TableCell>
 
-      <TableCell>{employee.profile?.first_name || "—"}</TableCell>
+      <TableCell className={employee.profile?.first_name ? undefined : styles.missingName}>
+        {employee.profile?.first_name || "—"}
+      </TableCell>
 
       <TableCell>{employee.profile?.last_name || "—"}</TableCell>
 
-      <TableCell>{employee.email}</TableCell>
+      <TableCell className={styles.email}>{employee.email}</TableCell>
 
-      <TableCell>{employee.department?.name || "—"}</TableCell>
+      <TableCell data-label={t("department")}>{employee.department?.name || "—"}</TableCell>
 
-      <TableCell>{employee.position?.name || "—"}</TableCell>
+      <TableCell data-label={t("position")}>{employee.position?.name || "—"}</TableCell>
 
       <TableCell className={styles.actionsCell}>
         {canManage ? (
@@ -79,7 +81,14 @@ export default function EmployeeTableRow({
           </Tooltip>
         ) : (
           <Tooltip title={t("viewDetails")}>
-            <IconButton aria-label={t("viewDetails")} onClick={handleViewEmployee} size="small">
+            <IconButton
+              aria-label={t("viewDetails")}
+              onClick={(event) => {
+                event.stopPropagation();
+                handleViewEmployee();
+              }}
+              size="small"
+            >
               <ChevronRight />
             </IconButton>
           </Tooltip>

@@ -1,13 +1,8 @@
+import { projectsWithEnvironment } from "../projects/environment";
+import type { UpdateCvLanguageData, AddCvLanguageData } from "./cv-languages.service.type";
 import { prisma } from "../../lib/prisma";
 
-export const addCvLanguage = async (
-  userId: string,
-  cvId: string,
-  data: {
-    name: string;
-    proficiency: string;
-  },
-) => {
+export const addCvLanguage = async (userId: string, cvId: string, data: AddCvLanguageData) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -33,7 +28,7 @@ export const addCvLanguage = async (
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };
@@ -42,10 +37,7 @@ export const updateCvLanguage = async (
   userId: string,
   cvId: string,
   languageId: string,
-  data: {
-    name?: string;
-    proficiency?: string;
-  },
+  data: UpdateCvLanguageData,
 ) => {
   const cv = await prisma.cv.findFirst({
     where: {
@@ -80,7 +72,7 @@ export const updateCvLanguage = async (
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };
@@ -118,7 +110,7 @@ export const deleteCvLanguage = async (userId: string, cvId: string, languageId:
     include: {
       skills: true,
       languages: true,
-      projects: true,
+      projects: projectsWithEnvironment,
     },
   });
 };

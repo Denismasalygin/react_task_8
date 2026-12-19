@@ -1,3 +1,4 @@
+import type { UpdateLanguageData, CreateLanguageData } from "./languages.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const getLanguages = async () => {
@@ -8,20 +9,13 @@ export const getLanguages = async () => {
   });
 };
 
-export const createLanguage = async (data: { name: string; native_name: string; iso2: string }) => {
+export const createLanguage = async (data: CreateLanguageData) => {
   return prisma.language.create({
     data,
   });
 };
 
-export const updateLanguage = async (
-  id: string,
-  data: {
-    name?: string;
-    native_name?: string;
-    iso2?: string;
-  },
-) => {
+export const updateLanguage = async (id: string, data: UpdateLanguageData) => {
   return prisma.language.update({
     where: { id },
     data,

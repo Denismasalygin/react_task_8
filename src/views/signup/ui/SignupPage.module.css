@@ -1,6 +1,6 @@
 .bottomLink {
-  width: 220px;
-  margin: 12px auto 0;
+  width: var(--size-220);
+  margin: var(--spacing-md) auto 0;
   text-align: center;
 }
 

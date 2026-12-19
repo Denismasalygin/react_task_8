@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./tests/e2e",
+  testDir: "./e2e",
   fullyParallel: false,
   reporter: "list",
 
@@ -9,6 +9,7 @@ export default defineConfig({
     baseURL: "http://localhost:3000",
     ...devices["Desktop Chrome"],
     headless: true,
+    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
     trace: "on-first-retry",
   },
 
@@ -21,7 +22,7 @@ export default defineConfig({
     },
     {
       command: "npm run dev --prefix backend",
-      url: "http://localhost:3001/api/auth/me",
+      url: "http://localhost:3001/api/health",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },

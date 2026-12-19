@@ -12,7 +12,7 @@ import { resetPasswordSchema } from "@/shared/lib/validation/password";
 import authStyles from "@/features/auth/ui/AuthForm.module.css";
 import linkStyles from "@/features/auth/login/ui/LoginForm.module.css";
 
-import type { ResetPasswordFormValues } from "../model/reset-password.types";
+import type { ResetPasswordFormValues } from "../model/reset-password.type";
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();

@@ -1,18 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
-interface JwtPayload {
-  userId: string;
-  role: string;
-}
-
-declare module "express-serve-static-core" {
-  interface Request {
-    userId?: string;
-    userRole?: string;
-  }
-}
-
+import type { JwtPayload } from "./auth.middleware.type";
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies?.token;
 

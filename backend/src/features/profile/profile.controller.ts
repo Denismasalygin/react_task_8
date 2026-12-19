@@ -1,3 +1,4 @@
+import type { ProfileNames } from "./profile.controller.type";
 import type { Request, Response } from "express";
 import fs from "fs/promises";
 import path from "path";
@@ -23,7 +24,7 @@ const deletePreviousAvatar = async (avatar: string | null) => {
   await deleteUploadedFile(filePath);
 };
 
-const formatProfile = <T extends { first_name: string; last_name: string }>(profile: T) => ({
+const formatProfile = <T extends ProfileNames>(profile: T) => ({
   ...profile,
   full_name: [profile.first_name, profile.last_name].filter(Boolean).join(" "),
 });

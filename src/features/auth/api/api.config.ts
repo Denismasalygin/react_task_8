@@ -1,7 +1,1 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-if (!API_URL) {
-  throw new Error("NEXT_PUBLIC_API_URL is not defined");
-}
-
-export { API_URL };
+export { API_BASE_URL as API_URL } from "@/shared/lib/apiConfig";

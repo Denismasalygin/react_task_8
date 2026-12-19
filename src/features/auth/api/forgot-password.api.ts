@@ -1,5 +1,5 @@
 import { API_URL } from "./api.config";
-import type { ForgotPasswordResponse } from "./types/forgot-password-response.types";
+import type { ForgotPasswordResponse } from "./model/forgot-password-response.type";
 
 export async function forgotPassword(email: string): Promise<ForgotPasswordResponse> {
   const response = await fetch(`${API_URL}/forgot-password`, {

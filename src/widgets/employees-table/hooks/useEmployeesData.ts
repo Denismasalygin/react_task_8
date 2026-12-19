@@ -1,10 +1,7 @@
+import type { UseEmployeesDataParams } from "./useEmployeesData.type";
 import { useCallback, useEffect, useState } from "react";
-import type { User } from "@/entities/user/model/user.types";
+import type { User } from "@/entities/user/model/user.type";
 import { getUsers } from "@/features/employees/api/getUsers";
-
-interface UseEmployeesDataParams {
-  search: string;
-}
 
 export function useEmployeesData({ search }: UseEmployeesDataParams) {
   const [employees, setEmployees] = useState<User[]>([]);

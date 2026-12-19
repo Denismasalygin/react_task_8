@@ -1,14 +1,9 @@
-import { useMemo, useState } from "react";
-import { useEmployeeSearch } from "./useEmployeeSearch";
-import { useEmployeesData } from "./useEmployeesData";
-import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.types";
-import { SortOrder } from "@/features/employees/model/SortOrder.types";
+import { useState, useMemo } from "react";
+import type { User } from "@/entities/user/model/user.type";
+import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.type";
+import { SortOrder } from "@/features/employees/model/SortOrder.type";
 
-export function useEmployeesTable() {
-  const { searchInput, search, handleSearchInputChange } = useEmployeeSearch();
-
-  const { employees, loading, error, handleRetry } = useEmployeesData({ search });
-
+export function useEmployeesTable(employees: User[]) {
   const [sortBy, setSortBy] = useState<EmployeeSortField | null>(null);
   const [order, setOrder] = useState<SortOrder>(SortOrder.Asc);
 
@@ -63,19 +58,13 @@ export function useEmployeesTable() {
     });
   }, [employees, sortBy, order]);
 
-  const handleSearchChange = (value: string) => {
-    handleSearchInputChange(value);
+  const handleSortClick = (event: React.MouseEvent<HTMLElement>) => {
+    const field = event.currentTarget.dataset.sortField;
+
+    if (field && Object.values(EmployeeSortField).includes(field as EmployeeSortField)) {
+      handleSort(field as EmployeeSortField);
+    }
   };
 
-  return {
-    employees: sortedEmployees,
-    searchInput,
-    handleSearchChange,
-    sortBy,
-    order,
-    handleSort,
-    loading,
-    error,
-    handleRetry,
-  };
+  return { employees: sortedEmployees, sortBy, order, handleSortClick };
 }

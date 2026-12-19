@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import type { LocalePageProps } from "../types/next.types";
+import type { LocalePageProps } from "../types/next.type";
 import { SkillsPageContent } from "@/features/skills/ui/skillsPageContent";
 
 export default async function SkillsPage({ params }: LocalePageProps) {

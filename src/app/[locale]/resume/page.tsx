@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { LocalePageProps } from "../types/next.types";
+import type { LocalePageProps } from "../types/next.type";
 
 export default async function ResumePage({ params }: LocalePageProps) {
   const { locale } = await params;

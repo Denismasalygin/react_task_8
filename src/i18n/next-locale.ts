@@ -1,4 +1,4 @@
-import { Locale } from "./locale.enum";
+import { Locale } from "./locale.type";
 
 export const NEXT_LOCALE: Record<Locale, Locale> = {
   [Locale.Ru]: Locale.En,

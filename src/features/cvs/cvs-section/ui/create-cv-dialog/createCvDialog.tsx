@@ -14,7 +14,7 @@ import {
   TextField,
 } from "@mui/material";
 
-import type { CvCreateDialogProps } from "../../model/cvs.types";
+import type { CvCreateDialogProps } from "../../model/cvs.type";
 
 import styles from "./createCvDialog.module.css";
 
@@ -43,12 +43,13 @@ export function CreateCvDialog({ open, onClose, onSubmit }: CvCreateDialogProps)
     setIsSubmitting(true);
 
     try {
-      await onSubmit({
+      const saved = await onSubmit({
         name: name.trim(),
         education: education.trim(),
         description: description.trim(),
       });
 
+      if (!saved) return;
       setName("");
       setEducation("");
       setDescription("");

@@ -1,12 +1,12 @@
 .dialog {
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
   color: var(--color-text-primary);
   background: var(--color-background);
 }
 
 .dialogTitle {
-  padding: 24px 24px 16px;
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-lg);
   color: var(--color-text-primary);
   font-size: var(--font-size-medium);
   font-weight: var(--font-weight-semibold);
@@ -15,19 +15,19 @@
 .dialogContent {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 16px 24px 24px;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-2xl);
 }
 
 .textField :global(.MuiOutlinedInput-root) {
-  height: 56px;
+  height: var(--size-56);
   color: var(--color-text-primary);
   background: var(--color-background);
 }
 
 .textField :global(.MuiOutlinedInput-input) {
   height: auto;
-  padding: 16.5px 14px;
+  padding: 16.5px var(--spacing-14);
   box-sizing: border-box;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .descriptionField :global(.MuiInputBase-inputMultiline) {
-  padding: 16.5px 14px;
+  padding: 16.5px var(--spacing-14);
   margin: 0;
   box-sizing: border-box;
   color: var(--color-text-primary);
@@ -69,15 +69,15 @@
 
 .dialogActions {
   display: flex;
-  gap: 12px;
-  padding: 16px 24px 20px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-xl);
 }
 
 .cancelButton,
 .confirmButton {
-  min-width: 120px;
-  height: 40px;
-  border-radius: 20px;
+  min-width: var(--size-120);
+  height: var(--size-40);
+  border-radius: var(--radius-20);
   font-size: var(--font-size-button-small);
   font-weight: var(--font-weight-semibold);
   transition: var(--transition-all);
@@ -87,8 +87,8 @@
 
 .cancelButton {
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-text-secondary);
-  background: transparent;
+  border: var(--border-width) solid var(--color-text-secondary);
+  background: var(--color-transparent);
 }
 
 .cancelButton:hover {
@@ -99,7 +99,7 @@
 
 .confirmButton {
   color: var(--color-white);
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   background: var(--color-danger);
 }
 

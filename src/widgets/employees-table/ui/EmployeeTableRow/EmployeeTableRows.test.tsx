@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Table, TableBody } from "@mui/material";
 import { describe, expect, it, vi } from "vitest";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import type { User } from "@/entities/user/model/user.types";
-import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.types";
+import type { User } from "@/entities/user/model/user.type";
+import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.type";
 import EmployeeTableRows from "./EmployeeTableRows";
 
 vi.mock("next-intl", () => ({

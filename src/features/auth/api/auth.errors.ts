@@ -1,4 +1,4 @@
-export type AuthErrorCode = "USER_NOT_FOUND" | "INVALID_CREDENTIALS" | "EMAIL_ALREADY_USED";
+import type { AuthErrorCode } from "./auth.errors.type";
 
 export class AuthApiError extends Error {
   constructor(public code: AuthErrorCode) {

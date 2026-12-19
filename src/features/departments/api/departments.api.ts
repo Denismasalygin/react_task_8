@@ -2,17 +2,11 @@ import { apiFetch } from "@/shared/lib/api";
 
 import type {
   CreateDepartmentData,
-  Department,
   UpdateDepartmentData,
-} from "../model/departments.types";
+  Department,
+} from "../model/departments.type";
 
-interface DepartmentsResponse {
-  departments: Department[];
-}
-
-interface DepartmentResponse {
-  department: Department;
-}
+import type { DepartmentsResponse, DepartmentResponse } from "./departments.api.type";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   const result = await response.json();

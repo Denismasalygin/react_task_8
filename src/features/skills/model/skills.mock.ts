@@ -1,5 +1,5 @@
-import { SkillMastery } from "./skills.types";
-import type { SkillCatalogItem, SkillGroup } from "./skills.types";
+import { SkillMastery } from "@/entities/skill/skills.type";
+import type { SkillCatalogItem, SkillGroup } from "@/entities/skill/skills.type";
 
 export const SKILL_CATALOG_MOCK: SkillCatalogItem[] = [
   { id: "js", name: "JavaScript", categoryId: "programming" },

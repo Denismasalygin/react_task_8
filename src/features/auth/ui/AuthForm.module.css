@@ -1,11 +1,11 @@
 .form {
   width: 100%;
-  max-width: 560px;
+  max-width: var(--size-560);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: var(--spacing-18);
 }
 
 .field {
@@ -13,8 +13,8 @@
 }
 
 .field :global(.MuiOutlinedInput-root) {
-  height: 48px;
-  border-radius: 4px;
+  height: var(--size-48);
+  border-radius: var(--radius-small);
   background-color: var(--color-transparent);
   font-family: var(--font-family-base);
   font-size: var(--font-size-input);
@@ -31,7 +31,7 @@
 
 .field :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
   border-color: var(--color-link);
-  border-width: 1px;
+  border-width: var(--border-width);
 }
 
 .field :global(.MuiInputLabel-root) {
@@ -55,8 +55,8 @@
 }
 
 .field :global(.MuiFormHelperText-root) {
-  min-height: 20px;
-  margin-top: 3px;
+  min-height: var(--size-20);
+  margin-top: var(--spacing-3);
   margin-bottom: 0;
 }
 
@@ -75,10 +75,10 @@
 }
 
 .submitButton:global(.MuiButton-root) {
-  width: 220px;
-  height: 44px;
-  margin-top: 4px;
-  border-radius: 999px;
+  width: var(--size-220);
+  height: var(--size-44);
+  margin-top: var(--spacing-xs);
+  border-radius: var(--radius-button);
   background-color: var(--color-link);
   color: var(--color-white);
   font-family: var(--font-family-base);
@@ -115,7 +115,7 @@
 
 .actionSlot {
   width: 100%;
-  height: 44px;
+  height: var(--size-44);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,11 +123,24 @@
 
 @media (max-width: 480px) {
   .form {
-    gap: 16px;
+    gap: var(--spacing-lg);
   }
 
   .submitButton:global(.MuiButton-root) {
     width: 100%;
-    max-width: 220px;
+    max-width: var(--size-220);
+  }
+}
+@media (max-width: 768px) {
+  .form {
+    gap: var(--spacing-xl);
+  }
+  .field :global(.MuiFormHelperText-root:not(.Mui-error)) {
+    display: none;
+  }
+  .submitButton:global(.MuiButton-root) {
+    height: var(--size-48);
+    margin-top: var(--spacing-40);
+    background-color: var(--color-brand);
   }
 }

@@ -1,36 +1,5 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { User } from "@/entities/user/model/user.types";
-
-export interface EmployeeSkill {
-  id: string;
-  name: string;
-  categoryId: string;
-  mastery: string;
-  profile_id: string;
-}
-
-export interface EmployeeLanguage {
-  id: string;
-  name: string;
-  proficiency: string;
-  profile_id: string;
-}
-
-export interface EmployeeProfile extends User {
-  created_at: string;
-  profile: {
-    first_name: string;
-    last_name: string;
-    full_name: string;
-    avatar: string | null;
-    skills: EmployeeSkill[];
-    languages: EmployeeLanguage[];
-  } | null;
-}
-
-interface GetUserByIdResponse {
-  user: EmployeeProfile;
-}
+import type { EmployeeProfile, GetUserByIdResponse } from "./getUserById.type";
 
 export async function getUserById(id: string): Promise<EmployeeProfile> {
   const response = await apiFetch(`/users/${id}`);

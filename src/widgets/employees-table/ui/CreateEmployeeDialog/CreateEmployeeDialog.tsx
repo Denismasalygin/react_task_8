@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -19,118 +18,24 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { useTranslations } from "next-intl";
 
-import { createUser } from "@/features/employees/api/createUser";
-import { getDepartments } from "@/features/employees/api/getDepartments";
-import { getPositions } from "@/features/employees/api/getPositions";
-
-import type { Department } from "@/features/employees/api/getDepartments";
-import type { Position } from "@/features/employees/api/getPositions";
-import type {
-  CreateEmployeeDialogProps,
-  CreateEmployeeFormData,
-} from "./CreateEmployeeDialog.types";
+import type { CreateEmployeeDialogProps } from "./CreateEmployeeDialog.type";
 
 import styles from "./CreateEmployeeDialog.module.scss";
 
-const INITIAL_FORM_DATA: CreateEmployeeFormData = {
-  email: "",
-  password: "",
-  first_name: "",
-  last_name: "",
-  department_id: "",
-  position_id: "",
-  role: "Employee",
-};
-
-export default function CreateEmployeeDialog({
-  open,
-  onClose,
-  onCreated,
-}: CreateEmployeeDialogProps) {
+import { useEmployeeOptions } from "../../hooks/useEmployeeOptions";
+import { useCreateEmployee } from "./useCreateEmployee";
+export default function CreateEmployeeDialog(props: CreateEmployeeDialogProps) {
+  const { open, onClose } = props;
   const t = useTranslations("Employees");
-
-  const [formData, setFormData] = useState<CreateEmployeeFormData>(INITIAL_FORM_DATA);
-
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [positions, setPositions] = useState<Position[]>([]);
-  const [loadingOptions, setLoadingOptions] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadOptions = async () => {
-      try {
-        const [departmentsData, positionsData] = await Promise.all([
-          getDepartments(),
-          getPositions(),
-        ]);
-
-        if (!cancelled) {
-          setDepartments(departmentsData);
-          setPositions(positionsData);
-        }
-      } catch {
-        if (!cancelled) {
-          setError(t("createOptionsError"));
-        }
-      } finally {
-        if (!cancelled) {
-          setLoadingOptions(false);
-        }
-      }
-    };
-
-    void loadOptions();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [t]);
-
-  const handleChange = (field: keyof CreateEmployeeFormData, value: string) => {
-    setFormData((current) => ({
-      ...current,
-      [field]: value,
-    }));
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    if (
-      !formData.email.trim() ||
-      !formData.password ||
-      !formData.first_name.trim() ||
-      !formData.last_name.trim()
-    ) {
-      setError(t("createRequiredFields"));
-      return;
-    }
-
-    setSaving(true);
-    setError(null);
-
-    try {
-      await createUser({
-        email: formData.email.trim(),
-        password: formData.password,
-        first_name: formData.first_name.trim(),
-        last_name: formData.last_name.trim(),
-        role: formData.role,
-        department_id: formData.department_id || null,
-        position_id: formData.position_id || null,
-      });
-
-      onCreated();
-    } catch {
-      setError(t("createError"));
-    } finally {
-      setSaving(false);
-    }
-  };
-
+  const { departments, positions, loadingOptions, failed } = useEmployeeOptions();
+  const {
+    formData,
+    saving,
+    error: submitError,
+    handleChange,
+    handleSubmit,
+  } = useCreateEmployee(props);
+  const error = submitError ?? (failed ? t("createOptionsError") : null);
   const handleClose = () => {
     if (saving) return;
     onClose();

@@ -1,13 +1,5 @@
 import { apiFetch } from "@/shared/lib/api";
-
-export interface Department {
-  id: string;
-  name: string;
-}
-
-interface GetDepartmentsResponse {
-  departments: Department[];
-}
+import type { Department, GetDepartmentsResponse } from "./getDepartments.type";
 
 export async function getDepartments(): Promise<Department[]> {
   const response = await apiFetch("/departments");

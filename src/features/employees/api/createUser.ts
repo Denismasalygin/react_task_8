@@ -1,19 +1,6 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { User } from "@/entities/user/model/user.types";
-
-export interface CreateUserData {
-  email: string;
-  password: string;
-  first_name: string;
-  last_name: string;
-  role: "Employee" | "Admin";
-  department_id?: string | null;
-  position_id?: string | null;
-}
-
-interface CreateUserResponse {
-  user: User;
-}
+import type { User } from "@/entities/user/model/user.type";
+import type { CreateUserData, CreateUserResponse } from "./createUser.type";
 
 export async function createUser(data: CreateUserData): Promise<User> {
   const response = await apiFetch("/users", {

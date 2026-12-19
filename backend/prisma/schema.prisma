@@ -8,9 +8,6 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// ------------------------------------
-// Модели сущностей
-// ------------------------------------
 
 model User {
   id            String      @id @default(uuid())
@@ -89,6 +86,7 @@ model Skill {
   category_id String
   category    SkillCategory @relation(fields: [category_id], references: [id], onDelete: Cascade)
 
+  projects Project[] @relation("ProjectEnvironment")
   @@map("skills")
 }
 
@@ -111,6 +109,7 @@ model Project {
   description   String
 
   cv_projects   CvProject[]
+  environment Skill[] @relation("ProjectEnvironment")
 
   @@map("projects")
 }
@@ -132,15 +131,12 @@ model Cv {
   @@map("cvs")
 }
 
-// ------------------------------------
-// Промежуточные таблицы для навыков/языков/проектов
-// ------------------------------------
 
 model ProfileSkill {
   id         String   @id @default(uuid())
   name       String   @default("")
   categoryId String   @default("")
-  mastery    String   @default("Novice") // Novice, Advanced, Competent, Expert, Master
+  mastery    String   @default("Novice")
 
   profile_id String
   profile    Profile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
@@ -152,7 +148,7 @@ model ProfileSkill {
 model ProfileLanguage {
   id          String   @id @default(uuid())
   name        String   @default("")
-  proficiency String   @default("A1") // A1, A2, B1, B2, C1, C2, Native
+  proficiency String   @default("A1")
 
   profile_id  String
   profile     Profile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)

@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { signupTexts } from "@/features/auth/model/auth-texts";
+import { useAuthTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
 import { signupSchema } from "@/shared/lib/validation/signup";
-import type { SignupFormValues } from "../model/signup.types";
+import type { SignupFormValues } from "../model/signup.type";
 
 export function SignupForm() {
+  const t = useAuthTexts();
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
@@ -50,9 +51,9 @@ export function SignupForm() {
       router.replace("/");
     } catch (error) {
       if (error instanceof AuthApiError && error.code === "EMAIL_ALREADY_USED") {
-        setServerError(signupTexts.errors.emailAlreadyUsed);
+        setServerError(t("signupTexts.errors.emailAlreadyUsed"));
       } else {
-        setServerError(signupTexts.errors.default);
+        setServerError(t("signupTexts.errors.default"));
       }
     }
   };
@@ -63,20 +64,20 @@ export function SignupForm() {
       fields={{
         email: {
           register: register("email"),
-          label: signupTexts.email,
-          error: errors.email?.message,
+          label: t("signupTexts.email"),
+          error: errors.email?.message ? t("validation." + errors.email.message) : undefined,
         },
         password: {
           register: register("password"),
-          label: signupTexts.password,
-          error: errors.password?.message,
+          label: t("signupTexts.password"),
+          error: errors.password?.message ? t("validation." + errors.password.message) : undefined,
         },
       }}
       texts={{
-        submit: signupTexts.submit,
-        submitting: signupTexts.submitting,
-        showPassword: signupTexts.showPassword,
-        hidePassword: signupTexts.hidePassword,
+        submit: t("signupTexts.submit"),
+        submitting: t("signupTexts.submitting"),
+        showPassword: t("signupTexts.showPassword"),
+        hidePassword: t("signupTexts.hidePassword"),
       }}
       serverError={serverError}
       isSubmitting={isSubmitting}

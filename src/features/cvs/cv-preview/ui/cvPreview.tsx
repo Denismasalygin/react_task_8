@@ -1,21 +1,22 @@
 "use client";
 
+import { ProfessionalSkills } from "./ProfessionalSkills";
 import { Box, Button, Typography } from "@mui/material";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
+import { useTranslations } from "next-intl";
 
-import { CV_PROFESSIONAL_SKILLS_MOCK } from "../model/cv-professional-skills.mock";
 import { formatProjectPeriod } from "../model/cv-preview.utils";
 
-import type { CvPreviewProps } from "../model/cv-preview.types";
+import type { CvPreviewProps } from "../model/cv-preview.type";
 
 import styles from "./cvPreview.module.css";
 
 export function CvPreview({ cv, employeeName, skills, languages, projects }: CvPreviewProps) {
+  const t = useTranslations("cvs");
+
   const handleExport = () => {
     window.print();
   };
-
-  const professionalTitle = cv.name;
 
   return (
     <Box className={styles.previewPage}>
@@ -23,7 +24,7 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
         <Box className={styles.documentHeader}>
           <Box>
             <Typography className={styles.employeeName}>{employeeName}</Typography>
-            <Typography className={styles.professionalTitle}>{professionalTitle}</Typography>
+            <Typography className={styles.professionalTitle}>{cv.name}</Typography>
           </Box>
 
           <Button
@@ -32,20 +33,25 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
             onClick={handleExport}
             className={styles.exportButton}
           >
-            Export PDF
+            {t("previewExportPdf")}
           </Button>
         </Box>
 
         <Box className={styles.mainGrid}>
           <Box className={styles.leftColumn}>
             <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>Education</Typography>
-              <Typography className={styles.bodyText}>{cv.education || "Not specified"}</Typography>
+              <Typography className={styles.sectionTitle}>{t("education")}</Typography>
+              <Typography className={styles.bodyText}>
+                {cv.education || t("previewNotSpecified")}
+              </Typography>
             </Box>
 
             <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>Language proficiency</Typography>
+              <Typography className={styles.sectionTitle}>
+                {t("previewLanguageProficiency")}
+              </Typography>
               <Box className={styles.languageList}>
+                {!languages.length && <Typography>{t("previewNotSpecified")}</Typography>}
                 {languages.map((language) => (
                   <Box key={language.id} className={styles.languageItem}>
                     <Typography className={styles.languageName}>{language.name}</Typography>
@@ -55,33 +61,37 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
               </Box>
             </Box>
 
-            <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>Domains</Typography>
-              <Box className={styles.tagList}>
-                {Array.from(new Set(projects.map((item) => item.project.domain))).map((domain) => (
-                  <span key={domain} className={styles.tag}>
-                    {domain}
-                  </span>
-                ))}
+            {projects.length > 0 && (
+              <Box className={styles.section}>
+                <Typography className={styles.sectionTitle}>{t("previewDomains")}</Typography>
+                <Box className={styles.tagList}>
+                  {Array.from(new Set(projects.map((item) => item.project.domain))).map(
+                    (domain) => (
+                      <span key={domain} className={styles.tag}>
+                        {domain}
+                      </span>
+                    ),
+                  )}
+                </Box>
               </Box>
-            </Box>
+            )}
           </Box>
 
           <Box className={styles.rightColumn}>
             <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>CV title</Typography>
+              <Typography className={styles.sectionTitle}>{t("previewCvTitle")}</Typography>
               <Typography className={styles.cvTitle}>{cv.name}</Typography>
             </Box>
 
             <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>Description</Typography>
+              <Typography className={styles.sectionTitle}>{t("description")}</Typography>
               <Typography className={styles.bodyText}>
-                {cv.description || "No description"}
+                {cv.description || t("previewNoDescription")}
               </Typography>
             </Box>
 
             <Box className={styles.section}>
-              <Typography className={styles.sectionTitle}>Skills</Typography>
+              <Typography className={styles.sectionTitle}>{t("skills")}</Typography>
               {skills.map((group) => (
                 <Box key={group.id} className={styles.skillGroup}>
                   <Typography className={styles.groupTitle}>{group.title}</Typography>
@@ -98,83 +108,56 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
           </Box>
         </Box>
 
-        <Box className={styles.projectsSection}>
-          <Typography className={styles.sectionTitle}>Projects</Typography>
+        {projects.length > 0 && (
+          <Box className={styles.projectsSection}>
+            <Typography className={styles.sectionTitle}>{t("projects")}</Typography>
 
-          {projects.map((item) => (
-            <Box key={item.id} className={styles.project}>
-              <Box className={styles.projectInfo}>
-                <Typography className={styles.projectName}>{item.project.name}</Typography>
-                <Typography className={styles.bodyText}>{item.project.description}</Typography>
-              </Box>
-
-              <Box className={styles.projectDetails}>
-                <Box className={styles.projectDetail}>
-                  <Typography className={styles.detailLabel}>Project role</Typography>
-                  <Typography className={styles.bodyText}>
-                    {item.responsibilities[0] || "Not specified"}
-                  </Typography>
+            {projects.map((item) => (
+              <Box key={item.id} className={styles.project}>
+                <Box className={styles.projectInfo}>
+                  <Typography className={styles.projectName}>{item.project.name}</Typography>
+                  <Typography className={styles.bodyText}>{item.project.description}</Typography>
                 </Box>
 
-                <Box className={styles.projectDetail}>
-                  <Typography className={styles.detailLabel}>Period</Typography>
-                  <Typography className={styles.bodyText}>
-                    {formatProjectPeriod(item.startDate, item.endDate)}
-                  </Typography>
-                </Box>
+                <Box className={styles.projectDetails}>
+                  <Box className={styles.projectDetail}>
+                    <Typography className={styles.detailLabel}>
+                      {t("previewProjectRole")}
+                    </Typography>
+                    <Typography className={styles.bodyText}>
+                      {item.responsibilities[0] || t("previewNotSpecified")}
+                    </Typography>
+                  </Box>
 
-                <Box className={styles.projectDetail}>
-                  <Typography className={styles.detailLabel}>Responsibilities</Typography>
-                  <ul className={styles.responsibilities}>
-                    {item.responsibilities.map((responsibility, index) => (
-                      <li key={`${item.id}-${index}`}>{responsibility}</li>
-                    ))}
-                  </ul>
-                </Box>
+                  <Box className={styles.projectDetail}>
+                    <Typography className={styles.detailLabel}>{t("previewPeriod")}</Typography>
+                    <Typography className={styles.bodyText}>
+                      {formatProjectPeriod(item.startDate, item.endDate, t("tillNow"))}
+                    </Typography>
+                  </Box>
 
-                <Box className={styles.projectDetail}>
-                  <Typography className={styles.detailLabel}>Domain</Typography>
-                  <Box className={styles.tagList}>
-                    <span className={styles.tag}>{item.project.domain}</span>
+                  <Box className={styles.projectDetail}>
+                    <Typography className={styles.detailLabel}>{t("responsibilities")}</Typography>
+                    <ul className={styles.responsibilities}>
+                      {item.responsibilities.map((responsibility, index) => (
+                        <li key={`${item.id}-${index}`}>{responsibility}</li>
+                      ))}
+                    </ul>
+                  </Box>
+
+                  <Box className={styles.projectDetail}>
+                    <Typography className={styles.detailLabel}>{t("environment")}</Typography>
+                    <Typography className={styles.bodyText}>
+                      {item.project.environment.map((skill) => skill.name).join(", ") || "—"}
+                    </Typography>
                   </Box>
                 </Box>
               </Box>
-            </Box>
-          ))}
-        </Box>
-
-        <Box className={styles.professionalSkillsSection}>
-          <Typography className={styles.professionalSkillsTitle}>Professional skills</Typography>
-
-          <Box className={styles.professionalSkillsTable}>
-            <Box className={styles.professionalSkillsHeader}>
-              <Typography className={styles.professionalSkillsColumn}>Skills</Typography>
-              <Typography className={styles.professionalSkillsColumn}>
-                Experience in years
-              </Typography>
-              <Typography className={styles.professionalSkillsColumn}>Last used</Typography>
-            </Box>
-
-            {CV_PROFESSIONAL_SKILLS_MOCK.map((item) => (
-              <Box key={item.id} className={styles.professionalSkillsRow}>
-                <Box className={styles.professionalSkillsColumn}>
-                  <Typography className={styles.professionalSkillsCategory}>
-                    {item.category}
-                  </Typography>
-                  <Typography className={styles.professionalSkillsNames}>
-                    {item.skills.join(", ")}
-                  </Typography>
-                </Box>
-
-                <Typography className={styles.professionalSkillsColumn}>
-                  {item.experienceYears}
-                </Typography>
-
-                <Typography className={styles.professionalSkillsColumn}>{item.lastUsed}</Typography>
-              </Box>
             ))}
           </Box>
-        </Box>
+        )}
+
+        <ProfessionalSkills skills={skills} projects={projects} />
       </Box>
     </Box>
   );

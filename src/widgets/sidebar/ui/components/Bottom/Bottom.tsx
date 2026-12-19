@@ -10,7 +10,7 @@ import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
 import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
 
-import type { BottomProps } from "./BottomProps.types";
+import type { BottomProps } from "./BottomProps.type";
 import styles from "../../Sidebar.module.scss";
 
 export default function Bottom({ collapsed }: BottomProps) {
@@ -52,7 +52,7 @@ export default function Bottom({ collapsed }: BottomProps) {
           {initials}
         </Avatar>
 
-        {!collapsed && <span className={styles.profileLabel}>{fullName}</span>}
+        <span className={styles.profileLabel}>{fullName}</span>
       </button>
     </div>
   );

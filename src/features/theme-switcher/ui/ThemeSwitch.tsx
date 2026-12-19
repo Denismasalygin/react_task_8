@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 
-import { Theme } from "../model/theme.types";
+import { Theme } from "../model/theme.type";
 import { useThemeStore } from "../model/theme.store";
-import ToggleSwitch from "@/widgets/ToggleSwitch/ToggleSwitch";
+import ToggleSwitch from "@/shared/ui/ToggleSwitch/ToggleSwitch";
 
 export default function ThemeSwitch() {
   const theme = useThemeStore((state) => state.theme);

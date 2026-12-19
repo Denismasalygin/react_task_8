@@ -1,5 +1,5 @@
 import { THEME_STORAGE_KEY } from "@/features/theme-switcher/model/constants";
-import { Theme } from "@/features/theme-switcher/model/theme.types";
+import { Theme } from "@/features/theme-switcher/model/theme.type";
 
 export function saveTheme(theme: Theme): void {
   try {

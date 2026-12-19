@@ -6,29 +6,29 @@
 .content {
   width: 100%;
   max-width: none;
-  padding: 20px 0px 40px;
+  padding: var(--spacing-xl) 0px var(--spacing-40);
   box-sizing: border-box;
 }
 
 .languageContent {
-  margin-top: 24px;
-  margin-left: 80px;
+  margin-top: var(--spacing-2xl);
+  margin-left: var(--spacing-80);
 }
 
 .languageList {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  column-gap: 56px;
-  row-gap: 14px;
-  padding-left: 12px;
+  column-gap: var(--spacing-5xl);
+  row-gap: var(--spacing-14);
+  padding-left: var(--spacing-md);
 }
 
 .language {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 162px;
+  gap: var(--spacing-md);
+  width: var(--size-162);
   cursor: pointer;
   transition: var(--transition-all);
 }
@@ -70,17 +70,17 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 24px;
-  margin-top: 42px;
+  gap: var(--spacing-2xl);
+  margin-top: var(--spacing-42);
   padding-right: 14%;
 }
 
 .actionButton,
 .deleteButton {
-  min-width: 150px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 20px;
+  min-width: var(--size-150);
+  height: var(--size-40);
+  padding: 0 var(--spacing-lg);
+  border-radius: var(--radius-20);
   font-size: var(--font-size-button-small);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.06em;
@@ -90,8 +90,8 @@
 
 .actionButton {
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-text-secondary);
-  background: transparent;
+  border: var(--border-width) solid var(--color-text-secondary);
+  background: var(--color-transparent);
   box-shadow: none;
 }
 
@@ -105,10 +105,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--spacing-10);
   color: var(--color-white);
   background: var(--color-danger);
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   box-shadow: none;
 }
 
@@ -129,18 +129,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 21px;
-  height: 21px;
+  width: var(--size-21);
+  height: var(--size-21);
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--color-white);
-  color: #333333;
+  color: var(--color-text-badge);
   font-size: var(--font-size-counter);
   font-weight: var(--font-weight-bold);
 }
 
 .dialog {
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--color-background);
 }
 
@@ -151,21 +151,21 @@
 .dialogContent {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-top: 16px;
+  gap: var(--spacing-2xl);
+  padding-top: var(--spacing-lg);
 }
 
 .modalActions {
   display: flex;
-  gap: 12px;
-  padding: 16px 24px 20px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-xl);
 }
 
 .cancelButton,
 .confirmButton {
-  min-width: 120px;
-  height: 40px;
-  border-radius: 20px;
+  min-width: var(--size-120);
+  height: var(--size-40);
+  border-radius: var(--radius-20);
   font-size: var(--font-size-button-small);
   font-weight: var(--font-weight-semibold);
   transition: var(--transition-all);
@@ -174,8 +174,8 @@
 
 .cancelButton {
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-text-secondary);
-  background: transparent;
+  border: var(--border-width) solid var(--color-text-secondary);
+  background: var(--color-transparent);
 }
 
 .cancelButton:hover {
@@ -186,7 +186,7 @@
 
 .confirmButton {
   color: var(--color-white);
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   background: var(--color-danger);
 }
 
@@ -246,7 +246,7 @@
 
 @media (max-width: 768px) {
   .content {
-    padding: 20px 16px 40px;
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-40);
   }
 
   .languageContent {
@@ -254,14 +254,14 @@
   }
 
   .languageList {
-    column-gap: 24px;
+    column-gap: var(--spacing-2xl);
   }
 
   .actions {
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-    padding-right: 12px;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-3xl);
+    padding-right: var(--spacing-md);
   }
 }

@@ -1,50 +1,67 @@
 "use client";
+import { LanguageDialog } from "./LanguageDialog";
 
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 
-import { PROFICIENCY_OPTIONS } from "../model/languages.constants";
 import { getLanguageTranslationKey, getProficiencyClass } from "../model/languages.utils";
-import { useLanguagesSection } from "../model/useLanguagesSection";
-import type { LanguagesSectionProps } from "../model/languages.types";
+import { useEmployeeLanguagesData } from "../model/useEmployeeLanguagesData";
+import { useEmployeeLanguageForm } from "../model/useEmployeeLanguageForm";
+import { useEmployeeLanguageRemoval } from "../model/useEmployeeLanguageRemoval";
+import { useEmployeeLanguageSave } from "../model/useEmployeeLanguageSave";
+import { useEmployeeLanguageDelete } from "../model/useEmployeeLanguageDelete";
+import type { LanguagesSectionProps, ProfileLanguage } from "../model/languages.type";
 
 import styles from "./languagesSection.module.css";
 
 export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) {
   const t = useTranslations("Languages");
 
-  const {
-    languages,
-    modalMode,
-    languageName,
-    selectedProficiency,
-    availableLanguages,
-    isRemoving,
-    selectedForRemoval,
-    canConfirm,
-    handleAdd,
-    handleEdit,
-    handleClose,
-    handleConfirm,
-    handleStartRemoving,
-    handleCancelRemoving,
-    handleToggleRemoval,
-    handleDelete,
-    setLanguageName,
-    setSelectedProficiency,
-  } = useLanguagesSection(userId, isEditable);
+  const data = useEmployeeLanguagesData(userId);
+
+  const form = useEmployeeLanguageForm(data.data.languages, data.data.languageCatalog);
+
+  const removal = useEmployeeLanguageRemoval(isEditable);
+
+  const save = useEmployeeLanguageSave({
+    userId,
+    isEditable,
+    form: {
+      modalMode: form.state.modalMode,
+      languageName: form.state.languageName,
+      selectedProficiency: form.state.selectedProficiency,
+      availableLanguages: form.data.availableLanguages,
+      editingLanguageId: form.state.editingLanguageId,
+    },
+    loadLanguages: data.handlers.loadLanguages,
+    onSuccess: form.handlers.handleClose,
+  });
+
+  const deletion = useEmployeeLanguageDelete({
+    userId,
+    isEditable,
+    selectedForRemoval: removal.state.selectedForRemoval,
+    loadLanguages: data.handlers.loadLanguages,
+    onSuccess: () => {
+      removal.handlers.setSelectedForRemoval([]);
+      removal.handlers.setIsRemoving(false);
+    },
+  });
+
+  const languages = data.data.languages;
+  const { isRemoving, selectedForRemoval } = removal.state;
+
+  const handleAdd = () => {
+    if (!isEditable) return;
+
+    form.handlers.handleOpenAdd();
+  };
+
+  const handleEdit = (language: ProfileLanguage) => {
+    if (!isEditable || isRemoving) return;
+
+    form.handlers.handleOpenEdit(language);
+  };
 
   return (
     <Box className={styles.languagesPage}>
@@ -64,7 +81,9 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
                   key={language.id}
                   className={`${styles.language} ${isSelected ? styles.selectedLanguage : ""}`}
                   onClick={() =>
-                    isRemoving ? handleToggleRemoval(language.id) : handleEdit(language)
+                    isRemoving
+                      ? removal.handlers.handleToggleRemoval(language.id)
+                      : handleEdit(language)
                   }
                 >
                   <Typography
@@ -87,7 +106,7 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
             <Box className={styles.actions}>
               <Button
                 variant="outlined"
-                onClick={isRemoving ? handleCancelRemoving : handleAdd}
+                onClick={isRemoving ? removal.handlers.handleCancelRemoving : handleAdd}
                 className={styles.actionButton}
               >
                 {isRemoving ? t("cancel") : t("add")}
@@ -95,7 +114,7 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
 
               <Button
                 variant="contained"
-                onClick={isRemoving ? handleDelete : handleStartRemoving}
+                onClick={isRemoving ? deletion.handleDelete : removal.handlers.handleStartRemoving}
                 disabled={isRemoving && selectedForRemoval.length === 0}
                 className={styles.deleteButton}
               >
@@ -113,81 +132,7 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
         </Box>
       </Box>
 
-      <Dialog
-        open={modalMode !== null}
-        onClose={handleClose}
-        fullWidth
-        maxWidth="xs"
-        classes={{ paper: styles.dialog }}
-      >
-        <DialogTitle className={styles.dialogTitle}>
-          {modalMode === "add" ? t("add") : t("update")}
-        </DialogTitle>
-
-        <DialogContent>
-          <Box className={styles.dialogContent}>
-            <FormControl fullWidth>
-              <InputLabel id="language-label">{t("language")}</InputLabel>
-
-              <Select
-                labelId="language-label"
-                value={languageName}
-                label={t("language")}
-                disabled={modalMode === "update"}
-                onChange={(event) => setLanguageName(event.target.value)}
-              >
-                {modalMode === "add" ? (
-                  availableLanguages.map((name) => {
-                    const translationKey = getLanguageTranslationKey(name);
-
-                    return (
-                      <MenuItem key={name} value={name}>
-                        {translationKey ? t(translationKey) : name}
-                      </MenuItem>
-                    );
-                  })
-                ) : (
-                  <MenuItem value={languageName}>{languageName}</MenuItem>
-                )}
-              </Select>
-            </FormControl>
-
-            <FormControl fullWidth>
-              <InputLabel id="proficiency-label">{t("proficiency")}</InputLabel>
-
-              <Select
-                labelId="proficiency-label"
-                value={selectedProficiency}
-                label={t("proficiency")}
-                onChange={(event) =>
-                  setSelectedProficiency(event.target.value as typeof selectedProficiency)
-                }
-              >
-                {PROFICIENCY_OPTIONS.map((level) => (
-                  <MenuItem key={level} value={level}>
-                    {level}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
-        </DialogContent>
-
-        <DialogActions className={styles.modalActions}>
-          <Button variant="outlined" onClick={handleClose} className={styles.cancelButton}>
-            {t("cancel")}
-          </Button>
-
-          <Button
-            variant="contained"
-            onClick={handleConfirm}
-            disabled={!canConfirm}
-            className={styles.confirmButton}
-          >
-            {t("confirm")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <LanguageDialog form={form} save={save} />
     </Box>
   );
 }

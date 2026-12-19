@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -17,125 +16,24 @@ import {
 } from "@mui/material";
 import { useTranslations } from "next-intl";
 
-import type { EmployeeEditDialogProps, EmployeeEditFormData } from "./EmployeeEditDialog.types";
-
-import { updateUser } from "@/features/employees/api/updateUser";
-import { getDepartments } from "@/features/employees/api/getDepartments";
-import { getPositions } from "@/features/employees/api/getPositions";
-
-import type { Department } from "@/features/employees/api/getDepartments";
-import type { Position } from "@/features/employees/api/getPositions";
+import type { EmployeeEditDialogProps } from "./EmployeeEditDialog.type";
 
 import styles from "./EmployeeEditDialog.module.scss";
 
-const INITIAL_FORM_DATA: EmployeeEditFormData = {
-  email: "",
-  first_name: "",
-  last_name: "",
-  role: "Employee",
-  department_id: "",
-  position_id: "",
-};
-
-export default function EmployeeEditDialog({
-  open,
-  employee,
-  onClose,
-  onSaved,
-}: EmployeeEditDialogProps) {
+import { useEmployeeOptions } from "../../hooks/useEmployeeOptions";
+import { useEmployeeEdit } from "./useEmployeeEdit";
+export default function EmployeeEditDialog(props: EmployeeEditDialogProps) {
+  const { open, onClose } = props;
   const t = useTranslations("Employees");
-
-  const [formData, setFormData] = useState<EmployeeEditFormData>(() => {
-    if (!employee) return INITIAL_FORM_DATA;
-
-    return {
-      email: employee.email,
-      first_name: employee.profile?.first_name ?? "",
-      last_name: employee.profile?.last_name ?? "",
-      role: employee.role === "Admin" ? "Admin" : "Employee",
-      department_id: employee.department?.id ?? "",
-      position_id: employee.position?.id ?? "",
-    };
-  });
-
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [positions, setPositions] = useState<Position[]>([]);
-  const [loadingOptions, setLoadingOptions] = useState(Boolean(employee));
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!employee) return;
-
-    let cancelled = false;
-
-    const loadOptions = async () => {
-      try {
-        const [departmentsData, positionsData] = await Promise.all([
-          getDepartments(),
-          getPositions(),
-        ]);
-
-        if (!cancelled) {
-          setDepartments(departmentsData);
-          setPositions(positionsData);
-        }
-      } catch {
-        if (!cancelled) {
-          setError(t("editOptionsError"));
-        }
-      } finally {
-        if (!cancelled) {
-          setLoadingOptions(false);
-        }
-      }
-    };
-
-    void loadOptions();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [employee, t]);
-
-  const handleChange = (field: keyof EmployeeEditFormData, value: string) => {
-    setFormData((current) => ({
-      ...current,
-      [field]: value,
-    }));
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    if (!employee) return;
-
-    if (!formData.email.trim() || !formData.first_name.trim() || !formData.last_name.trim()) {
-      setError(t("editRequiredFields"));
-      return;
-    }
-
-    setSaving(true);
-    setError(null);
-
-    try {
-      await updateUser(employee.id, {
-        email: formData.email.trim(),
-        first_name: formData.first_name.trim(),
-        last_name: formData.last_name.trim(),
-        role: formData.role,
-        department_id: formData.department_id || null,
-        position_id: formData.position_id || null,
-      });
-
-      onSaved();
-    } catch {
-      setError(t("editError"));
-    } finally {
-      setSaving(false);
-    }
-  };
-
+  const { departments, positions, loadingOptions, failed } = useEmployeeOptions();
+  const {
+    formData,
+    saving,
+    error: submitError,
+    handleChange,
+    handleSubmit,
+  } = useEmployeeEdit(props);
+  const error = submitError ?? (failed ? t("editOptionsError") : null);
   const handleClose = () => {
     if (saving) return;
 

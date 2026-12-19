@@ -1,11 +1,11 @@
 import { DATE_DIGITS_LENGTH } from "./cv-projects.constants";
 
-export function getDateSeparator(locale: string): string {
-  return locale.startsWith("ru") ? "." : "/";
+export function getDateSeparator(): string {
+  return ".";
 }
 
-export function getDatePlaceholder(locale: string): string {
-  return locale.startsWith("ru") ? "ДД.ММ.ГГГГ" : "DD/MM/YYYY";
+export function getDatePlaceholder(): string {
+  return "DD.MM.YYYY";
 }
 
 export function getTodayDate(): string {

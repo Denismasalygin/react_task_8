@@ -1,3 +1,4 @@
+import type { PasswordResetResponse } from "./auth.controller.type";
 import type { Request, Response } from "express";
 import { z } from "zod";
 import {
@@ -194,10 +195,7 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
 
     const token = await requestPasswordReset(emailValidation.data.toLowerCase());
 
-    const response: {
-      message: string;
-      resetUrl?: string;
-    } = {
+    const response: PasswordResetResponse = {
       message: "If an account with this email exists, a password reset link has been generated.",
     };
 

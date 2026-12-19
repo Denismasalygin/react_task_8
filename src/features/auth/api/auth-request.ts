@@ -1,7 +1,7 @@
 import { API_URL } from "./api.config";
 import { AuthApiError } from "./auth.errors";
-import type { AuthResponse } from "./auth-response.types";
-import type { LoginCredentials, SignupCredentials } from "./types/auth-credentials.types";
+import type { AuthResponse } from "./model/auth-response.type";
+import type { LoginCredentials, SignupCredentials } from "./model/auth-credentials.type";
 
 export async function authRequest(
   endpoint: string,

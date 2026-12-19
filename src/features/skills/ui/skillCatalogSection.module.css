@@ -1,7 +1,7 @@
 .catalogPage {
   width: 100%;
   min-height: 100%;
-  padding: 20px 0 40px;
+  padding: var(--spacing-xl) 0 var(--spacing-40);
   color: var(--color-text-primary);
   box-sizing: border-box;
 }
@@ -9,7 +9,7 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--spacing-xl);
   width: 100%;
   max-width: none;
 }
@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--spacing-xl);
   margin-bottom: 0;
 }
 
@@ -33,30 +33,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--spacing-lg);
   width: 100%;
 }
 
-.createButton:global(.MuiButton-root) {
-  flex-shrink: 0;
-  color: var(--color-danger);
-  font-size: var(--font-size-button);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-button);
-}
-
-.createButton:global(.MuiButton-root):hover {
-  background: var(--color-background-hover);
-}
-
 .search {
-  width: 300px;
+  width: var(--size-300);
   max-width: 100%;
 }
 
 .search :global(.MuiOutlinedInput-root) {
-  height: 40px;
-  border-radius: 22px;
+  height: var(--size-40);
+  border-radius: var(--radius-22);
   color: var(--color-text-primary);
   background: var(--color-background);
 }
@@ -82,16 +70,18 @@
 
 .table {
   width: 100%;
-  min-width: 620px;
+  min-width: var(--size-620);
 }
 
 .tableRow {
   display: grid;
-  grid-template-columns: minmax(150px, 1.2fr) minmax(120px, 1fr) minmax(150px, 1.2fr) 40px;
+  grid-template-columns:
+    minmax(var(--size-150), 1.2fr) minmax(var(--size-120), 1fr) minmax(var(--size-150), 1.2fr)
+    var(--size-40);
   align-items: center;
-  min-height: 44px;
-  padding: 0 8px;
-  border-bottom: 1px solid var(--color-border);
+  min-height: var(--size-44);
+  padding: 0 var(--spacing-sm);
+  border-bottom: var(--border-width) solid var(--color-border);
   box-sizing: border-box;
   transition: var(--transition-all);
 }
@@ -101,7 +91,7 @@
 }
 
 .tableHeader {
-  min-height: 40px;
+  min-height: var(--size-40);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
@@ -116,7 +106,7 @@
   display: inline-flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 5px;
+  gap: var(--spacing-5);
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -128,7 +118,7 @@
 
 .sortHeader:global(.MuiButtonBase-root):hover {
   color: var(--color-text-primary);
-  background: transparent;
+  background: var(--color-transparent);
 }
 
 .sortHeader :global(.MuiTypography-root) {
@@ -138,8 +128,8 @@
 }
 
 .sortIcon {
-  width: 15px;
-  height: 15px;
+  width: var(--size-15);
+  height: var(--size-15);
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -177,14 +167,14 @@
 }
 
 .menuIcon {
-  margin-right: 8px;
+  margin-right: var(--spacing-sm);
 }
 
 .empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 120px;
+  min-height: var(--size-120);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   text-align: center;
@@ -194,43 +184,49 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 200px;
+  min-height: var(--size-200);
 }
 
 .error {
   margin-bottom: 0;
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   font-size: var(--font-size-small);
 }
 
 .dialog {
   width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-14);
   background: var(--color-background);
   color: var(--color-text-primary);
 }
 
 .dialogTitle {
-  padding: 24px 24px 12px;
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-md);
   background: var(--color-background);
   color: var(--color-text-primary);
   font-size: var(--font-size-large);
   font-weight: var(--font-weight-semibold);
 }
 
+.createForm {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .dialogContent {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 24px 20px;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-xl);
   background: var(--color-background);
   color: var(--color-text-primary);
 }
 
 .dialogField:global(.MuiFormControl-root) {
   width: 100%;
-  margin-top: 12px;
+  margin-top: var(--spacing-md);
 }
 
 .dialogField :global(.MuiInputLabel-root) {
@@ -238,11 +234,11 @@
 }
 
 .dialogField :global(.MuiInputLabel-root.Mui-focused) {
-  color: var(--color-danger);
+  color: var(--color-danger-text);
 }
 
 .dialogField :global(.MuiOutlinedInput-root) {
-  min-height: 48px;
+  min-height: var(--size-48);
   background: var(--color-background);
   color: var(--color-text-primary);
 }
@@ -263,6 +259,16 @@
   color: var(--color-text-primary);
 }
 
+.dialogField :global(input:-webkit-autofill),
+.dialogField :global(input:-webkit-autofill:hover),
+.dialogField :global(input:-webkit-autofill:focus),
+.dialogField :global(input:-webkit-autofill:active) {
+  -webkit-text-fill-color: var(--color-text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-background) inset;
+  caret-color: var(--color-text-primary);
+  transition: background-color 9999s ease-out;
+}
+
 .dialogField :global(.MuiSvgIcon-root) {
   color: var(--color-text-secondary);
 }
@@ -275,8 +281,8 @@
 .modalActions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding: 12px 24px 24px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-2xl) var(--spacing-2xl);
   background: var(--color-background);
 }
 
@@ -285,10 +291,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 110px;
-  min-height: 42px;
-  padding: 10px 22px;
-  border-radius: 999px;
+  min-width: var(--size-110);
+  min-height: var(--size-42);
+  padding: var(--spacing-10) var(--spacing-22);
+  border-radius: var(--radius-button);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-button);
@@ -297,8 +303,8 @@
 }
 
 .cancelButton {
-  border: 1px solid var(--color-border);
-  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-transparent);
   color: var(--color-text-primary);
 }
 
@@ -308,7 +314,7 @@
 }
 
 .confirmButton {
-  border: 1px solid var(--color-danger);
+  border: var(--border-width) solid var(--color-danger);
   background: var(--color-danger);
   color: var(--color-white);
 }
@@ -319,8 +325,28 @@
 }
 
 @media (max-width: 768px) {
+  .table {
+    min-width: 0;
+  }
+
+  .tableRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--size-32);
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .sortHeader :global(.MuiTypography-root) {
+    font-size: var(--font-size-caption);
+  }
+
+  .cell,
+  .cellName {
+    white-space: normal;
+  }
+
   .catalogPage {
-    padding: 20px 16px 32px;
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-3xl);
   }
 
   .toolbar {
@@ -342,14 +368,19 @@
 
 @media (max-width: 480px) {
   .catalogPage {
-    padding: 16px 12px 24px;
-  }
-
-  .table {
-    min-width: 560px;
+    padding: var(--spacing-lg) 0 var(--spacing-2xl);
   }
 
   .modalActions {
-    padding: 12px 16px 20px;
+    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xl);
   }
+}
+
+.dialogField :global(.MuiInputLabel-root.Mui-error),
+.dialogField :global(.MuiFormHelperText-root.Mui-error) {
+  color: var(--color-error);
+}
+
+.dialogField :global(.MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-error);
 }

@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import ThemeSwitch from "./ThemeSwitch";
-import { Theme } from "../model/theme.types";
+import { Theme } from "../model/theme.type";
 import { useThemeStore } from "../model/theme.store";
 import { THEME_STORAGE_KEY } from "../model/constants";
 

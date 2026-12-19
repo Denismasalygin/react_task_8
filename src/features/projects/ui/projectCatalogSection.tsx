@@ -1,59 +1,71 @@
 "use client";
+import { ProjectDeleteDialog } from "./ProjectDeleteDialog";
 
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Alert, Box, Button, CircularProgress, TextField, Typography } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
+
 import SearchIcon from "@mui/icons-material/Search";
 
 import { useTranslations } from "next-intl";
 
-import { useProjectCatalog } from "../model/useProjectCatalog";
 import { ProjectDialog } from "../components/projectDialog/projectDialog";
+
+import { useProjectsData } from "../model/useProjectsData";
+import { useProjectsView } from "../model/useProjectsView";
+import { useProjectSelection } from "../model/useProjectSelection";
+import { useProjectDialog } from "../model/useProjectDialog";
+
+import { useProjectSubmit } from "../model/useProjectSubmit";
+import { useProjectDeleteDialog } from "../model/useProjectDeleteDialog";
+import { useProjectDelete } from "../model/useProjectDelete";
 
 import styles from "./projectCatalogSection.module.css";
 
+import { ProjectCard } from "./ProjectCard";
 export function ProjectCatalogSection() {
   const t = useTranslations("Projects");
 
+  const { projects, isLoading, error, loadProjects, setError } = useProjectsData();
+
+  const { displayedProjects, searchQuery, setSearchQuery } = useProjectsView(projects);
+
   const {
-    projects,
-    selectedProjects,
     selectedProjectIds,
-    selectedProject,
-    searchQuery,
-    dialogMode,
-    isProjectDialogOpen,
-    isDeleteDialogOpen,
-    isLoading,
-    isSaving,
-    isDeleting,
-    error,
+    selectedProjects,
     hasSelectedProjects,
-    setSearchQuery,
     handleToggleProject,
+    clearSelection,
+  } = useProjectSelection(projects);
+
+  const {
+    selectedProject,
+    isProjectDialogOpen,
+    dialogMode,
     handleOpenCreateDialog,
     handleOpenUpdateDialog,
     handleCloseProjectDialog,
-    handleSubmitProject,
-    handleOpenDeleteDialog,
-    handleCloseDeleteDialog,
-    handleDeleteSelected,
-  } = useProjectCatalog();
+    closeAfterSubmit,
+  } = useProjectDialog();
+  const { isSaving, handleSubmitProject } = useProjectSubmit({
+    dialogMode,
+    selectedProject,
+    loadProjects,
+    closeAfterSubmit,
+    setError,
+  });
+
+  const { isDeleteDialogOpen, handleOpenDeleteDialog, handleCloseDeleteDialog, closeAfterDelete } =
+    useProjectDeleteDialog();
+
+  const { isDeleting, handleDeleteSelected } = useProjectDelete({
+    selectedProjectIds,
+    clearSelection,
+    closeAfterDelete,
+    loadProjects,
+    setError,
+  });
 
   return (
     <Box className={styles.catalogPage}>
@@ -81,11 +93,12 @@ export function ProjectCatalogSection() {
           />
 
           <Button
-            variant="outlined"
+            disableRipple
+            variant="text"
             startIcon={<AddIcon />}
             onClick={handleOpenCreateDialog}
             disabled={isLoading || isSaving || isDeleting}
-            className={styles.addButton}
+            className={`catalogAction ${styles.addButton}`}
           >
             {t("addProject")}
           </Button>
@@ -95,55 +108,23 @@ export function ProjectCatalogSection() {
           <Box className={styles.loader}>
             <CircularProgress />
           </Box>
-        ) : projects.length === 0 ? (
+        ) : displayedProjects.length === 0 ? (
           <Typography className={styles.empty}>
             {searchQuery.trim() ? t("noSearchResults") : t("emptyProjects")}
           </Typography>
         ) : (
           <Box className={styles.projectList}>
-            {projects.map((project) => {
-              const isSelected = selectedProjectIds.includes(project.id);
-
-              return (
-                <Box
-                  key={project.id}
-                  className={`${styles.projectCard} ${isSelected ? styles.selectedProject : ""}`}
-                >
-                  <Checkbox
-                    checked={isSelected}
-                    onChange={() => handleToggleProject(project.id)}
-                    disabled={isDeleting}
-                    size="small"
-                    className={styles.checkbox}
-                  />
-
-                  <Box className={styles.projectInfo}>
-                    <Typography className={styles.projectName}>{project.name}</Typography>
-
-                    <Typography className={styles.internalName}>{project.internal_name}</Typography>
-
-                    <Typography className={styles.domain}>{project.domain}</Typography>
-
-                    <Typography className={styles.description}>{project.description}</Typography>
-
-                    <Typography className={styles.dates}>
-                      {project.start_date.slice(0, 10)}
-                      {" — "}
-                      {project.end_date ? project.end_date.slice(0, 10) : t("present")}
-                    </Typography>
-                  </Box>
-
-                  <IconButton
-                    onClick={() => handleOpenUpdateDialog(project)}
-                    disabled={isDeleting || isSaving}
-                    className={styles.editButton}
-                    aria-label={t("editProject")}
-                  >
-                    <EditIcon />
-                  </IconButton>
-                </Box>
-              );
-            })}
+            {displayedProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isSelected={selectedProjectIds.includes(project.id)}
+                isDeleting={isDeleting}
+                isSaving={isSaving}
+                handleToggleProject={handleToggleProject}
+                handleOpenUpdateDialog={handleOpenUpdateDialog}
+              />
+            ))}
           </Box>
         )}
 
@@ -154,7 +135,7 @@ export function ProjectCatalogSection() {
               startIcon={
                 isDeleting ? <CircularProgress size={18} color="inherit" /> : <DeleteIcon />
               }
-              onClick={handleOpenDeleteDialog}
+              onClick={() => handleOpenDeleteDialog(hasSelectedProjects)}
               disabled={isDeleting || isLoading}
               className={styles.deleteButton}
             >
@@ -169,59 +150,17 @@ export function ProjectCatalogSection() {
         open={isProjectDialogOpen}
         mode={dialogMode}
         project={selectedProject}
-        onClose={handleCloseProjectDialog}
+        onClose={() => handleCloseProjectDialog(isSaving)}
         onSubmit={handleSubmitProject}
       />
 
-      <Dialog
-        open={isDeleteDialogOpen}
-        onClose={handleCloseDeleteDialog}
-        fullWidth
-        maxWidth="sm"
-        classes={{ paper: styles.dialog }}
-      >
-        <DialogTitle className={styles.dialogTitle}>{t("deleteProjectTitle")}</DialogTitle>
-
-        <DialogContent>
-          <Typography className={styles.deleteMessage}>
-            {selectedProjects.length === 1
-              ? t("deleteProjectMessage", {
-                  name: selectedProjects[0].name,
-                })
-              : t("deleteProjectsMessage", {
-                  count: selectedProjects.length,
-                })}
-          </Typography>
-
-          <Box className={styles.deleteList}>
-            {selectedProjects.map((project) => (
-              <Typography key={project.id} className={styles.deleteItem}>
-                • {project.name}
-              </Typography>
-            ))}
-          </Box>
-        </DialogContent>
-
-        <DialogActions className={styles.modalActions}>
-          <Button
-            variant="outlined"
-            onClick={handleCloseDeleteDialog}
-            disabled={isDeleting}
-            className={styles.cancelButton}
-          >
-            {t("cancel")}
-          </Button>
-
-          <Button
-            variant="contained"
-            onClick={handleDeleteSelected}
-            disabled={isDeleting}
-            className={styles.confirmButton}
-          >
-            {isDeleting ? <CircularProgress size={20} color="inherit" /> : t("delete")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <ProjectDeleteDialog
+        selectedProjects={selectedProjects}
+        isDeleteDialogOpen={isDeleteDialogOpen}
+        handleCloseDeleteDialog={handleCloseDeleteDialog}
+        handleDeleteSelected={handleDeleteSelected}
+        isDeleting={isDeleting}
+      />
     </Box>
   );
 }

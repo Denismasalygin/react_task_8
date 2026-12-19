@@ -1,5 +1,5 @@
-import { Locale } from "@/i18n/locale.enum";
-import type { IntlMessages } from "./utils/renderWithIntl/IntlMessages";
+import { Locale } from "@/i18n/locale.type";
+import type { IntlMessages } from "./utils/renderWithIntl/IntlMessages.type";
 
 export const testMessages: Record<Locale, IntlMessages> = {
   [Locale.Ru]: {

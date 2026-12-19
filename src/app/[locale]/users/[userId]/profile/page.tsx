@@ -1,10 +1,5 @@
+import type { PageProps } from "./page.type";
 import ProfilePage from "@/views/profile/ui/profilePage";
-
-interface PageProps {
-  params: Promise<{
-    userId: string;
-  }>;
-}
 
 export default async function Page({ params }: PageProps) {
   const { userId } = await params;

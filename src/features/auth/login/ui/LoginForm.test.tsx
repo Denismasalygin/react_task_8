@@ -1,3 +1,5 @@
+import { NextIntlClientProvider } from "next-intl";
+import messages from "../../../../../messages/ru.json";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
@@ -5,12 +7,13 @@ import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import { login } from "@/features/auth/api/login.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 
 import { LoginForm } from "./LoginForm";
 
-vi.mock("next/navigation", () => ({
+vi.mock("@/i18n/navigation", () => ({
   useRouter: vi.fn(),
+  Link: "a",
 }));
 
 vi.mock("@/features/auth/api/login.api", () => ({
@@ -47,7 +50,11 @@ beforeEach(() => {
 
 describe("LoginForm", () => {
   it("renders email, password and submit button", () => {
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     expect(screen.getByLabelText("Электронная почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
@@ -57,7 +64,11 @@ describe("LoginForm", () => {
   it("shows validation errors when submitting empty fields", async () => {
     const user = userEvent.setup();
 
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Войти" }));
 
@@ -70,7 +81,11 @@ describe("LoginForm", () => {
   it("shows and hides the password", async () => {
     const user = userEvent.setup();
 
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     const passwordInput = screen.getByLabelText("Пароль");
 
@@ -92,7 +107,11 @@ describe("LoginForm", () => {
       user: mockUser,
     });
 
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
@@ -115,7 +134,11 @@ describe("LoginForm", () => {
 
     (login as unknown as Mock).mockRejectedValue(new AuthApiError("INVALID_CREDENTIALS"));
 
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     await user.type(screen.getByLabelText("Электронная почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "wrongpassword");
@@ -130,7 +153,11 @@ describe("LoginForm", () => {
 
     (login as unknown as Mock).mockRejectedValue(new AuthApiError("USER_NOT_FOUND"));
 
-    render(<LoginForm />);
+    render(
+      <NextIntlClientProvider locale="ru" messages={messages}>
+        <LoginForm />
+      </NextIntlClientProvider>,
+    );
 
     await user.type(screen.getByLabelText("Электронная почта"), "unknown@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");

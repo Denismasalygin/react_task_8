@@ -1,4 +1,4 @@
-import type { CvProjectFormValues } from "./cv-projects.types";
+import type { CvProjectFormValues } from "./cv-projects.type";
 
 export const INITIAL_CV_PROJECT_FORM: CvProjectFormValues = {
   projectId: "",

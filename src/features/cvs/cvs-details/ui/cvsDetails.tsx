@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
+
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
@@ -8,18 +9,13 @@ import { Box, Button, CircularProgress, TextField, Typography } from "@mui/mater
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
-import { getCvById, updateCv, type Cv as BackendCv } from "../../cvs-section/api/cvs.api";
-
-import { INITIAL_LANGUAGES_MOCK } from "@/features/languages/model/languages.mock";
-
-import type { SkillGroup } from "@/features/skills/model/skills.types";
-import type { CvProject, CvProjectDisplay } from "../../cv-projects/model/cv-projects.types";
-
 import { CvSkillsSection } from "../../cv-skills/ui/cvSkillsSection";
 import { CvProjectsSection } from "../../cv-projects/ui/cvProjectsSection";
 import { CvPreview } from "../../cv-preview/ui/cvPreview";
 
-import type { CvsDetailsProps, CvDetailsValues, CvTab } from "../model/cvsDetails.types";
+import type { CvsDetailsProps, CvTab } from "../model/cvsDetails.type";
+
+import { useCvDetails } from "../model/useCvDetails";
 
 import styles from "./cvsDetails.module.css";
 
@@ -33,130 +29,15 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
 
   const [activeTab, setActiveTab] = useState<CvTab>("details");
 
-  const [cv, setCv] = useState<BackendCv | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
+  const { data, form, save } = useCvDetails(cvId);
+  const { skills } = data.data;
+  const handleBack = useCallback(() => {
+    router.push(`/${locale}/cvs`);
+  }, [router, locale]);
 
-  const [name, setName] = useState("");
-  const [education, setEducation] = useState("");
-  const [description, setDescription] = useState("");
+  const error = save.error ?? data.data.error;
 
-  const [savedValues, setSavedValues] = useState<CvDetailsValues>({
-    name: "",
-    education: "",
-    description: "",
-  });
-
-  const [skills, setSkills] = useState<SkillGroup[]>([]);
-  const [projects, setProjects] = useState<CvProject[]>([]);
-
-  useEffect(() => {
-    let isCancelled = false;
-
-    getCvById(cvId)
-      .then((result) => {
-        if (isCancelled) return;
-
-        setCv(result);
-
-        const values = {
-          name: result.name,
-          education: result.education ?? "",
-          description: result.description ?? "",
-        };
-
-        setName(values.name);
-        setEducation(values.education);
-        setDescription(values.description);
-        setSavedValues(values);
-
-        setProjects(
-          result.projects.map((project) => ({
-            id: project.id,
-            projectId: project.project_id,
-            startDate: project.start_date,
-            endDate: project.end_date,
-            responsibilities: project.responsibilities
-              ? project.responsibilities.split("\n").filter(Boolean)
-              : [],
-          })),
-        );
-
-        setError(null);
-      })
-      .catch((error) => {
-        if (isCancelled) return;
-
-        setError(error instanceof Error ? error.message : "Failed to load CV");
-      })
-      .finally(() => {
-        if (!isCancelled) {
-          setIsLoading(false);
-        }
-      });
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [cvId]);
-
-  const displayedProjects = useMemo<CvProjectDisplay[]>(() => {
-    if (!cv) return [];
-
-    return cv.projects.map((project) => ({
-      id: project.id,
-      projectId: project.project_id,
-      startDate: project.start_date,
-      endDate: project.end_date,
-      responsibilities: project.responsibilities
-        ? project.responsibilities.split("\n").filter(Boolean)
-        : [],
-      project: {
-        id: project.project_id,
-        name: project.name,
-        internal_name: project.internal_name,
-        domain: project.domain,
-        description: project.description,
-        start_date: project.start_date,
-        end_date: project.end_date,
-      },
-    }));
-  }, [cv]);
-
-  const handleUpdate = useCallback(async () => {
-    if (!cv || !name.trim() || isSaving) return;
-
-    try {
-      setIsSaving(true);
-      setError(null);
-
-      const updatedCv = await updateCv(cvId, {
-        name: name.trim(),
-        education: education.trim(),
-        description: description.trim(),
-      });
-
-      setCv(updatedCv);
-
-      const values = {
-        name: updatedCv.name,
-        education: updatedCv.education ?? "",
-        description: updatedCv.description ?? "",
-      };
-
-      setName(values.name);
-      setEducation(values.education);
-      setDescription(values.description);
-      setSavedValues(values);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "Failed to update CV");
-    } finally {
-      setIsSaving(false);
-    }
-  }, [cv, cvId, name, education, description, isSaving]);
-
-  if (isLoading) {
+  if (data.data.isLoading) {
     return (
       <Box className={styles.notFound}>
         <CircularProgress />
@@ -164,28 +45,23 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
     );
   }
 
-  if (!cv || error) {
+  if (!data.data.cv || data.data.error) {
     return (
       <Box className={styles.notFound}>
         <Typography>{error || t("notFound")}</Typography>
 
-        <Button onClick={() => router.push(`/${locale}/cvs`)} className={styles.backButton}>
+        <Button onClick={handleBack} className={styles.backButton}>
           {t("backToCvs")}
         </Button>
       </Box>
     );
   }
 
-  const isDirty =
-    name !== savedValues.name ||
-    education !== savedValues.education ||
-    description !== savedValues.description;
-
   const previewCv = {
-    id: cv.id,
-    name: savedValues.name,
-    education: savedValues.education,
-    description: savedValues.description,
+    id: data.data.cv.id,
+    name: form.values.name,
+    education: form.values.education,
+    description: form.values.description,
     employeeEmail,
   };
 
@@ -194,13 +70,13 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
   return (
     <Box className={styles.detailsPage}>
       <Box className={styles.breadcrumbs}>
-        <Button onClick={() => router.push(`/${locale}/cvs`)} className={styles.breadcrumbLink}>
+        <Button onClick={handleBack} className={styles.breadcrumbLink}>
           {t("title")}
         </Button>
 
         <Typography className={styles.breadcrumbSeparator}>&gt;</Typography>
 
-        <Typography className={styles.breadcrumbCurrent}>{name}</Typography>
+        <Typography className={styles.breadcrumbCurrent}>{form.values.name}</Typography>
 
         {activeTabLabel && (
           <>
@@ -211,33 +87,16 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
       </Box>
 
       <Box className={styles.tabs}>
-        <Button
-          className={`${styles.tab} ${activeTab === "details" ? styles.activeTab : ""}`}
-          onClick={() => setActiveTab("details")}
-        >
-          {t("details")}
-        </Button>
-
-        <Button
-          className={`${styles.tab} ${activeTab === "skills" ? styles.activeTab : ""}`}
-          onClick={() => setActiveTab("skills")}
-        >
-          {t("skills")}
-        </Button>
-
-        <Button
-          className={`${styles.tab} ${activeTab === "projects" ? styles.activeTab : ""}`}
-          onClick={() => setActiveTab("projects")}
-        >
-          {t("projects")}
-        </Button>
-
-        <Button
-          className={`${styles.tab} ${activeTab === "preview" ? styles.activeTab : ""}`}
-          onClick={() => setActiveTab("preview")}
-        >
-          {t("preview")}
-        </Button>
+        {(["details", "skills", "projects", "preview"] as const).map((tab) => (
+          <Button
+            key={tab}
+            aria-pressed={tab === activeTab}
+            className={`${styles.tab} ${activeTab === tab ? styles.activeTab : ""}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {t(tab)}
+          </Button>
+        ))}
       </Box>
 
       {activeTab === "details" && (
@@ -246,36 +105,36 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
           className={styles.form}
           onSubmit={(event) => {
             event.preventDefault();
-            void handleUpdate();
+            void save.handleUpdate();
           }}
         >
           <TextField
             label={t("name")}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            value={form.values.name}
+            onChange={(event) => form.setName(event.target.value)}
             fullWidth
             required
-            disabled={isSaving}
+            disabled={save.isSaving}
             className={styles.textField}
           />
 
           <TextField
             label={t("education")}
-            value={education}
-            onChange={(event) => setEducation(event.target.value)}
+            value={form.values.education}
+            onChange={(event) => form.setEducation(event.target.value)}
             fullWidth
-            disabled={isSaving}
+            disabled={save.isSaving}
             className={styles.textField}
           />
 
           <TextField
             label={t("description")}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            value={form.values.description}
+            onChange={(event) => form.setDescription(event.target.value)}
             multiline
             minRows={5}
             fullWidth
-            disabled={isSaving}
+            disabled={save.isSaving}
             className={styles.descriptionField}
             slotProps={{
               input: {
@@ -293,21 +152,31 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
             <Button
               type="submit"
               variant="contained"
-              disabled={!isDirty || !name.trim() || isSaving}
+              disabled={!form.isDirty || !form.values.name.trim() || save.isSaving}
               className={styles.updateButton}
             >
-              {isSaving ? <CircularProgress size={20} color="inherit" /> : t("update")}
+              {save.isSaving ? <CircularProgress size={20} color="inherit" /> : t("update")}
             </Button>
           </Box>
         </Box>
       )}
 
       {activeTab === "skills" && (
-        <CvSkillsSection key={cvId} cvId={cvId} groups={skills} setGroups={setSkills} />
+        <CvSkillsSection
+          key={cvId}
+          cvId={cvId}
+          groups={skills}
+          setGroups={data.handlers.setSkills}
+        />
       )}
 
       {activeTab === "projects" && (
-        <CvProjectsSection key={cvId} cvId={cvId} projects={projects} setProjects={setProjects} />
+        <CvProjectsSection
+          key={cvId}
+          cvId={cvId}
+          projects={data.data.projects}
+          onUpdated={data.handlers.setCv}
+        />
       )}
 
       {activeTab === "preview" && (
@@ -315,8 +184,8 @@ export function CvsDetails({ cvId }: CvsDetailsProps) {
           cv={previewCv}
           employeeName={user?.profile?.full_name || employeeEmail}
           skills={skills}
-          languages={INITIAL_LANGUAGES_MOCK}
-          projects={displayedProjects}
+          languages={data.data.cv.languages}
+          projects={data.data.displayedProjects}
         />
       )}
     </Box>

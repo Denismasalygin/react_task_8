@@ -7,7 +7,7 @@
 .content {
   flex: 1;
   min-width: 0;
-  padding: 32px;
+  padding: var(--spacing-3xl);
 }
 
 @media (max-width: 768px) {
@@ -23,7 +23,20 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 24px 16px calc(24px + var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px));
+    padding: var(--spacing-2xl) var(--spacing-lg)
+      calc(var(--spacing-2xl) + var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px));
     touch-action: pan-y;
+  }
+}
+@media (max-width: 768px) {
+  .content {
+    padding: 0 var(--tablet-inset)
+      calc(var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px) + var(--spacing-lg));
+  }
+  .app:has([data-auth-page]) > aside {
+    display: none;
+  }
+  .content:has([data-auth-page]) {
+    padding: 0;
   }
 }

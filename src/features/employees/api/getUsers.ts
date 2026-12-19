@@ -1,13 +1,6 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { User } from "@/entities/user/model/user.types";
-
-interface GetUsersResponse {
-  users: User[];
-}
-
-interface GetUsersParams {
-  search?: string;
-}
+import type { User } from "@/entities/user/model/user.type";
+import type { GetUsersParams, GetUsersResponse } from "./getUsers.type";
 
 export async function getUsers(params: GetUsersParams = {}): Promise<User[]> {
   const searchParams = new URLSearchParams();

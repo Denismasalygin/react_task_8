@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import type { SwipeStart } from "../SwipeStart.types";
+import type { SwipeStart } from "../SwipeStart.type";
 import { handlePointerDown as onPointerDown } from "../handlers/HandlePointerDown/handlePointerDown";
 import { handlePointerUp as onPointerUp } from "../handlers/HandlePointerUp/handlePointerUp";
 import { handlePointerCancel as onPointerCancel } from "../handlers/handlePointerCancel";

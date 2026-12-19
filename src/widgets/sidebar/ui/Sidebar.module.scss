@@ -1,11 +1,7 @@
-:root {
-  --mobile-sidebar-height: 64px;
-}
-
 .sidebar {
   display: flex;
   flex-direction: column;
-  width: 200px;
+  width: var(--size-200);
   min-height: 100vh;
   transition: width var(--transition-normal);
   font-size: var(--font-size-md);
@@ -15,16 +11,16 @@
 }
 
 .collapsed {
-  width: 60px;
+  width: var(--size-60);
 }
 
 .collapseButton {
-  width: 50px;
-  height: 50px;
+  width: var(--size-50);
+  height: var(--size-50);
   border: none;
   cursor: pointer;
   font-size: var(--font-size-collapse-button);
-  background-color: transparent;
+  background-color: var(--color-transparent);
   color: var(--color-text-muted);
   display: flex;
   align-items: center;
@@ -34,29 +30,29 @@
 .navigation {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--spacing-14);
 }
 
 .bottom {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--spacing-14);
   margin-top: auto;
 }
 
 .profile {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: var(--size-36) minmax(0, 1fr);
   align-items: center;
-  column-gap: 16px;
-  min-height: 56px;
+  column-gap: var(--spacing-lg);
+  min-height: var(--size-56);
   width: 100%;
   min-width: 0;
-  padding: 16px;
+  padding: var(--spacing-lg);
   appearance: none;
   border: none;
   outline: none;
-  background: transparent;
+  background: var(--color-transparent);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -68,28 +64,28 @@
 }
 
 .profile:hover {
-  background: transparent;
+  background: var(--color-transparent);
 }
 
 .profile:focus-visible {
-  outline: 2px solid var(--color-link);
+  outline: var(--border-width-2) solid var(--color-link);
   outline-offset: -2px;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 }
 
 .profileCollapsed {
-  grid-template-columns: 36px minmax(0, 0fr);
+  grid-template-columns: var(--size-36) minmax(0, 0fr);
   column-gap: 0;
-  padding-inline: 12px;
+  padding-inline: var(--spacing-md);
 }
 
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: var(--size-36);
+  height: var(--size-36);
+  border-radius: var(--radius-round);
   background: var(--color-background-accent);
   color: var(--color-accent);
   font-weight: var(--font-weight-semibold);
@@ -123,7 +119,8 @@
     position: fixed;
     bottom: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: var(--shadow-sidebar);
+    align-items: center;
+    padding-inline: var(--spacing-sm);
     background-color: var(--color-background);
   }
 
@@ -133,18 +130,24 @@
 
   .navigation {
     flex-direction: row;
-    flex: 4;
-    gap: 0;
+    flex: 3;
+    min-width: 0;
+    align-items: center;
+    gap: var(--spacing-xs);
   }
 
   .bottom {
     flex-direction: row;
-    flex: 2;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
     gap: 0;
   }
 
   .profile {
     flex: 1;
+    min-width: 0;
+    gap: var(--spacing-sm);
     justify-content: center;
     padding: 0;
     display: flex;
@@ -152,5 +155,58 @@
 
   .profileLabel {
     display: none;
+  }
+}
+
+.options:global(.MuiIconButton-root),
+.profileCollapsed .profileLabel {
+  display: none;
+}
+.preferences {
+  display: grid;
+  padding: var(--spacing-md) var(--spacing-xl);
+  gap: var(--spacing-xs);
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-height: var(--size-44);
+  }
+  button {
+    min-height: var(--size-44);
+    height: auto;
+    justify-content: flex-start;
+    gap: var(--spacing-md);
+  }
+  button span {
+    display: flex;
+  }
+}
+@media (max-width: 768px) {
+  .navigation > div,
+  .bottom > :global(.MuiButton-root) {
+    display: none;
+  }
+  .profile .avatar {
+    background: var(--color-avatar-neutral);
+    color: var(--color-white);
+    width: var(--size-40);
+    height: var(--size-40);
+    flex-shrink: 0;
+  }
+  .options:global(.MuiIconButton-root) {
+    display: inline-flex;
+    color: var(--color-text-secondary);
+  }
+}
+@media (min-width: 601px) and (max-width: 768px) {
+  .sidebar {
+    padding-inline: var(--spacing-lg) var(--spacing-xs);
+    gap: var(--spacing-sm);
+  }
+  .profile .profileLabel {
+    display: block;
+    text-overflow: ellipsis;
+    font-size: var(--font-size-small);
   }
 }

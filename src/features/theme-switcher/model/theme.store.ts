@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
-import type { ThemeState } from "./theme.types";
-import { Theme } from "./theme.types";
+import type { ThemeState } from "./theme.type";
+import { Theme } from "./theme.type";
 import { THEME_STORAGE_KEY } from "./constants";
 import { applyTheme } from "./utils/applyTheme";
 import { saveTheme } from "./utils/saveTheme";

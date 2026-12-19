@@ -1,44 +1,12 @@
+import type {
+  Project,
+  CreateProjectData,
+  UpdateProjectData,
+  ProjectsResponse,
+  ProjectResponse,
+  MessageResponse,
+} from "./projects.api.type";
 import { apiFetch } from "@/shared/lib/api";
-
-export interface Project {
-  id: string;
-  name: string;
-  internal_name: string;
-  domain: string;
-  start_date: string;
-  end_date: string | null;
-  description: string;
-}
-
-export interface CreateProjectData {
-  name: string;
-  internal_name: string;
-  domain: string;
-  start_date: string;
-  end_date?: string | null;
-  description: string;
-}
-
-export interface UpdateProjectData {
-  name?: string;
-  internal_name?: string;
-  domain?: string;
-  start_date?: string;
-  end_date?: string | null;
-  description?: string;
-}
-
-interface ProjectsResponse {
-  projects: Project[];
-}
-
-interface ProjectResponse {
-  project: Project;
-}
-
-interface MessageResponse {
-  message: string;
-}
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const response = await apiFetch(url, options);

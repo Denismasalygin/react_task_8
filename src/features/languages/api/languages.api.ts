@@ -1,23 +1,11 @@
 import { apiFetch } from "@/shared/lib/api";
-
-export interface LanguageCatalogItem {
-  id: string;
-  name: string;
-  native_name: string;
-  iso2: string;
-}
-
-export interface CreateLanguageData {
-  name: string;
-  native_name: string;
-  iso2: string;
-}
-
-export type UpdateLanguageData = Partial<CreateLanguageData>;
-
-interface LanguagesResponse {
-  languages: LanguageCatalogItem[];
-}
+import type {
+  CreateLanguageData,
+  LanguageCatalogItem,
+  LanguageResponse,
+  LanguagesResponse,
+  UpdateLanguageData,
+} from "./languages.api.type";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   const result = await response.json();
@@ -43,7 +31,7 @@ export async function createLanguage(data: CreateLanguageData): Promise<Language
     body: JSON.stringify(data),
   });
 
-  const result = await handleResponse<{ language: LanguageCatalogItem }>(response);
+  const result = await handleResponse<LanguageResponse>(response);
 
   return result.language;
 }
@@ -58,7 +46,7 @@ export async function updateLanguage(
     body: JSON.stringify(data),
   });
 
-  const result = await handleResponse<{ language: LanguageCatalogItem }>(response);
+  const result = await handleResponse<LanguageResponse>(response);
 
   return result.language;
 }

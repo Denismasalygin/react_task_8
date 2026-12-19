@@ -32,7 +32,8 @@
       "profile": "Профиль",
       "skills": "Навыки",
       "languages": "Языки"
-    }
+    },
+    "signOut": "Выйти из аккаунта"
   },
   "Employees": {
     "avatar": "Аватар",
@@ -151,6 +152,11 @@
     "addSkill": "Добавить навык",
     "category": "Группа навыков",
     "categoryName": "Название группы",
+    "skillNameRequired": "Введите название навыка",
+    "typeRequired": "Выберите тип навыка",
+    "categoryRequired": "Выберите категорию",
+    "newTypeNameRequired": "Введите название типа",
+    "newCategoryNameRequired": "Введите название категории",
     "skillName": "Название навыка",
     "deleteCategory": "Удалить группу",
     "deleteSkill": "Удалить навык",
@@ -178,6 +184,10 @@
     }
   },
   "Languages": {
+    "loadError": "Не удалось загрузить языки",
+    "empty": "Список языков пуст",
+    "saveError": "Не удалось добавить язык",
+    "deleteError": "Не удалось удалить выбранные языки",
     "title": "Языки",
     "add": "Добавить язык",
     "update": "Изменить язык",
@@ -244,15 +254,25 @@
     "project": "Проект",
     "dateRequired": "Укажите дату начала",
     "invalidDateError": "Введите корректную дату",
-    "futureDateError": "Дата не может быть в будущем"
+    "futureDateError": "Дата не может быть в будущем",
+    "previewExportPdf": "Экспорт PDF",
+    "previewNotSpecified": "Не указано",
+    "previewLanguageProficiency": "Владение языками",
+    "previewDomains": "Области деятельности",
+    "previewCvTitle": "Название резюме",
+    "previewNoDescription": "Описание отсутствует",
+    "previewProjectRole": "Роль в проекте",
+    "previewPeriod": "Период",
+    "previewProfessionalSkills": "Профессиональные навыки",
+    "previewExperienceYears": "Опыт, лет",
+    "previewLastUsed": "Последнее использование"
   },
   "Projects": {
     "catalogTitle": "Каталог проектов",
-    "addProject": "Добавить проект",
+    "addProject": "Создать проект",
     "editProject": "Редактировать проект",
-    "name": "Название проекта",
-    "internalName": "Внутреннее название",
-    "domain": "Область",
+    "name": "Имя",
+    "domain": "Домен",
     "startDate": "Дата начала",
     "endDate": "Дата окончания",
     "description": "Описание",
@@ -266,11 +286,59 @@
     "deleteProjectMessage": "Вы действительно хотите удалить проект «{name}»?",
     "deleteProjectsMessage": "Вы действительно хотите удалить выбранные проекты ({count})?",
     "cancel": "Отмена",
-    "confirm": "Подтвердить",
+    "confirm": "Создать",
     "update": "Обновить",
     "loadError": "Не удалось загрузить каталог проектов",
     "saveError": "Не удалось сохранить проект",
     "deleteError": "Не удалось удалить выбранные проекты",
-    "invalidEndDate": "Дата окончания не может быть раньше даты начала"
+    "invalidEndDate": "Дата окончания не может быть раньше даты начала",
+    "environment": "Окружение",
+    "skillsError": "Не удалось загрузить навыки",
+    "noSkills": "Нет подходящих навыков",
+    "loadingSkills": "Загрузка…"
+  },
+  "AuthForms": {
+    "authTabs": {
+      "login": "Войти",
+      "signup": "Создать"
+    },
+    "loginTexts": {
+      "title": "С возвращением!",
+      "subtitle": "Рады вас видеть. Войдите, чтобы продолжить.",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "submit": "Войти",
+      "submitting": "Входим...",
+      "forgotPassword": "Забыли пароль?",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль",
+      "errors": {
+        "userNotFound": "Пользователь с таким email не найден",
+        "invalidCredentials": "Неверный email или пароль",
+        "emailAlreadyUsed": "Этот email уже зарегистрирован",
+        "default": "Не удалось войти. Попробуйте позже."
+      }
+    },
+    "signupTexts": {
+      "title": "Зарегистрируйтесь",
+      "subtitle": "Добро пожаловать! Создайте аккаунт, чтобы продолжить.",
+      "email": "Почта",
+      "password": "Пароль",
+      "submit": "Создать аккаунт",
+      "submitting": "Создаём аккаунт...",
+      "bottomLink": "У меня есть аккаунт",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль",
+      "errors": {
+        "emailAlreadyUsed": "Этот email уже используется",
+        "default": "Не удалось зарегистрироваться. Попробуйте позже."
+      }
+    },
+    "validation": {
+      "emailRequired": "Введите email",
+      "invalidEmail": "Введите корректный email",
+      "passwordRequired": "Введите пароль",
+      "shortPassword": "Пароль должен содержать минимум 8 символов"
+    }
   }
 }

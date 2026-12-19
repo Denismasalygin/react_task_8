@@ -32,7 +32,8 @@
       "profile": "Profile",
       "skills": "Skills",
       "languages": "Languages"
-    }
+    },
+    "signOut": "Sign out"
   },
   "Employees": {
     "avatar": "Avatar",
@@ -151,6 +152,11 @@
     "addSkill": "Add skill",
     "category": "Skill group",
     "categoryName": "Group name",
+    "skillNameRequired": "Enter a skill name",
+    "typeRequired": "Select a skill type",
+    "categoryRequired": "Select a category",
+    "newTypeNameRequired": "Enter a type name",
+    "newCategoryNameRequired": "Enter a category name",
     "skillName": "Skill name",
     "deleteCategory": "Delete group",
     "deleteSkill": "Delete skill",
@@ -178,6 +184,10 @@
     }
   },
   "Languages": {
+    "loadError": "Failed to load languages",
+    "empty": "No languages available",
+    "saveError": "Failed to add language",
+    "deleteError": "Failed to delete selected languages",
     "title": "Languages",
     "add": "Add language",
     "update": "Update language",
@@ -244,14 +254,24 @@
     "project": "Project",
     "dateRequired": "Start date is required",
     "invalidDateError": "Enter a valid date",
-    "futureDateError": "Date cannot be in the future"
+    "futureDateError": "Date cannot be in the future",
+    "previewExportPdf": "Export PDF",
+    "previewNotSpecified": "Not specified",
+    "previewLanguageProficiency": "Language proficiency",
+    "previewDomains": "Domains",
+    "previewCvTitle": "CV title",
+    "previewNoDescription": "No description",
+    "previewProjectRole": "Project role",
+    "previewPeriod": "Period",
+    "previewProfessionalSkills": "Professional skills",
+    "previewExperienceYears": "Experience in years",
+    "previewLastUsed": "Last used"
   },
   "Projects": {
     "catalogTitle": "Projects catalog",
-    "addProject": "Add project",
+    "addProject": "Create project",
     "editProject": "Edit project",
-    "name": "Project name",
-    "internalName": "Internal name",
+    "name": "Name",
     "domain": "Domain",
     "startDate": "Start date",
     "endDate": "End date",
@@ -266,11 +286,59 @@
     "deleteProjectMessage": "Are you sure you want to delete project \"{name}\"?",
     "deleteProjectsMessage": "Are you sure you want to delete the selected projects ({count})?",
     "cancel": "Cancel",
-    "confirm": "Confirm",
+    "confirm": "Create",
     "update": "Update",
     "loadError": "Failed to load projects catalog",
     "saveError": "Failed to save project",
     "deleteError": "Failed to delete selected projects",
-    "invalidEndDate": "End date cannot be earlier than start date"
+    "invalidEndDate": "End date cannot be earlier than start date",
+    "environment": "Environment",
+    "skillsError": "Could not load skills",
+    "noSkills": "No matching skills",
+    "loadingSkills": "Loading…"
+  },
+  "AuthForms": {
+    "authTabs": {
+      "login": "Sign in",
+      "signup": "Sign up"
+    },
+    "loginTexts": {
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "title": "Welcome back!",
+      "subtitle": "Sign in to continue.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgotPassword": "Forgot password?",
+      "errors": {
+        "userNotFound": "No account found for this email",
+        "invalidCredentials": "Incorrect email or password",
+        "emailAlreadyUsed": "This email is already registered",
+        "default": "Could not sign in. Please try again later."
+      }
+    },
+    "signupTexts": {
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "title": "Sign up",
+      "subtitle": "Create an account to continue.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "bottomLink": "I already have an account",
+      "errors": {
+        "emailAlreadyUsed": "This email is already in use",
+        "default": "Could not create your account. Please try again later."
+      }
+    },
+    "validation": {
+      "emailRequired": "Enter your email",
+      "invalidEmail": "Enter a valid email address",
+      "passwordRequired": "Enter your password",
+      "shortPassword": "Password must contain at least 8 characters"
+    }
   }
 }

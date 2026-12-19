@@ -7,7 +7,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Sidebar, SwipeNavigation } from "@/widgets/sidebar";
-import type { LocaleLayoutProps } from "./types/LocaleLayoutProps.types";
+import type { LocaleLayoutProps } from "./types/LocaleLayoutProps.type";
 import { getLocaleMetadata } from "./metadata";
 import Providers from "../providers/Providers";
 import ThemeScript from "../providers/ThemeScript";

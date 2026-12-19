@@ -1,13 +1,5 @@
 import { apiFetch } from "@/shared/lib/api";
-
-export interface Position {
-  id: string;
-  name: string;
-}
-
-interface GetPositionsResponse {
-  positions: Position[];
-}
+import type { Position, GetPositionsResponse } from "./getPositions.type";
 
 export async function getPositions(): Promise<Position[]> {
   const response = await apiFetch("/positions");

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { useThemeStore } from "./theme.store";
-import { Theme } from "./theme.types";
+import { Theme } from "./theme.type";
 import { THEME_STORAGE_KEY } from "./constants";
 
 describe("useThemeStore", () => {

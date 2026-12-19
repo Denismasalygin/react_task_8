@@ -42,9 +42,9 @@ export default function HomePage() {
   if (!isAuthChecked || !isAuthenticated) return null;
 
   return (
-    <Container maxWidth="sm" sx={{ py: 8 }}>
-      <Paper elevation={3} sx={{ p: 4 }}>
-        <Stack spacing={3} sx={{ alignItems: "center" }}>
+    <Container maxWidth="sm" sx={{ py: "var(--size-64)" }}>
+      <Paper elevation={3} sx={{ p: "var(--spacing-3xl)" }}>
+        <Stack spacing="var(--spacing-2xl)" sx={{ alignItems: "center" }}>
           <Typography variant="h4">Главная страница</Typography>
 
           <Typography color="text.secondary">Вы авторизованы как:</Typography>
