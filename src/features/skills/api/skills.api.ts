@@ -52,7 +52,7 @@ async function sendRequest<T>(
 }
 
 export async function getSkillCatalog(): Promise<SkillCatalogItem[]> {
-  const { skills } = await request<SkillsResponse>("/skills");
+  const { skills } = await request<SkillsResponse>("/reference/skills");
 
   return skills.map((skill) => ({
     id: skill.id,
@@ -62,12 +62,12 @@ export async function getSkillCatalog(): Promise<SkillCatalogItem[]> {
 }
 
 export async function getSkillCategories(): Promise<BackendCategory[]> {
-  const { categories } = await request<CategoriesResponse>("/skills/categories");
+  const { categories } = await request<CategoriesResponse>("/reference/skills/categories");
   return categories;
 }
 
 export async function createSkillCategory(data: CreateSkillCategoryData): Promise<BackendCategory> {
-  const result = await sendRequest<CategoryResponse>("/skills/categories", "POST", data);
+  const result = await sendRequest<CategoryResponse>("/reference/skills/categories", "POST", data);
 
   return (result as CategoryResponse).category;
 }
@@ -77,7 +77,7 @@ export async function deleteSkillCategory(id: string): Promise<void> {
 }
 
 export async function createSkill(data: CreateSkillData): Promise<BackendSkill> {
-  const result = await sendRequest<SkillResponse>("/skills", "POST", data);
+  const result = await sendRequest<SkillResponse>("/reference/skills", "POST", data);
 
   return (result as SkillResponse).skill;
 }
@@ -87,14 +87,18 @@ export async function deleteSkill(id: string): Promise<void> {
 }
 
 export async function getProfileSkills(userId: string) {
-  const employee = await getUserById(userId);
+  const [employee, catalog] = await Promise.all([getUserById(userId), getSkillCatalog()]);
 
-  return (employee.profile?.skills ?? []).map((skill) => ({
-    id: skill.id,
-    name: skill.name,
-    categoryId: skill.categoryId,
-    mastery: skill.mastery as ProfileSkill["mastery"],
-  }));
+  return (employee.profile?.skills ?? []).map((profileSkill) => {
+    const catalogSkill = catalog.find((skill) => skill.id === profileSkill.skill_id);
+
+    return {
+      id: profileSkill.id,
+      name: catalogSkill?.name ?? "Unknown skill",
+      categoryId: catalogSkill?.categoryId ?? "",
+      mastery: profileSkill.mastery as ProfileSkill["mastery"],
+    };
+  });
 }
 
 export async function addProfileSkill(userId: string, data: AddProfileSkillData): Promise<void> {

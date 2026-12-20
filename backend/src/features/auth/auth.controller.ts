@@ -1,4 +1,3 @@
-import type { PasswordResetResponse } from "./auth.controller.type";
 import type { Request, Response } from "express";
 import { z } from "zod";
 import {
@@ -9,6 +8,7 @@ import {
   requestPasswordReset,
   resetPassword,
 } from "./auth.service";
+import { prisma } from "../../lib/prisma";
 
 const emailSchema = z.string().trim().email();
 
@@ -182,9 +182,29 @@ export const logoutController = async (_req: Request, res: Response) => {
   }
 };
 
+const SUPPORTED_LOCALES = ["ru", "en"] as const;
+
+const getResetPasswordUrl = (token: string, locale: string) => {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+
+  if (!appUrl) {
+    throw new Error("NEXT_PUBLIC_APP_URL is not configured");
+  }
+
+  const normalizedLocale = SUPPORTED_LOCALES.includes(locale as (typeof SUPPORTED_LOCALES)[number])
+    ? locale
+    : "ru";
+
+  const url = new URL(`/${normalizedLocale}/auth/reset-password`, appUrl);
+
+  url.searchParams.set("token", token);
+
+  return url.toString();
+};
+
 export const forgotPasswordController = async (req: Request, res: Response) => {
   try {
-    const { email } = req.body;
+    const { email, locale } = req.body;
 
     const emailValidation = emailSchema.safeParse(email);
 
@@ -195,12 +215,17 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
 
     const token = await requestPasswordReset(emailValidation.data.toLowerCase());
 
-    const response: PasswordResetResponse = {
+    const shouldExposeResetUrl = process.env.ENABLE_PASSWORD_RESET_URL === "true";
+
+    const response: {
+      message: string;
+      resetUrl?: string;
+    } = {
       message: "If an account with this email exists, a password reset link has been generated.",
     };
 
-    if (token && process.env.NODE_ENV !== "production") {
-      response.resetUrl = `http://localhost:3000/auth/reset-password?token=${token}`;
+    if (token && shouldExposeResetUrl) {
+      response.resetUrl = getResetPasswordUrl(token, typeof locale === "string" ? locale : "ru");
     }
 
     res.status(200).json(response);
@@ -241,6 +266,46 @@ export const resetPasswordController = async (req: Request, res: Response) => {
       return;
     }
 
+    console.error(error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const meController = async (req: Request, res: Response) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        profile: {
+          select: {
+            first_name: true,
+            last_name: true,
+            avatar: true,
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      res.status(404).json({ message: "User not found" });
+      return;
+    }
+
+    res.json({
+      user: {
+        ...user,
+        profile: user.profile
+          ? {
+              ...user.profile,
+              full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+            }
+          : null,
+      },
+    });
+  } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }

@@ -14,7 +14,7 @@ async function handleResponse(response: Response): Promise<Cv> {
 }
 
 export async function addCvSkill(cvId: string, data: AddCvSkillData): Promise<Cv> {
-  const response = await apiFetch(`/cvs/${cvId}/skills`, {
+  const response = await apiFetch(`/cvs/skills/${cvId}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -28,7 +28,7 @@ export async function updateCvSkill(
   skillId: string,
   data: UpdateCvSkillData,
 ): Promise<Cv> {
-  const response = await apiFetch(`/cvs/${cvId}/skills/${skillId}`, {
+  const response = await apiFetch(`/cvs/skills/${cvId}/${skillId}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -38,7 +38,7 @@ export async function updateCvSkill(
 }
 
 export async function deleteCvSkill(cvId: string, skillId: string): Promise<Cv> {
-  const response = await apiFetch(`/cvs/${cvId}/skills/${skillId}`, {
+  const response = await apiFetch(`/cvs/skills/${cvId}/${skillId}`, {
     method: "DELETE",
   });
 

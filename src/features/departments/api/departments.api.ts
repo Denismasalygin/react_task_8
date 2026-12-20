@@ -19,14 +19,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 export async function getDepartmentCatalog(): Promise<Department[]> {
-  const response = await apiFetch("/departments");
+  const response = await apiFetch("/reference/departments");
   const result = await handleResponse<DepartmentsResponse>(response);
 
   return result.departments;
 }
 
 export async function createDepartment(data: CreateDepartmentData): Promise<Department> {
-  const response = await apiFetch("/departments", {
+  const response = await apiFetch("/reference/departments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

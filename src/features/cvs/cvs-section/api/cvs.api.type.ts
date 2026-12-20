@@ -9,13 +9,23 @@ export interface Cv {
   languages: CvLanguage[];
   projects: CvProject[];
 }
+
 export interface CvSkill {
   id: string;
-  name: string;
-  categoryId: string;
+  skill_id: string;
   mastery: string | null;
   cv_id: string;
+  skill: {
+    id: string;
+    name: string;
+    category_id: string;
+    category: {
+      id: string;
+      name: string;
+    };
+  };
 }
+
 export interface CvLanguage {
   id: string;
   name: string;

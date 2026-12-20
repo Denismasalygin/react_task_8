@@ -1,0 +1,47 @@
+.actions {
+  gap: 20px;
+  padding: 20px 0 0;
+}
+
+.cancelButton,
+.submitButton {
+  border-radius: 50px;
+  padding: 10px 60px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cancelButton {
+  color: var(--color-form-button);
+  border: 1px solid var(--color-form-button);
+
+  &:hover {
+    border: 1px solid var(--color-form-button-cancel-hover);
+  }
+}
+
+.submitButton {
+  color: var(--color-on-action);
+  background-color: var(--color-form-button);
+
+  &:hover {
+    background-color: var(--color-form-button-hover);
+  }
+
+  &:active {
+    background-color: var(--color-form-button-active);
+  }
+}
+
+@media (max-width: 600px) {
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .cancelButton,
+  .submitButton {
+    padding: 10px 32px;
+  }
+}

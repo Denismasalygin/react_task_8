@@ -5,13 +5,11 @@ export interface CvResponse {
 }
 
 export interface AddCvSkillData {
-  name: string;
-  categoryId: string;
+  skillId: string;
   mastery: string;
 }
 
 export interface UpdateCvSkillData {
-  name?: string;
-  categoryId?: string;
+  skillId?: string;
   mastery?: string | null;
 }

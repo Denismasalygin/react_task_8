@@ -1,9 +1,22 @@
 import { projectsWithEnvironment } from "../projects/environment";
-import type { UpdateCvData, CreateCvData } from "./cvs.service.type";
-import type { GetCvsParams } from "./cvs.service.type";
+import type { UpdateCvData, CreateCvData, GetCvsParams } from "./cvs.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const allowedCvSortFields = ["name", "created_at"] as const;
+
+const cvInclude = {
+  skills: {
+    include: {
+      skill: {
+        include: {
+          category: true,
+        },
+      },
+    },
+  },
+  languages: true,
+  projects: projectsWithEnvironment,
+};
 
 export const getCvs = async (userId: string, params: GetCvsParams) => {
   const { search, sortBy = "created_at", order = "desc" } = params;
@@ -18,11 +31,7 @@ export const getCvs = async (userId: string, params: GetCvsParams) => {
     orderBy: {
       [sortBy]: order,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 
@@ -32,11 +41,7 @@ export const getCvById = async (userId: string, cvId: string) => {
       id: cvId,
       user_id: userId,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 
@@ -48,11 +53,7 @@ export const createCv = async (userId: string, data: CreateCvData) => {
       description: data.description,
       user_id: userId,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 
@@ -72,11 +73,7 @@ export const updateCv = async (userId: string, cvId: string, data: UpdateCvData)
   return prisma.cv.update({
     where: { id: cvId },
     data,
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 

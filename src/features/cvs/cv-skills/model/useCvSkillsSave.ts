@@ -26,11 +26,12 @@ export function useCvSkillsSave({
       if (form.modalMode === "add") {
         const catalogSkill = data.skillCatalog.find((skill) => skill.name === form.selectedSkillId);
 
-        if (!catalogSkill) return;
+        if (!catalogSkill) {
+          throw new Error("Selected skill not found");
+        }
 
         updatedCv = await addCvSkill(cvId, {
-          name: catalogSkill.name,
-          categoryId: catalogSkill.categoryId,
+          skillId: catalogSkill.id,
           mastery: form.selectedMastery,
         });
       } else if (form.modalMode === "update" && form.editingSkillId) {

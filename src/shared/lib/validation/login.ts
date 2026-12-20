@@ -1,7 +1,10 @@
 import { z } from "zod";
 
-export const loginSchema = z.object({
-  email: z.string().min(1, "emailRequired").email("invalidEmail"),
+import type { LoginValidationMessages } from "./login.types";
 
-  password: z.string().min(1, "passwordRequired"),
-});
+export const createLoginSchema = (messages: LoginValidationMessages) =>
+  z.object({
+    email: z.string().min(1, messages.emailRequired).email(messages.emailInvalid),
+
+    password: z.string().min(1, messages.passwordRequired),
+  });

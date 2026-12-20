@@ -28,16 +28,15 @@ const getTargetUserId = (req: Request): string | null => {
 
 export const addProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const { name, proficiency } = req.body;
+    const { languageId, proficiency } = req.body;
     const targetUserId = getTargetUserId(req);
-
     if (!targetUserId) {
       res.status(403).json({ message: "Forbidden" });
       return;
     }
 
-    if (typeof name !== "string" || !name.trim()) {
-      res.status(400).json({ message: "Language name is required" });
+    if (typeof languageId !== "string" || !languageId.trim()) {
+      res.status(400).json({ message: "Language is required" });
       return;
     }
 
@@ -47,7 +46,7 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
     }
 
     const profile = await addProfileLanguage(targetUserId, {
-      name: name.trim(),
+      languageId: languageId.trim(),
       proficiency,
     });
 
@@ -58,6 +57,11 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
       return;
     }
 
+    if (error instanceof Error && error.message === "LANGUAGE_NOT_FOUND") {
+      res.status(404).json({ message: "Language not found" });
+      return;
+    }
+
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }
@@ -65,25 +69,23 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
 
 export const updateProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const { name, proficiency } = req.body;
-    const languageId = Array.isArray(req.params.languageId)
-      ? req.params.languageId[0]
-      : req.params.languageId;
-
+    const { languageId, proficiency } = req.body;
     const targetUserId = getTargetUserId(req);
-
     if (!targetUserId) {
       res.status(403).json({ message: "Forbidden" });
       return;
     }
+    const profileLanguageId = Array.isArray(req.params.languageId)
+      ? req.params.languageId[0]
+      : req.params.languageId;
 
-    if (name === undefined && proficiency === undefined) {
+    if (languageId === undefined && proficiency === undefined) {
       res.status(400).json({ message: "No fields to update" });
       return;
     }
 
-    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
-      res.status(400).json({ message: "Invalid language name" });
+    if (languageId !== undefined && (typeof languageId !== "string" || !languageId.trim())) {
+      res.status(400).json({ message: "Invalid language" });
       return;
     }
 
@@ -92,8 +94,8 @@ export const updateProfileLanguageController = async (req: Request, res: Respons
       return;
     }
 
-    const profile = await updateProfileLanguage(targetUserId, languageId, {
-      ...(name !== undefined && { name: name.trim() }),
+    const profile = await updateProfileLanguage(targetUserId, profileLanguageId, {
+      ...(languageId !== undefined && { languageId: languageId.trim() }),
       ...(proficiency !== undefined && { proficiency }),
     });
 
@@ -116,18 +118,16 @@ export const updateProfileLanguageController = async (req: Request, res: Respons
 
 export const deleteProfileLanguageController = async (req: Request, res: Response) => {
   try {
-    const languageId = Array.isArray(req.params.languageId)
+    const profileLanguageId = Array.isArray(req.params.languageId)
       ? req.params.languageId[0]
       : req.params.languageId;
 
     const targetUserId = getTargetUserId(req);
-
     if (!targetUserId) {
       res.status(403).json({ message: "Forbidden" });
       return;
     }
-
-    const profile = await deleteProfileLanguage(targetUserId, languageId);
+    const profile = await deleteProfileLanguage(targetUserId, profileLanguageId);
 
     res.status(200).json({ profile });
   } catch (error) {

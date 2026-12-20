@@ -1,0 +1,26 @@
+.dialogPaper {
+  background-color: var(--color-background);
+  background-image: none;
+  color: var(--color-text-primary);
+}
+
+.dialogWrapper {
+  padding: 20px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+
+  :global(.MuiDialogTitle-root) {
+    padding: 0 0 20px;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  :global(.MuiDialogContent-root) {
+    padding: 0;
+    color: inherit;
+  }
+
+  :global(.MuiDialogActions-root) {
+    padding: 20px 0 0;
+  }
+}

@@ -20,6 +20,7 @@ import { getLanguageTranslationKey } from "../model/languages.utils";
 import styles from "./languagesSection.module.css";
 
 import type { LanguageDialogProps } from "./LanguageDialog.type";
+
 export function LanguageDialog({ form, save }: LanguageDialogProps) {
   const t = useTranslations("Languages");
   const { modalMode, languageName, selectedProficiency } = form.state;
@@ -33,7 +34,11 @@ export function LanguageDialog({ form, save }: LanguageDialogProps) {
 
   const canConfirm =
     modalMode === "add"
-      ? Boolean(languageName && selectedProficiency && availableLanguages.includes(languageName))
+      ? Boolean(
+          languageName &&
+          selectedProficiency &&
+          availableLanguages.some((language) => language.name === languageName),
+        )
       : Boolean(isUpdateChanged);
 
   return (
@@ -61,12 +66,12 @@ export function LanguageDialog({ form, save }: LanguageDialogProps) {
               onChange={(event) => form.handlers.setLanguageName(event.target.value)}
             >
               {modalMode === "add" ? (
-                availableLanguages.map((name) => {
-                  const translationKey = getLanguageTranslationKey(name);
+                availableLanguages.map((language) => {
+                  const translationKey = getLanguageTranslationKey(language.name);
 
                   return (
-                    <MenuItem key={name} value={name}>
-                      {translationKey ? t(translationKey) : name}
+                    <MenuItem key={language.id} value={language.name}>
+                      {translationKey ? t(translationKey) : language.name}
                     </MenuItem>
                   );
                 })

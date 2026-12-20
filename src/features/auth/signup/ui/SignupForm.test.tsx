@@ -1,13 +1,16 @@
 import { NextIntlClientProvider } from "next-intl";
-import messages from "../../../../../messages/ru.json";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import messages from "../../../../../messages/ru.json";
 import { useRouter } from "@/i18n/navigation";
 import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
+
+import type { AuthState } from "@/features/auth/model/auth.store.type";
+import type { User } from "@/entities/user/model/user.type";
 
 import { SignupForm } from "./SignupForm";
 
@@ -27,34 +30,43 @@ vi.mock("@/features/auth/model/auth.store", () => ({
 const mockReplace = vi.fn();
 const mockSetUser = vi.fn();
 
-const mockUser = {
+const mockUser: User = {
   id: "1",
   email: "test@example.com",
 };
 
+const mockAuthState: AuthState = {
+  user: null,
+  isAuthenticated: false,
+  isAuthChecked: false,
+  setUser: mockSetUser,
+  logout: vi.fn(),
+  setAuthChecked: vi.fn(),
+};
+
+const renderSignupForm = () =>
+  render(
+    <NextIntlClientProvider locale="ru" messages={messages}>
+      <SignupForm />
+    </NextIntlClientProvider>,
+  );
+
 beforeEach(() => {
   vi.clearAllMocks();
 
-  (useRouter as unknown as Mock).mockReturnValue({
-    replace: mockReplace,
-  });
+  vi.mocked(signup).mockReset();
 
-  (useAuthStore as unknown as Mock).mockImplementation((selector) =>
-    selector({
-      setUser: mockSetUser,
-      isAuthenticated: false,
-      isAuthChecked: false,
-    }),
-  );
+  vi.mocked(useRouter).mockReturnValue({
+    replace: mockReplace,
+  } as unknown as ReturnType<typeof useRouter>);
+
+  vi.mocked(useAuthStore).mockImplementation(((selector: (state: AuthState) => unknown) =>
+    selector(mockAuthState)) as typeof useAuthStore);
 });
 
 describe("SignupForm", () => {
   it("renders email, password and submit button", () => {
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     expect(screen.getByLabelText("Почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
@@ -64,11 +76,7 @@ describe("SignupForm", () => {
   it("shows validation errors when submitting empty fields", async () => {
     const user = userEvent.setup();
 
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
@@ -81,11 +89,7 @@ describe("SignupForm", () => {
   it("rejects password shorter than 8 characters", async () => {
     const user = userEvent.setup();
 
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "1234567");
@@ -102,11 +106,7 @@ describe("SignupForm", () => {
   it("shows and hides the password", async () => {
     const user = userEvent.setup();
 
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     const passwordInput = screen.getByLabelText("Пароль");
 
@@ -124,15 +124,11 @@ describe("SignupForm", () => {
   it("registers successfully and redirects to home page", async () => {
     const user = userEvent.setup();
 
-    (signup as unknown as Mock).mockResolvedValue({
+    vi.mocked(signup).mockResolvedValue({
       user: mockUser,
-    });
+    } as Awaited<ReturnType<typeof signup>>);
 
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
@@ -153,13 +149,9 @@ describe("SignupForm", () => {
   it("shows error when email is already used", async () => {
     const user = userEvent.setup();
 
-    (signup as unknown as Mock).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
+    vi.mocked(signup).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
 
-    render(
-      <NextIntlClientProvider locale="ru" messages={messages}>
-        <SignupForm />
-      </NextIntlClientProvider>,
-    );
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");

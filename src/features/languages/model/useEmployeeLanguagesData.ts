@@ -3,21 +3,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getUserById } from "@/features/employees/api/getUserById";
 import { getLanguageCatalog } from "../api/languages.api";
 
+import type { LanguageCatalogItem } from "../api/languages.api.type";
 import type { ProfileLanguage, Proficiency } from "./languages.type";
 
 export function useEmployeeLanguagesData(userId: string) {
   const [languages, setLanguages] = useState<ProfileLanguage[]>([]);
-  const [languageCatalog, setLanguageCatalog] = useState<string[]>([]);
+  const [languageCatalog, setLanguageCatalog] = useState<LanguageCatalogItem[]>([]);
 
   const isMounted = useRef(false);
 
   const loadLanguages = useCallback(async () => {
     const [employee, catalog] = await Promise.all([getUserById(userId), getLanguageCatalog()]);
 
+    const catalogById = new Map(catalog.map((language) => [language.id, language.name]));
+
     const employeeLanguages: ProfileLanguage[] = (employee.profile?.languages ?? []).map(
       (language) => ({
         id: language.id,
-        name: language.name,
+        name: catalogById.get(language.language_id) ?? "Unknown language",
         proficiency: language.proficiency as Proficiency,
       }),
     );
@@ -25,7 +28,7 @@ export function useEmployeeLanguagesData(userId: string) {
     if (!isMounted.current) return;
 
     setLanguages(employeeLanguages);
-    setLanguageCatalog(catalog.map((language) => language.name));
+    setLanguageCatalog(catalog);
   }, [userId]);
 
   useEffect(() => {

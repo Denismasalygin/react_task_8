@@ -1,8 +1,8 @@
 "use client";
 
 import { TableSortLabel } from "@mui/material";
-import { SortOrder } from "@/features/employees/model/SortOrder.type";
-import type { EmployeeSortLabelProps } from "../../model/EmployeeSortLabelProps.type";
+import { SortOrder } from "@/features/employees/model/SortOrder.enum";
+import type { EmployeeSortLabelProps } from "../../model/EmployeeSortLabelProps.types";
 
 export default function EmployeeSortLabel({
   label,

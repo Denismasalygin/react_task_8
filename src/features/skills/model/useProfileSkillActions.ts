@@ -13,24 +13,29 @@ export function useProfileSkillActions(
   const t = useTranslations("Skills");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setSubmitting] = useState(false);
+
   const enabled = isEditable && !data.isLoading && !isSubmitting;
+
   async function execute(save: () => Promise<void>) {
     if (!enabled) return false;
+
     setSubmitting(true);
     setError(null);
+
     try {
       await save();
       data.reload();
       return true;
-    } catch {
-      setError(t("saveError"));
-      data.reload();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : t("saveError"));
       return false;
     } finally {
       setSubmitting(false);
     }
   }
+
   const removal = useProfileSkillRemoval(userId, enabled, execute);
+
   const form = useSkillsForm({
     groups: data.groups,
     isRemoving: removal.isRemoving,
@@ -39,17 +44,29 @@ export function useProfileSkillActions(
     isEditable,
     setError,
   });
+
   async function onConfirm() {
     const { selectedMastery: mastery, selectedSkillId, editingSkill, modalMode } = form;
+
     if (!form.canConfirm || !mastery) return;
+
     const item = data.catalog.find((skill) => skill.name === selectedSkillId);
+
     if (modalMode === "add" && !item) return;
+
     const saved = await execute(async () => {
-      if (modalMode === "add" && item)
-        await addProfileSkill(userId, { name: item.name, categoryId: item.categoryId, mastery });
-      else if (editingSkill) await updateProfileSkill(userId, editingSkill.id, { mastery });
+      if (modalMode === "add" && item) {
+        await addProfileSkill(userId, {
+          skillId: item.id,
+          mastery,
+        });
+      } else if (editingSkill) {
+        await updateProfileSkill(userId, editingSkill.id, { mastery });
+      }
     });
+
     if (saved) form.handlers.resetAfterSave();
   }
+
   return { form, removal, onConfirm, isSubmitting, error };
 }

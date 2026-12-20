@@ -18,14 +18,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 export async function getLanguageCatalog(): Promise<LanguageCatalogItem[]> {
-  const response = await apiFetch("/languages");
+  const response = await apiFetch("/reference/languages");
   const result = await handleResponse<LanguagesResponse>(response);
 
   return result.languages;
 }
 
 export async function createLanguage(data: CreateLanguageData): Promise<LanguageCatalogItem> {
-  const response = await apiFetch("/languages", {
+  const response = await apiFetch("/reference/languages", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

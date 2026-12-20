@@ -1,15 +1,20 @@
 import { useCallback, useMemo, useState } from "react";
 
+import type { LanguageCatalogItem } from "../api/languages.api.type";
 import type { ModalMode, ProfileLanguage, Proficiency } from "./languages.type";
 
-export function useEmployeeLanguageForm(languages: ProfileLanguage[], languageCatalog: string[]) {
+export function useEmployeeLanguageForm(
+  languages: ProfileLanguage[],
+  languageCatalog: LanguageCatalogItem[],
+) {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [languageName, setLanguageName] = useState("");
   const [selectedProficiency, setSelectedProficiency] = useState<Proficiency | "">("");
   const [editingLanguageId, setEditingLanguageId] = useState<string | null>(null);
 
   const availableLanguages = useMemo(
-    () => languageCatalog.filter((name) => !languages.some((language) => language.name === name)),
+    () =>
+      languageCatalog.filter((item) => !languages.some((language) => language.name === item.name)),
     [languageCatalog, languages],
   );
 

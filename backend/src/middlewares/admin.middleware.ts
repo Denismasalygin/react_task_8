@@ -1,15 +1,19 @@
 import type { Request, Response, NextFunction } from "express";
+
 import { prisma } from "../lib/prisma";
+import { USER_ROLE } from "../constants/user-roles";
 
 export const adminMiddleware = async (req: Request, res: Response, next: NextFunction) => {
-  if (!req.userId) {
-    res.status(401).json({ message: "Authentication required" });
+  const userId = req.userId;
+
+  if (!userId) {
+    res.status(401).json({ message: "Unauthorized" });
     return;
   }
 
   try {
     const user = await prisma.user.findUnique({
-      where: { id: req.userId },
+      where: { id: userId },
       select: { role: true },
     });
 
@@ -18,14 +22,17 @@ export const adminMiddleware = async (req: Request, res: Response, next: NextFun
       return;
     }
 
-    if (user.role !== "Admin") {
+    if (user.role !== USER_ROLE.Admin) {
       res.status(403).json({ message: "Admin access required" });
       return;
     }
 
     next();
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
+    console.error("Admin middleware error:", error);
+
+    res.status(500).json({
+      message: "Internal server error",
+    });
   }
 };

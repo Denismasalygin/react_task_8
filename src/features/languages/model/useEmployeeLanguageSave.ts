@@ -19,15 +19,17 @@ export function useEmployeeLanguageSave({
       setIsSaving(true);
 
       if (form.modalMode === "add") {
-        if (!form.languageName || !form.availableLanguages.includes(form.languageName)) {
-          return;
-        }
+        const selectedLanguage = form.availableLanguages.find(
+          (language) => language.name === form.languageName,
+        );
+
+        if (!selectedLanguage) return;
 
         const response = await apiFetch("/profile/languages", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            name: form.languageName,
+            languageId: selectedLanguage.id,
             proficiency: form.selectedProficiency,
             userId,
           }),

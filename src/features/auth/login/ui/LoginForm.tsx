@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Link } from "@/i18n/navigation";
-import { useRouter } from "@/i18n/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
+import { Link, useRouter } from "@/i18n/navigation";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { login } from "@/features/auth/api/login.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useAuthTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
-import { loginSchema } from "@/shared/lib/validation/login";
+import { createLoginSchema } from "@/shared/lib/validation/login";
+
 import type { LoginFormValues } from "../model/login.type";
+
 import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
@@ -24,6 +25,16 @@ export function LoginForm() {
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
   const [serverError, setServerError] = useState("");
+
+  const loginSchema = useMemo(
+    () =>
+      createLoginSchema({
+        emailRequired: t("validation.emailRequired"),
+        emailInvalid: t("validation.invalidEmail"),
+        passwordRequired: t("validation.passwordRequired"),
+      }),
+    [t],
+  );
 
   useEffect(() => {
     if (isAuthChecked && isAuthenticated) {
@@ -82,12 +93,12 @@ export function LoginForm() {
         email: {
           register: register("email"),
           label: t("loginTexts.email"),
-          error: errors.email?.message ? t("validation." + errors.email.message) : undefined,
+          error: errors.email?.message,
         },
         password: {
           register: register("password"),
           label: t("loginTexts.password"),
-          error: errors.password?.message ? t("validation." + errors.password.message) : undefined,
+          error: errors.password?.message,
         },
       }}
       texts={{

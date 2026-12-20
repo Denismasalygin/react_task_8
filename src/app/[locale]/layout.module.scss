@@ -27,15 +27,11 @@
       calc(var(--spacing-2xl) + var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px));
     touch-action: pan-y;
   }
-}
-@media (max-width: 768px) {
-  .content {
-    padding: 0 var(--tablet-inset)
-      calc(var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px) + var(--spacing-lg));
-  }
+
   .app:has([data-auth-page]) > aside {
     display: none;
   }
+
   .content:has([data-auth-page]) {
     padding: 0;
   }

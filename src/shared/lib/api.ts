@@ -10,13 +10,13 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}): Pro
 
   const response = await request();
 
-  if (response.status !== 401 || endpoint === "/auth/refresh") {
+  if (response.status !== 401 || endpoint === "/auth/refresh" || options.signal?.aborted) {
     return response;
   }
 
   const refreshed = await refreshAccessToken();
 
-  if (!refreshed) {
+  if (!refreshed || options.signal?.aborted) {
     return response;
   }
 

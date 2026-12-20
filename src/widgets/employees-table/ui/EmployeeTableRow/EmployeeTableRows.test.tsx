@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Table, TableBody } from "@mui/material";
 import { describe, expect, it, vi } from "vitest";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import type { User } from "@/entities/user/model/user.type";
-import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.type";
+import type { Employee } from "@/features/employees/model/types/employee.types";
+import type { EmployeeTableRowsProps } from "../../model/EmployeeTableRowsProps.types";
 import EmployeeTableRows from "./EmployeeTableRows";
 
 vi.mock("next-intl", () => ({
@@ -17,12 +17,12 @@ vi.mock("next-intl", () => ({
   },
 }));
 
-const mockEmployees: User[] = [
+const mockEmployees: Employee[] = [
   {
     id: "employee-1",
     email: "anna@example.com",
     role: "Employee",
-    createdAt: "2026-01-01T00:00:00.000Z",
+    created_at: "2026-01-01T00:00:00.000Z",
     department: {
       id: "department-1",
       name: "Разработка",
@@ -42,7 +42,7 @@ const mockEmployees: User[] = [
     id: "employee-2",
     email: "ivan@example.com",
     role: "Employee",
-    createdAt: "2026-01-01T00:00:00.000Z",
+    created_at: "2026-01-01T00:00:00.000Z",
     department: {
       id: "department-2",
       name: "Дизайн",
@@ -146,9 +146,9 @@ describe("EmployeeTableRows", () => {
 
   it("передаёт правильного сотрудника при открытии меню действий", () => {
     let receivedCurrentTarget: HTMLElement | null = null;
-    let receivedEmployee: User | null = null;
+    let receivedEmployee: Employee | null = null;
 
-    const onOpenMenu = vi.fn((event: ReactMouseEvent<HTMLElement>, employee: User) => {
+    const onOpenMenu = vi.fn((event: ReactMouseEvent<HTMLElement>, employee: Employee) => {
       receivedCurrentTarget = event.currentTarget;
       receivedEmployee = employee;
     });

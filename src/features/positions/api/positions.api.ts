@@ -15,14 +15,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 export async function getPositionCatalog(): Promise<Position[]> {
-  const response = await apiFetch("/positions");
+  const response = await apiFetch("/reference/positions");
   const result = await handleResponse<PositionsResponse>(response);
 
   return result.positions;
 }
 
 export async function createPosition(data: CreatePositionData): Promise<Position> {
-  const response = await apiFetch("/positions", {
+  const response = await apiFetch("/reference/positions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

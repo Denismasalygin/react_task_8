@@ -81,7 +81,14 @@ export const createCvController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await createCv(req.userId!, {
+    console.log("CV CONTROLLER USER ID:", req.userId);
+
+    if (!req.userId) {
+      res.status(401).json({ message: "User is not authenticated" });
+      return;
+    }
+
+    const cv = await createCv(req.userId, {
       name: name.trim(),
       education,
       description,

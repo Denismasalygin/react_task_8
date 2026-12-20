@@ -68,7 +68,51 @@
     "createRequiredFields": "Please fill in all required fields",
     "createOptionsError": "Failed to load departments and positions",
     "createError": "Failed to create user",
-    "createUser": "CREATE USER"
+    "createUser": "CREATE USER",
+    "addEmployee": "ADD EMPLOYEE",
+    "editProfile": "Edit profile",
+    "rowsPerPage": "Rows per page",
+    "close": "Close",
+    "createForm": {
+      "email": "Email address",
+      "password": "Password",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "department": "Department",
+      "noDepartment": "No department",
+      "position": "Position",
+      "noPosition": "No position",
+      "role": "Role",
+      "employeeRole": "Employee",
+      "adminRole": "Administrator",
+      "optionsLoadError": "Failed to load departments and positions.",
+      "createError": "Failed to create employee. Check the details and try again.",
+      "cancel": "Cancel",
+      "create": "Create",
+      "creating": "Creating...",
+      "validation": {
+        "emailRequired": "Enter your email",
+        "emailInvalid": "Enter a valid email address",
+        "passwordMinLength": "Password must contain at least 8 characters",
+        "firstNameRequired": "Enter your first name",
+        "lastNameRequired": "Enter your last name"
+      }
+    },
+    "editForm": {
+      "update": "Save",
+      "updating": "Saving...",
+      "updateError": "Failed to update employee details. Please try again."
+    },
+    "deleteForm": {
+      "confirmation": "Are you sure you want to delete employee {name}?",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "deleteError": "Failed to delete employee. Please try again."
+    },
+    "errors": {
+      "employeeNotSelected": "Action failed: no employee selected."
+    }
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -339,6 +383,86 @@
       "invalidEmail": "Enter a valid email address",
       "passwordRequired": "Enter your password",
       "shortPassword": "Password must contain at least 8 characters"
+    }
+  },
+  "Login": {
+    "title": "Sign in",
+    "subtitle": "Sign in to your account",
+    "email": "Email address",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Enter your password",
+      "invalidCredentials": "Incorrect email address or password",
+      "userNotFound": "User not found",
+      "emailAlreadyUsed": "This email address is already in use",
+      "serverError": "Something went wrong. Please try again later.",
+      "default": "Something went wrong. Please try again later."
+    }
+  },
+  "Auth": {
+    "loginTab": "Sign in",
+    "signupTab": "Create an account"
+  },
+  "Signup": {
+    "title": "Create an account",
+    "subtitle": "Sign up to continue",
+    "bottomLink": "Already have an account?",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Enter your password",
+      "passwordMinLength": "Password must contain at least 8 characters",
+      "emailAlreadyUsed": "This email address is already in use",
+      "default": "Something went wrong. Please try again later."
+    }
+  },
+  "ForgotPassword": {
+    "title": "Password recovery",
+    "subtitle": "Enter the email address associated with your account",
+    "description": "Enter the email address you used to register.",
+    "email": "Email address",
+    "submit": "Reset password",
+    "submitting": "Sending...",
+    "resetLink": "Go to password reset",
+    "backToLogin": "Back to sign in",
+    "requestSuccess": "If an account with this email address exists, a password reset link has been generated.",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a valid email address",
+      "default": "Failed to send the request. Please try again later."
+    }
+  },
+  "ResetPassword": {
+    "title": "New password",
+    "subtitle": "Choose a new password for your account",
+    "loading": "Loading...",
+    "password": "New password",
+    "confirmPassword": "Confirm password",
+    "submit": "Change password",
+    "submitting": "Saving...",
+    "success": "Your password has been changed. Redirecting to sign in...",
+    "backToLogin": "Back to sign in",
+    "errors": {
+      "passwordMinLength": "Password must contain at least 8 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "invalidToken": "The password reset link is invalid or missing",
+      "default": "Failed to change the password. Please try again later."
     }
   }
 }

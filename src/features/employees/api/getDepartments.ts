@@ -1,14 +1,15 @@
 import { apiFetch } from "@/shared/lib/api";
-import type { Department, GetDepartmentsResponse } from "./getDepartments.type";
+import type { EmployeeRelation } from "../model/types/EmployeeRelation.types";
+import type { GetDepartmentsResponse } from "../model/types/GetDepartmentsResponse.types";
 
-export async function getDepartments(): Promise<Department[]> {
-  const response = await apiFetch("/departments");
+export async function getDepartments(signal?: AbortSignal): Promise<EmployeeRelation[]> {
+  const response = await apiFetch("/reference/departments", { signal });
 
   if (!response.ok) {
     throw new Error("Failed to fetch departments");
   }
 
-  const data: GetDepartmentsResponse = await response.json();
+  const result: GetDepartmentsResponse = await response.json();
 
-  return data.departments;
+  return result.departments;
 }

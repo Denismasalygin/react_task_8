@@ -1,65 +1,68 @@
 "use client";
 
 import { useState } from "react";
+import type { MouseEvent } from "react";
+import { useTranslations } from "next-intl";
 import {
+  Alert,
   Box,
-  Button,
   CircularProgress,
-  Menu,
-  MenuItem,
   Paper,
   Table,
   TableBody,
   TableContainer,
-  TableCell,
-  TableRow,
+  TablePagination,
 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-
-import { useTranslations } from "next-intl";
-
 import { useAuthStore } from "@/features/auth/model/auth.store";
-
-import type { User } from "@/entities/user/model/user.type";
-import { useRouter } from "@/i18n/navigation";
-
-import { EmployeeDeleteDialog } from "./EmployeeDeleteDialog";
-import { useEmployeeDeletion } from "../../hooks/useEmployeeDeletion";
-import { useEmployeeSearch } from "../../hooks/useEmployeeSearch";
-import { useEmployeesData } from "../../hooks/useEmployeesData";
+import { EmployeeRole } from "@/features/employees/model/employee-role.enum";
+import type { Employee } from "@/features/employees/model/types/employee.types";
 import { useEmployeesTable } from "../../hooks/useEmployeesTable";
+import { isEmployeeSortField } from "../../utils/isEmployeeSortField";
+import type { EmployeesTableProps } from "../../model/EmployeesTableProps.types";
 import EmployeeSearch from "../EmployeeSearch/EmployeeSearch";
-import EmployeeTableHead from "../EmployeeTableHead/EmployeeTableHead";
+import EmployeeAddButton from "../EmployeeAddButton/EmployeeAddButton";
+import EmployeeLoadError from "../EmployeeLoadError/EmployeeLoadError";
+import EmployeePlaceholderRows from "../EmployeePlaceholderRows/EmployeePlaceholderRows";
 import EmployeeTableRows from "../EmployeeTableRow/EmployeeTableRows";
-import EmployeeEditDialog from "../EmployeeEditDialog/EmployeeEditDialog";
-import CreateEmployeeDialog from "../CreateEmployeeDialog/CreateEmployeeDialog";
+import styles from "./EmployeesTable.module.scss";
+import EmployeeTableHead from "../EmployeeTableHead/EmployeeTableHead";
+import EmployeeActionsMenu from "../EmployeeActionsMenu/EmployeeActionsMenu";
+import EmployeeTableStatusRow from "../EmployeeTableStatusRow/EmployeeTableStatusRow";
+import { EMPLOYEE_ROWS_PER_PAGE_OPTIONS } from "../../model/constants";
 
-import styles from "../EmployeeTableRow/EmployeeTableRow.module.scss";
-import buttonStyles from "./EmployeesTable.module.scss";
-
-export default function EmployeesTable() {
+export default function EmployeesTable({
+  onAddEmployee,
+  onEditEmployee,
+  onDeleteEmployee,
+  onViewEmployee,
+  refreshKey,
+}: EmployeesTableProps) {
   const t = useTranslations("Employees");
-
   const user = useAuthStore((state) => state.user);
-  const isAdmin = user?.role === "Admin";
-  const router = useRouter();
+  const isAdmin = user?.role === EmployeeRole.Admin;
+
+  const {
+    employees,
+    pagination,
+    searchInput,
+    handleSearchChange,
+    sortBy,
+    order,
+    handleSort,
+    page,
+    rowsPerPage,
+    handlePageChange,
+    handleRowsPerPageChange,
+    loading,
+    error,
+    handleRetry,
+  } = useEmployeesTable(refreshKey);
 
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
-  const [selectedEmployee, setSelectedEmployee] = useState<User | null>(null);
+  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+  const [actionError, setActionError] = useState("");
 
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
-  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
-
-  const { search, searchInput, handleSearchInputChange: handleSearchChange } = useEmployeeSearch();
-  const { employees: rows, loading, error, handleRetry } = useEmployeesData({ search });
-  const { employees, sortBy, order, handleSortClick } = useEmployeesTable(rows);
-  const { isDeleteDialogOpen, isDeleting, deleteError, select, handleDeleteEmployee } =
-    useEmployeeDeletion(handleRetry);
-  const handleViewEmployee = (employee: User) => {
-    router.push(`/users/${employee.id}/profile`);
-  };
-
-  const handleOpenMenu = (event: React.MouseEvent<HTMLElement>, employee: User) => {
+  const handleOpenMenu = (event: MouseEvent<HTMLElement>, employee: Employee) => {
     setMenuAnchor(event.currentTarget);
     setSelectedEmployee(employee);
   };
@@ -68,128 +71,113 @@ export default function EmployeesTable() {
     setMenuAnchor(null);
   };
 
-  const handleOpenEditDialog = () => {
+  const handleEdit = () => {
+    if (!selectedEmployee) {
+      setActionError(t("errors.employeeNotSelected"));
+      return;
+    }
+
+    setActionError("");
+    onEditEmployee(selectedEmployee);
     handleCloseMenu();
-    if (isAdmin) setIsEditDialogOpen(true);
-    else if (selectedEmployee) handleViewEmployee(selectedEmployee);
   };
 
-  const handleCloseEditDialog = () => {
-    setIsEditDialogOpen(false);
-    setSelectedEmployee(null);
-  };
+  const handleDelete = () => {
+    if (!selectedEmployee) {
+      setActionError(t("errors.employeeNotSelected"));
+      return;
+    }
 
-  const handleEmployeeSaved = () => {
-    handleCloseEditDialog();
-    handleRetry();
-  };
-
-  function handleOpenDeleteDialog() {
+    setActionError("");
+    onDeleteEmployee(selectedEmployee);
     handleCloseMenu();
-    if (isAdmin && selectedEmployee) select(selectedEmployee.id);
-  }
-  const handleCloseDeleteDialog = () => select(null);
+  };
+
+  const handleSortClick = (event: MouseEvent<HTMLElement>) => {
+    const field = event.currentTarget.dataset.sortField;
+    if (!field || !isEmployeeSortField(field)) return;
+    handleSort(field);
+  };
+
+  const renderTableContent = () => {
+    if (employees.length === 0 && loading) {
+      return <EmployeePlaceholderRows count={rowsPerPage} />;
+    }
+
+    if (error && employees.length === 0) {
+      return <EmployeeTableStatusRow message={t("loadError")} height={rowsPerPage * 56} />;
+    }
+
+    if (employees.length === 0) {
+      return <EmployeeTableStatusRow message={t("empty")} height={rowsPerPage * 56} />;
+    }
+
+    return (
+      <>
+        <EmployeeTableRows
+          employees={employees}
+          currentUserId={user?.id}
+          isAdmin={isAdmin}
+          onOpenMenu={handleOpenMenu}
+          onViewEmployee={onViewEmployee}
+        />
+
+        <EmployeePlaceholderRows count={rowsPerPage - employees.length} />
+      </>
+    );
+  };
+
   return (
-    <Box>
-      <Box className={buttonStyles.tableToolbar}>
+    <Box className={styles.container}>
+      <Box className={styles.toolbar}>
         <EmployeeSearch value={searchInput} onChange={handleSearchChange} />
-
-        {isAdmin && (
-          <Button
-            disableRipple
-            variant="text"
-            onClick={() => setIsCreateDialogOpen(true)}
-            startIcon={<AddIcon />}
-            className="catalogAction"
-          >
-            {t("createUser")}
-          </Button>
-        )}
+        <EmployeeAddButton isAdmin={isAdmin} onClick={onAddEmployee} />
       </Box>
 
-      {error && (
-        <Box className={buttonStyles.loadError}>
-          {t("loadError")}
-          <button type="button" onClick={handleRetry}>
-            {t("retry")}
-          </button>
-        </Box>
+      {actionError && (
+        <Alert severity="error" onClose={() => setActionError("")}>
+          {actionError}
+        </Alert>
       )}
 
+      {error && <EmployeeLoadError message={error} onRetry={handleRetry} />}
+
       <Paper variant="outlined" className={styles.paper}>
-        <TableContainer>
+        <TableContainer className={styles.tableContainer} data-testid="employees-table-container">
           <Table className={styles.table}>
             <EmployeeTableHead sortBy={sortBy} order={order} onSortClick={handleSortClick} />
 
-            <TableBody>
-              {loading && employees.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={7}>
-                    <Box className="loadingIndicator">
-                      <CircularProgress />
-                    </Box>
-                  </TableCell>
-                </TableRow>
-              ) : employees.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={7}>
-                    <Box className={buttonStyles.emptyState}>{t("empty")}</Box>
-                  </TableCell>
-                </TableRow>
-              ) : (
-                <EmployeeTableRows
-                  employees={employees}
-                  currentUserId={user?.id}
-                  isAdmin={isAdmin}
-                  onOpenMenu={handleOpenMenu}
-                  onViewEmployee={handleViewEmployee}
-                />
-              )}
-            </TableBody>
+            <TableBody>{renderTableContent()}</TableBody>
           </Table>
 
-          {loading && employees.length > 0 && (
-            <Box className="loadingIndicator compact">
-              <CircularProgress size={24} />
+          {loading && (
+            <Box className={styles.loadingOverlay} role="status">
+              <CircularProgress size={28} />
             </Box>
           )}
         </TableContainer>
+
+        <TablePagination
+          component="div"
+          count={pagination.total}
+          page={page}
+          rowsPerPage={rowsPerPage}
+          onPageChange={handlePageChange}
+          onRowsPerPageChange={handleRowsPerPageChange}
+          rowsPerPageOptions={EMPLOYEE_ROWS_PER_PAGE_OPTIONS}
+          labelRowsPerPage={t("rowsPerPage")}
+          className={styles.pagination}
+        />
       </Paper>
 
-      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
-        <MenuItem onClick={handleOpenEditDialog}>{t("edit")}</MenuItem>
-        {isAdmin && <MenuItem onClick={handleOpenDeleteDialog}>{t("delete")}</MenuItem>}
-      </Menu>
-
-      {isAdmin && isDeleteDialogOpen && selectedEmployee && (
-        <EmployeeDeleteDialog
-          email={selectedEmployee.email}
-          busy={isDeleting}
-          error={deleteError}
-          onClose={handleCloseDeleteDialog}
-          onConfirm={handleDeleteEmployee}
-        />
-      )}
-      {isEditDialogOpen && selectedEmployee && (
-        <EmployeeEditDialog
-          key={selectedEmployee.id}
-          open={isEditDialogOpen}
-          employee={selectedEmployee}
-          onClose={handleCloseEditDialog}
-          onSaved={handleEmployeeSaved}
-        />
-      )}
-
-      {isAdmin && isCreateDialogOpen && (
-        <CreateEmployeeDialog
-          open={isCreateDialogOpen}
-          onClose={() => setIsCreateDialogOpen(false)}
-          onCreated={() => {
-            setIsCreateDialogOpen(false);
-            handleRetry();
-          }}
-        />
-      )}
+      <EmployeeActionsMenu
+        anchorEl={menuAnchor}
+        isAdmin={isAdmin}
+        canDelete={isAdmin && selectedEmployee?.id !== user?.id}
+        onClose={handleCloseMenu}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
     </Box>
   );
 }

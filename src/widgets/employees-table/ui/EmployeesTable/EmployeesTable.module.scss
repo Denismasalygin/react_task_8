@@ -1,134 +1,146 @@
-.tableToolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-2xl);
-}
-
-.deleteDialog {
+.container {
   width: 100%;
-  max-width: 610px;
-  border-radius: var(--radius-small);
-  color: var(--color-text-primary);
-  background: var(--color-background);
+  min-width: 0;
 }
 
-.deleteDialogTitle {
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+
+  border: none;
+  box-shadow: none;
+  background-color: var(--color-background);
+}
+
+.tableContainer {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  table-layout: auto;
+
+  :global(.MuiTableCell-root) {
+    box-sizing: border-box;
+    height: 56px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+
+    color: var(--color-text-table);
+    font-size: var(--font-size-sm);
+  }
+
+  :global(.MuiTableCell-head) {
+    font-weight: var(--font-weight-medium);
+  }
+
+  :global(.MuiTableCell-body) {
+    font-weight: var(--font-weight-small);
+  }
+
+  :global(.MuiTableSortLabel-root),
+  :global(.MuiTableSortLabel-root:hover),
+  :global(.MuiTableSortLabel-root.Mui-active) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiTableSortLabel-icon) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiSvgIcon-root),
+  :global(.MuiIconButton-root) {
+    color: var(--color-text-primary);
+  }
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-xl) var(--spacing-2xl);
+  justify-content: center;
+
+  background-color: rgba(106, 106, 106, 0.14);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+.pagination {
+  border-top: 1px solid var(--mui-palette-divider);
   color: var(--color-text-primary);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-large);
-  font-weight: var(--font-weight-medium);
-}
 
-.closeDeleteDialog {
-  padding: var(--spacing-xs);
-  color: var(--color-text-primary);
-}
-
-.closeDeleteDialog:hover {
-  background: var(--color-background-hover);
-}
-
-.deleteDialogContent {
-  padding: var(--spacing-md) var(--spacing-2xl) var(--spacing-2xl);
-}
-
-.deleteDialogText {
-  color: var(--color-text-primary);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-body);
-}
-
-.deleteError {
-  margin-top: var(--spacing-lg);
-  color: var(--color-error);
-  font-size: var(--font-size-small);
-}
-
-.deleteDialogActions {
-  display: flex;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm);
-}
-
-.cancelDeleteButton,
-.confirmDeleteButton {
-  flex: 1;
-  min-width: 0;
-  height: var(--size-48);
-  border-radius: var(--radius-24);
-  font-size: var(--font-size-button);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-button);
-  text-transform: uppercase;
-  box-shadow: none;
-}
-
-.cancelDeleteButton {
-  color: var(--color-text-secondary);
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-transparent);
-}
-
-.cancelDeleteButton:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-text-primary);
-  background: var(--color-background-hover);
-}
-
-.confirmDeleteButton {
-  color: var(--color-white);
-  border: var(--border-width) solid var(--color-danger);
-  background: var(--color-danger);
-}
-
-.confirmDeleteButton:hover {
-  color: var(--color-white);
-  border-color: var(--color-danger-hover);
-  background: var(--color-danger-hover);
-}
-
-.confirmDeleteButton:disabled {
-  color: var(--color-white);
-  border-color: var(--color-danger);
-  background: var(--color-danger);
-  opacity: 0.5;
-}
-
-@media (max-width: 600px) {
-  .tableToolbar {
-    align-items: flex-start;
-    flex-wrap: wrap;
+  :global(.MuiTablePagination-selectLabel),
+  :global(.MuiTablePagination-displayedRows) {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
   }
 
-  .deleteDialogTitle {
-    padding: var(--spacing-lg) var(--spacing-xl);
+  :global(.MuiTablePagination-select) {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
   }
 
-  .deleteDialogContent {
-    padding: var(--spacing-sm) var(--spacing-xl) var(--spacing-xl);
+  :global(.MuiSelect-icon) {
+    color: var(--color-text-primary);
   }
 
-  .deleteDialogActions {
-    padding: var(--spacing-sm) var(--spacing-lg) var(--spacing-lg);
+  :global(.MuiIconButton-root) {
+    color: var(--color-text-primary);
+  }
+
+  :global(.MuiIconButton-root.Mui-disabled) {
+    color: var(--color-text-primary);
+    opacity: 0.35;
+  }
+
+  :global(.MuiSvgIcon-root) {
+    color: var(--color-text-primary);
   }
 }
 
-.loadError {
-  margin-bottom: var(--spacing-lg);
-}
-.emptyState {
-  text-align: center;
-  padding: var(--spacing-3xl);
-}
-@media (min-width: 601px) and (max-width: 768px) {
-  .tableToolbar {
-    padding-inline: var(--tablet-title-inset);
-    margin: 0;
+@media (max-width: 768px) {
+  .table {
+    min-width: 920px;
+
+    :global(.MuiTableCell-root) {
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    :global(.MuiTableCell-root) {
+      font-size: var(--font-size-xs);
+    }
+
+    :global(.MuiSvgIcon-root),
+    :global(.MuiIconButton-root) {
+      font-size: var(--font-size-md);
+    }
+  }
+
+  .pagination {
+    :global(.MuiTablePagination-selectLabel),
+    :global(.MuiTablePagination-displayedRows),
+    :global(.MuiTablePagination-select) {
+      font-size: var(--font-size-xs);
+    }
   }
 }

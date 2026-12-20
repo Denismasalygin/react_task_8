@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Table } from "@mui/material";
 import { describe, expect, it, vi } from "vitest";
-import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.type";
-import { SortOrder } from "@/features/employees/model/SortOrder.type";
+import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
+import { SortOrder } from "@/features/employees/model/SortOrder.enum";
 import EmployeeTableHead from "./EmployeeTableHead";
 
 vi.mock("next-intl", () => ({

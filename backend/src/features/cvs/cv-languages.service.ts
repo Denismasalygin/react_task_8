@@ -1,6 +1,20 @@
-import { projectsWithEnvironment } from "../projects/environment";
 import type { UpdateCvLanguageData, AddCvLanguageData } from "./cv-languages.service.type";
 import { prisma } from "../../lib/prisma";
+import { projectsWithEnvironment } from "../projects/environment";
+
+const cvInclude = {
+  skills: {
+    include: {
+      skill: true,
+    },
+  },
+  languages: {
+    include: {
+      language: true,
+    },
+  },
+  projects: projectsWithEnvironment,
+};
 
 export const addCvLanguage = async (userId: string, cvId: string, data: AddCvLanguageData) => {
   const cv = await prisma.cv.findFirst({
@@ -17,7 +31,7 @@ export const addCvLanguage = async (userId: string, cvId: string, data: AddCvLan
 
   await prisma.cvLanguage.create({
     data: {
-      name: data.name,
+      language_id: data.languageId,
       proficiency: data.proficiency,
       cv_id: cv.id,
     },
@@ -25,18 +39,14 @@ export const addCvLanguage = async (userId: string, cvId: string, data: AddCvLan
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 
 export const updateCvLanguage = async (
   userId: string,
   cvId: string,
-  languageId: string,
+  cvLanguageId: string,
   data: UpdateCvLanguageData,
 ) => {
   const cv = await prisma.cv.findFirst({
@@ -53,7 +63,7 @@ export const updateCvLanguage = async (
 
   const language = await prisma.cvLanguage.findFirst({
     where: {
-      id: languageId,
+      id: cvLanguageId,
       cv_id: cv.id,
     },
   });
@@ -63,21 +73,26 @@ export const updateCvLanguage = async (
   }
 
   await prisma.cvLanguage.update({
-    where: { id: languageId },
-    data,
+    where: { id: cvLanguageId },
+    data: {
+      ...(data.languageId !== undefined && {
+        language: {
+          connect: { id: data.languageId },
+        },
+      }),
+      ...(data.proficiency !== undefined && {
+        proficiency: data.proficiency,
+      }),
+    },
   });
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };
 
-export const deleteCvLanguage = async (userId: string, cvId: string, languageId: string) => {
+export const deleteCvLanguage = async (userId: string, cvId: string, cvLanguageId: string) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -92,7 +107,7 @@ export const deleteCvLanguage = async (userId: string, cvId: string, languageId:
 
   const language = await prisma.cvLanguage.findFirst({
     where: {
-      id: languageId,
+      id: cvLanguageId,
       cv_id: cv.id,
     },
   });
@@ -102,15 +117,11 @@ export const deleteCvLanguage = async (userId: string, cvId: string, languageId:
   }
 
   await prisma.cvLanguage.delete({
-    where: { id: languageId },
+    where: { id: cvLanguageId },
   });
 
   return prisma.cv.findUnique({
     where: { id: cv.id },
-    include: {
-      skills: true,
-      languages: true,
-      projects: projectsWithEnvironment,
-    },
+    include: cvInclude,
   });
 };

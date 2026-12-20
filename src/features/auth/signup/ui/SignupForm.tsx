@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
+import { useRouter } from "@/i18n/navigation";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useAuthTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
-import { signupSchema } from "@/shared/lib/validation/signup";
+import { createSignupSchema } from "@/shared/lib/validation/signup";
+
 import type { SignupFormValues } from "../model/signup.type";
 
 export function SignupForm() {
@@ -22,6 +23,17 @@ export function SignupForm() {
   const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
   const [serverError, setServerError] = useState("");
+
+  const signupSchema = useMemo(
+    () =>
+      createSignupSchema({
+        emailRequired: t("validation.emailRequired"),
+        emailInvalid: t("validation.invalidEmail"),
+        passwordRequired: t("validation.passwordRequired"),
+        passwordMinLength: t("validation.shortPassword"),
+      }),
+    [t],
+  );
 
   const {
     register,
@@ -65,12 +77,12 @@ export function SignupForm() {
         email: {
           register: register("email"),
           label: t("signupTexts.email"),
-          error: errors.email?.message ? t("validation." + errors.email.message) : undefined,
+          error: errors.email?.message,
         },
         password: {
           register: register("password"),
           label: t("signupTexts.password"),
-          error: errors.password?.message ? t("validation." + errors.password.message) : undefined,
+          error: errors.password?.message,
         },
       }}
       texts={{

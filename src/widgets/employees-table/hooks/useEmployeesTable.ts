@@ -1,70 +1,73 @@
-import { useState, useMemo } from "react";
-import type { User } from "@/entities/user/model/user.type";
-import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.type";
-import { SortOrder } from "@/features/employees/model/SortOrder.type";
+import { useTranslations } from "next-intl";
+import { useEmployeeSearch } from "./useEmployeeSearch";
+import { useEmployeesSorting } from "./useEmployeesSorting";
+import { useEmployeesPagination } from "./useEmployeesPagination";
+import { useEmployeesData } from "./useEmployeesData";
 
-export function useEmployeesTable(employees: User[]) {
-  const [sortBy, setSortBy] = useState<EmployeeSortField | null>(null);
-  const [order, setOrder] = useState<SortOrder>(SortOrder.Asc);
+import { EmployeeSortField } from "@/features/employees/model/employee-sort-field.enum";
+
+export function useEmployeesTable(refreshKey: number) {
+  const t = useTranslations("Employees");
+
+  const { searchInput, search, handleSearchInputChange } = useEmployeeSearch();
+
+  const { sortBy, order, handleSort: changeSort } = useEmployeesSorting();
+
+  const {
+    page,
+    requestedPage,
+    rowsPerPage,
+    handlePageChange: requestPage,
+    handleRowsPerPageChange,
+    resetRequestedPage,
+    setRequestedPage,
+    setLoadedPage,
+  } = useEmployeesPagination();
+
+  const { employees, pagination, loading, error, handleRetry } = useEmployeesData({
+    search,
+    sortBy,
+    order,
+    requestedPage,
+    rowsPerPage,
+    loadErrorMessage: t("loadError"),
+    onPageLoaded: setLoadedPage,
+    onInvalidPage: setRequestedPage,
+    refreshKey,
+  });
+
+  const handleSearchChange = (value: string) => {
+    handleSearchInputChange(value);
+    resetRequestedPage();
+  };
 
   const handleSort = (field: EmployeeSortField) => {
-    if (sortBy !== field) {
-      setSortBy(field);
-      setOrder(SortOrder.Asc);
-      return;
-    }
-
-    if (order === SortOrder.Asc) {
-      setOrder(SortOrder.Desc);
-      return;
-    }
-
-    setSortBy(null);
-    setOrder(SortOrder.Asc);
+    changeSort(field);
+    resetRequestedPage();
   };
 
-  const sortedEmployees = useMemo(() => {
-    if (!sortBy) return employees;
-
-    return [...employees].sort((a, b) => {
-      let firstValue = "";
-      let secondValue = "";
-
-      switch (sortBy) {
-        case EmployeeSortField.FirstName:
-          firstValue = a.profile?.first_name ?? "";
-          secondValue = b.profile?.first_name ?? "";
-          break;
-        case EmployeeSortField.LastName:
-          firstValue = a.profile?.last_name ?? "";
-          secondValue = b.profile?.last_name ?? "";
-          break;
-        case EmployeeSortField.Email:
-          firstValue = a.email;
-          secondValue = b.email;
-          break;
-        case EmployeeSortField.Department:
-          firstValue = a.department?.name ?? "";
-          secondValue = b.department?.name ?? "";
-          break;
-        case EmployeeSortField.Position:
-          firstValue = a.position?.name ?? "";
-          secondValue = b.position?.name ?? "";
-          break;
-      }
-
-      const result = firstValue.localeCompare(secondValue, "ru");
-      return order === SortOrder.Asc ? result : -result;
-    });
-  }, [employees, sortBy, order]);
-
-  const handleSortClick = (event: React.MouseEvent<HTMLElement>) => {
-    const field = event.currentTarget.dataset.sortField;
-
-    if (field && Object.values(EmployeeSortField).includes(field as EmployeeSortField)) {
-      handleSort(field as EmployeeSortField);
-    }
+  const handlePageChange = (_event: unknown, newPage: number) => {
+    requestPage(newPage, loading);
   };
 
-  return { employees: sortedEmployees, sortBy, order, handleSortClick };
+  return {
+    employees,
+    pagination,
+
+    searchInput,
+    handleSearchChange,
+
+    sortBy,
+    order,
+    handleSort,
+
+    page,
+    rowsPerPage,
+    handlePageChange,
+    handleRowsPerPageChange,
+
+    loading,
+    error,
+    handleRetry,
+  };
 }

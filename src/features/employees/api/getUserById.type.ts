@@ -2,15 +2,14 @@ import type { User } from "@/entities/user/model/user.type";
 
 export interface EmployeeSkill {
   id: string;
-  name: string;
-  categoryId: string;
   mastery: string;
+  skill_id: string;
   profile_id: string;
 }
 
 export interface EmployeeLanguage {
   id: string;
-  name: string;
+  language_id: string;
   proficiency: string;
   profile_id: string;
 }

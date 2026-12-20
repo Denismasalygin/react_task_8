@@ -48,8 +48,7 @@ export interface CreateSkillData {
 }
 
 export interface AddProfileSkillData {
-  name: string;
-  categoryId: string;
+  skillId: string;
   mastery: string;
 }
 

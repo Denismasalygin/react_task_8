@@ -19,7 +19,6 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
 
   try {
     const payload = jwt.verify(token, secret) as JwtPayload;
-
     req.userId = payload.userId;
     req.userRole = payload.role;
 

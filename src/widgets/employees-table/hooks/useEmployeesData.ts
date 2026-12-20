@@ -1,10 +1,32 @@
-import type { UseEmployeesDataParams } from "./useEmployeesData.type";
 import { useCallback, useEffect, useState } from "react";
-import type { User } from "@/entities/user/model/user.type";
-import { getUsers } from "@/features/employees/api/getUsers";
 
-export function useEmployeesData({ search }: UseEmployeesDataParams) {
-  const [employees, setEmployees] = useState<User[]>([]);
+import { getEmployees } from "@/features/employees/api/getEmployees";
+
+import type { Employee } from "@/features/employees/model/types/employee.types";
+import type { GetEmployeesResponse } from "@/features/employees/model/types/GetEmployeesResponse.types";
+import { DEFAULT_PAGE } from "../constants";
+import { UseEmployeesDataParams } from "../model/UseEmployeesDataParams.types";
+
+export function useEmployeesData({
+  search,
+  sortBy,
+  order,
+  requestedPage,
+  rowsPerPage,
+  loadErrorMessage,
+  onPageLoaded,
+  onInvalidPage,
+  refreshKey,
+}: UseEmployeesDataParams) {
+  const [employees, setEmployees] = useState<Employee[]>([]);
+
+  const [pagination, setPagination] = useState<GetEmployeesResponse["pagination"]>({
+    page: 1,
+    limit: rowsPerPage,
+    total: 0,
+    totalPages: 0,
+  });
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -17,15 +39,30 @@ export function useEmployeesData({ search }: UseEmployeesDataParams) {
       setError(null);
 
       try {
-        const users = await getUsers({ search });
+        const response = await getEmployees({
+          search,
+          sortBy: sortBy ?? undefined,
+          order,
+          page: requestedPage + 1,
+          limit: rowsPerPage,
+        });
 
-        if (!cancelled) {
-          setEmployees(users);
+        if (cancelled) return;
+
+        const lastPage = Math.max(response.pagination.totalPages - 1, DEFAULT_PAGE);
+
+        if (requestedPage > lastPage) {
+          onInvalidPage(lastPage);
+          return;
         }
+
+        setEmployees(response.users);
+        setPagination(response.pagination);
+        onPageLoaded(requestedPage);
       } catch {
-        if (!cancelled) {
-          setError("Не удалось загрузить список сотрудников");
-        }
+        if (cancelled) return;
+
+        setError(loadErrorMessage);
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -38,7 +75,18 @@ export function useEmployeesData({ search }: UseEmployeesDataParams) {
     return () => {
       cancelled = true;
     };
-  }, [search, reloadKey]);
+  }, [
+    search,
+    sortBy,
+    order,
+    requestedPage,
+    rowsPerPage,
+    reloadKey,
+    loadErrorMessage,
+    onPageLoaded,
+    onInvalidPage,
+    refreshKey,
+  ]);
 
   const handleRetry = useCallback(() => {
     setReloadKey((current) => current + 1);
@@ -46,6 +94,7 @@ export function useEmployeesData({ search }: UseEmployeesDataParams) {
 
   return {
     employees,
+    pagination,
     loading,
     error,
     handleRetry,

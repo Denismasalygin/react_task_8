@@ -1,63 +1,140 @@
-import type { GetUsersParams, CreateUserData, UpdateUserData } from "./users.service.type";
+import type { Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 import { prisma } from "../../lib/prisma";
+import { USER_ROLE } from "../../constants/user-roles";
+import type { CreateUserInput, GetUsersParams, SortField, UpdateUserInput } from "./users.types";
 
-export const allowedSortFields = ["email", "created_at", "role"] as const;
+const DEFAULT_PAGE = 1;
+const DEFAULT_LIMIT = 10;
+const MAX_LIMIT = 100;
 
-export const getUsers = async ({
-  search,
-  sortBy = "created_at",
-  order = "desc",
-}: GetUsersParams) => {
-  return prisma.user.findMany({
-    where: search
-      ? {
-          OR: [
-            { email: { contains: search } },
-            {
-              profile: {
-                is: {
-                  OR: [{ first_name: { contains: search } }, { last_name: { contains: search } }],
-                },
+export const allowedSortFields: SortField[] = [
+  "full_name",
+  "first_name",
+  "last_name",
+  "email",
+  "department",
+  "position",
+  "role",
+  "created_at",
+];
+
+const isSortField = (value: string): value is SortField => {
+  return allowedSortFields.includes(value as SortField);
+};
+
+const getOrderBy = (
+  sortField: SortField,
+  sortOrder: "asc" | "desc",
+): Prisma.UserOrderByWithRelationInput => {
+  switch (sortField) {
+    case "full_name":
+    case "first_name":
+      return { profile: { first_name: sortOrder } };
+
+    case "last_name":
+      return { profile: { last_name: sortOrder } };
+
+    case "department":
+      return { department: { name: sortOrder } };
+
+    case "position":
+      return { position: { name: sortOrder } };
+
+    case "email":
+      return { email: sortOrder };
+
+    case "role":
+      return { role: sortOrder };
+
+    case "created_at":
+      return { created_at: sortOrder };
+  }
+};
+
+export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersParams) => {
+  const sortField = sortBy && isSortField(sortBy) ? sortBy : "created_at";
+  const sortOrder = order === "asc" ? "asc" : "desc";
+
+  const currentPage =
+    Number.isSafeInteger(page) && page! > 0 ? Math.min(page!, 1_000_000) : DEFAULT_PAGE;
+
+  const pageSize =
+    Number.isSafeInteger(limit) && limit! > 0 ? Math.min(limit!, MAX_LIMIT) : DEFAULT_LIMIT;
+
+  const normalizedSearch = search?.trim().slice(0, 100);
+
+  const where: Prisma.UserWhereInput = normalizedSearch
+    ? {
+        OR: [
+          {
+            email: {
+              contains: normalizedSearch,
+            },
+          },
+          {
+            profile: {
+              is: {
+                OR: [
+                  { first_name: { contains: normalizedSearch } },
+                  { last_name: { contains: normalizedSearch } },
+                ],
               },
             },
-          ],
-        }
-      : undefined,
-    orderBy: {
-      [sortBy]: order,
+          },
+        ],
+      }
+    : {};
+
+  const [users, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      orderBy: [getOrderBy(sortField, sortOrder), { id: "asc" }],
+      skip: (currentPage - 1) * pageSize,
+      take: pageSize,
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        created_at: true,
+        department: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        position: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        profile: {
+          select: {
+            first_name: true,
+            last_name: true,
+            avatar: true,
+          },
+        },
+      },
+    }),
+    prisma.user.count({ where }),
+  ]);
+
+  return {
+    users,
+    pagination: {
+      page: currentPage,
+      limit: pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
     },
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      created_at: true,
-      department: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-      position: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-      profile: {
-        select: {
-          first_name: true,
-          last_name: true,
-          avatar: true,
-        },
-      },
-    },
-  });
+  };
 };
 
 export const getUserById = async (id: string) => {
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id },
     select: {
       id: true,
@@ -91,55 +168,48 @@ export const getUserById = async (id: string) => {
       },
     },
   });
+
+  if (!user) {
+    return null;
+  }
+
+  return {
+    ...user,
+    profile: user.profile
+      ? {
+          ...user.profile,
+          full_name: `${user.profile.first_name} ${user.profile.last_name}`.trim(),
+        }
+      : null,
+  };
 };
 
-export const createUser = async (data: CreateUserData) => {
-  if (data.department_id) {
-    const department = await prisma.department.findUnique({
-      where: { id: data.department_id },
-      select: { id: true },
-    });
-
-    if (!department) {
-      throw new Error("Department not found");
-    }
-  }
-
-  if (data.position_id) {
-    const position = await prisma.position.findUnique({
-      where: { id: data.position_id },
-      select: { id: true },
-    });
-
-    if (!position) {
-      throw new Error("Position not found");
-    }
-  }
-
-  const password_hash = await bcrypt.hash(data.password, 12);
+export const createUser = async (data: CreateUserInput) => {
+  const normalizedEmail = data.email.trim().toLowerCase();
+  const passwordHash = await bcrypt.hash(data.password, 12);
 
   return prisma.user.create({
     data: {
-      email: data.email,
-      password_hash,
+      email: normalizedEmail,
+      password_hash: passwordHash,
       role: data.role,
 
-      ...(data.department_id && {
-        department: {
-          connect: { id: data.department_id },
-        },
-      }),
+      department: data.department_id
+        ? {
+            connect: { id: data.department_id },
+          }
+        : undefined,
 
-      ...(data.position_id && {
-        position: {
-          connect: { id: data.position_id },
-        },
-      }),
+      position: data.position_id
+        ? {
+            connect: { id: data.position_id },
+          }
+        : undefined,
 
       profile: {
         create: {
-          first_name: data.first_name,
-          last_name: data.last_name,
+          first_name: data.first_name.trim(),
+          last_name: data.last_name.trim(),
         },
       },
     },
@@ -172,125 +242,107 @@ export const createUser = async (data: CreateUserData) => {
   });
 };
 
-export const updateUser = async (id: string, data: UpdateUserData) => {
-  const currentUser = await prisma.user.findUnique({
-    where: { id },
-    select: {
-      id: true,
-      role: true,
-      profile: {
-        select: {
-          id: true,
-        },
-      },
-    },
-  });
-
-  if (!currentUser) {
-    throw new Error("User not found");
-  }
-
-  if (data.department_id) {
-    const department = await prisma.department.findUnique({
-      where: { id: data.department_id },
-      select: { id: true },
-    });
-
-    if (!department) {
-      throw new Error("Department not found");
-    }
-  }
-
-  if (data.position_id) {
-    const position = await prisma.position.findUnique({
-      where: { id: data.position_id },
-      select: { id: true },
-    });
-
-    if (!position) {
-      throw new Error("Position not found");
-    }
-  }
-
-  const isNameUpdated = data.first_name !== undefined || data.last_name !== undefined;
-
-  if (
-    !currentUser.profile &&
-    isNameUpdated &&
-    (data.first_name === undefined || data.last_name === undefined)
-  ) {
-    throw new Error("First name and last name are required to create a profile");
-  }
+export const updateUser = async (id: string, data: UpdateUserInput) => {
+  const passwordHash = data.password ? await bcrypt.hash(data.password, 12) : undefined;
 
   return prisma.$transaction(async (tx) => {
-    const latestUser = await tx.user.findUnique({
+    const existingUser = await tx.user.findUnique({
       where: { id },
-      select: { role: true },
+      select: {
+        id: true,
+        role: true,
+        profile: {
+          select: {
+            first_name: true,
+            last_name: true,
+          },
+        },
+      },
     });
 
-    if (!latestUser) {
-      throw new Error("User not found");
+    if (!existingUser) {
+      throw new Error("USER_NOT_FOUND");
     }
 
-    if (latestUser.role === "Admin" && data.role === "Employee") {
+    if (existingUser.role === USER_ROLE.Admin && data.role === USER_ROLE.Employee) {
       const adminCount = await tx.user.count({
-        where: { role: "Admin" },
+        where: {
+          role: USER_ROLE.Admin,
+        },
       });
 
       if (adminCount <= 1) {
-        throw new Error("Cannot change role of the last admin");
+        throw new Error("LAST_ADMIN_CANNOT_BE_DEMOTED");
       }
     }
 
-    await tx.user.update({
-      where: { id },
-      data: {
-        ...(data.email !== undefined && { email: data.email }),
-        ...(data.role !== undefined && { role: data.role }),
+    const userData: Prisma.UserUpdateInput = {};
 
-        ...(data.department_id !== undefined && {
-          department:
-            data.department_id === null
-              ? { disconnect: true }
-              : { connect: { id: data.department_id } },
-        }),
+    if (data.email !== undefined) {
+      userData.email = data.email.trim().toLowerCase();
+    }
 
-        ...(data.position_id !== undefined && {
-          position:
-            data.position_id === null
-              ? { disconnect: true }
-              : { connect: { id: data.position_id } },
-        }),
-      },
-    });
+    if (data.role !== undefined) {
+      userData.role = data.role;
+    }
 
-    if (currentUser.profile && isNameUpdated) {
-      await tx.profile.update({
-        where: { user_id: id },
-        data: {
-          ...(data.first_name !== undefined && {
-            first_name: data.first_name,
-          }),
-          ...(data.last_name !== undefined && {
-            last_name: data.last_name,
-          }),
-        },
+    if (passwordHash !== undefined) {
+      userData.password_hash = passwordHash;
+    }
+
+    if (data.department_id !== undefined) {
+      userData.department = data.department_id
+        ? { connect: { id: data.department_id } }
+        : { disconnect: true };
+    }
+
+    if (data.position_id !== undefined) {
+      userData.position = data.position_id
+        ? { connect: { id: data.position_id } }
+        : { disconnect: true };
+    }
+
+    if (Object.keys(userData).length > 0) {
+      await tx.user.update({
+        where: { id },
+        data: userData,
       });
     }
 
-    if (!currentUser.profile && data.first_name !== undefined && data.last_name !== undefined) {
-      await tx.profile.create({
-        data: {
-          user: {
-            connect: { id },
+    const hasProfileChanges = data.first_name !== undefined || data.last_name !== undefined;
+
+    if (hasProfileChanges) {
+      const firstName = data.first_name?.trim() ?? existingUser.profile?.first_name;
+
+      const lastName = data.last_name?.trim() ?? existingUser.profile?.last_name;
+
+      if (!firstName || !lastName) {
+        throw new Error("PROFILE_FIELDS_REQUIRED");
+      }
+
+      const profileData = {
+        first_name: firstName,
+        last_name: lastName,
+      };
+
+      if (existingUser.profile) {
+        await tx.profile.update({
+          where: { user_id: id },
+          data: profileData,
+        });
+      } else {
+        await tx.profile.create({
+          data: {
+            ...profileData,
+            user: {
+              connect: { id },
+            },
           },
-          first_name: data.first_name,
-          last_name: data.last_name,
-        },
-      });
+        });
+      }
     }
 
-    return tx.user.findUnique({
+    return tx.user.findUniqueOrThrow({
       where: { id },
       select: {
         id: true,
@@ -311,7 +363,6 @@ export const updateUser = async (id: string, data: UpdateUserData) => {
         },
         profile: {
           select: {
-            id: true,
             first_name: true,
             last_name: true,
             avatar: true,
@@ -333,20 +384,22 @@ export const deleteUser = async (id: string, requestingUserId: string) => {
     });
 
     if (!user) {
-      throw new Error("User not found");
+      throw new Error("USER_NOT_FOUND");
     }
 
     if (id === requestingUserId) {
-      throw new Error("Cannot delete your own account");
+      throw new Error("CANNOT_DELETE_SELF");
     }
 
-    if (user.role === "Admin") {
+    if (user.role === USER_ROLE.Admin) {
       const adminCount = await tx.user.count({
-        where: { role: "Admin" },
+        where: {
+          role: USER_ROLE.Admin,
+        },
       });
 
       if (adminCount <= 1) {
-        throw new Error("Cannot delete the last admin");
+        throw new Error("LAST_ADMIN_CANNOT_BE_DELETED");
       }
     }
 

@@ -3,9 +3,9 @@
 import type { ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
 import { InputAdornment, TextField } from "@mui/material";
-import type { EmployeeSearchProps } from "../../model/EmployeeSearchProps.type";
+import { SearchIcon } from "@/shared/ui/icons";
+import type { EmployeeSearchProps } from "../../model/EmployeeSearchProps.types";
 import styles from "./EmployeeSearch.module.scss";
-import SearchIcon from "@/shared/ui/icons/SearchIcon";
 
 export default function EmployeeSearch({ value, onChange }: EmployeeSearchProps) {
   const t = useTranslations("Employees");

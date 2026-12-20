@@ -1,9 +1,9 @@
 export interface UpdateCvLanguageData {
-  name?: string;
+  languageId?: string;
   proficiency?: string;
 }
 
 export interface AddCvLanguageData {
-  name: string;
+  languageId: string;
   proficiency: string;
 }

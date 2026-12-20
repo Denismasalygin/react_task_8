@@ -1,6 +1,6 @@
 import { professionalSkills } from "../../../../shared/experience";
-import { projectsWithEnvironment } from "../projects/environment";
 import { prisma } from "../../lib/prisma";
+import { projectsWithEnvironment } from "../projects/environment";
 
 export const getCvPreview = async (userId: string, cvId: string) => {
   const cv = await prisma.cv.findFirst({
@@ -9,8 +9,16 @@ export const getCvPreview = async (userId: string, cvId: string) => {
       user_id: userId,
     },
     include: {
-      skills: true,
-      languages: true,
+      skills: {
+        include: {
+          skill: true,
+        },
+      },
+      languages: {
+        include: {
+          language: true,
+        },
+      },
       projects: projectsWithEnvironment,
       user: {
         select: {
@@ -31,21 +39,49 @@ export const getCvPreview = async (userId: string, cvId: string) => {
     throw new Error("CV_NOT_FOUND");
   }
 
-  const ids = [...new Set(cv.skills.map((skill) => skill.categoryId))];
+  const categoryIds = [...new Set(cv.skills.map(({ skill }) => skill.category_id))];
+
   const categories = await prisma.skillCategory.findMany({
-    where: { id: { in: ids } },
-    select: { id: true, name: true },
+    where: {
+      id: {
+        in: categoryIds,
+      },
+    },
+    select: {
+      id: true,
+      name: true,
+    },
   });
-  const titles = new Map(categories.map((item) => [item.id, item.name]));
-  const groups = ids.map((id) => ({
+
+  const categoryNames = new Map(categories.map(({ id, name }) => [id, name]));
+
+  const groups = categoryIds.map((id) => ({
     id,
-    title: titles.get(id) ?? id,
-    skills: cv.skills.filter((skill) => skill.categoryId === id),
+    title: categoryNames.get(id) ?? id,
+    skills: cv.skills
+      .filter(({ skill }) => skill.category_id === id)
+      .map(({ skill }) => ({
+        name: skill.name,
+      })),
   }));
+
   const periods = cv.projects.map((item) => ({
     startDate: item.start_date,
     endDate: item.end_date,
     project: item.project,
   }));
-  return { ...cv, professionalSkills: professionalSkills(groups, periods) };
+
+  return {
+    ...cv,
+    user: {
+      ...cv.user,
+      profile: cv.user.profile
+        ? {
+            ...cv.user.profile,
+            full_name: `${cv.user.profile.first_name} ${cv.user.profile.last_name}`.trim(),
+          }
+        : null,
+    },
+    professionalSkills: professionalSkills(groups, periods),
+  };
 };

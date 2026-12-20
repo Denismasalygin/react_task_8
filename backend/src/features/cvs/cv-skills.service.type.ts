@@ -1,11 +1,9 @@
 export interface UpdateCvSkillData {
-  name?: string;
-  categoryId?: string;
+  skillId?: string;
   mastery?: string | null;
 }
 
 export interface AddCvSkillData {
-  name: string;
-  categoryId: string;
-  mastery?: string;
+  skillId: string;
+  mastery?: string | null;
 }
