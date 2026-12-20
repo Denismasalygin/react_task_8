@@ -21,7 +21,7 @@ export const addCvProjectController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await addCvProject(req.userId!, cvId, projectId);
+    const cv = await addCvProject(res.locals.cvOwnerId, cvId, projectId);
 
     res.status(201).json({ cv });
   } catch (error) {
@@ -84,7 +84,7 @@ export const updateCvProjectController = async (req: Request, res: Response) => 
       return;
     }
 
-    const cv = await updateCvProject(req.userId!, cvId, cvProjectId, {
+    const cv = await updateCvProject(res.locals.cvOwnerId, cvId, cvProjectId, {
       ...(name !== undefined && { name: name.trim() }),
       ...(internal_name !== undefined && { internal_name: internal_name.trim() }),
       ...(description !== undefined && { description: description.trim() }),
@@ -116,7 +116,7 @@ export const deleteCvProjectController = async (req: Request, res: Response) => 
     const cvId = getParamId(req.params.cvId);
     const cvProjectId = getParamId(req.params.cvProjectId);
 
-    const cv = await deleteCvProject(req.userId!, cvId, cvProjectId);
+    const cv = await deleteCvProject(res.locals.cvOwnerId, cvId, cvProjectId);
 
     res.status(200).json({ cv });
   } catch (error) {

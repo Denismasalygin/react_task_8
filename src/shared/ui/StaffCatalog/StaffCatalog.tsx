@@ -23,12 +23,14 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 
+import { useAuthStore } from "@/features/auth/model/auth.store";
 import { useTranslations } from "next-intl";
 import { useStaffCatalog, useStaffSearch, useStaffDialog } from "./useStaffCatalog";
 import type { StaffMenu, StaffCatalogProps } from "./StaffCatalog.type";
 import styles from "./StaffCatalog.module.css";
 export function StaffCatalog({ entity, api }: StaffCatalogProps) {
   const t = useTranslations(`${entity}s`);
+  const canManage = useAuthStore((state) => state.user?.role === "Admin");
   const { items, isLoading, failed, apply } = useStaffCatalog(api);
   const { filteredItems, search, setSearch, sortOrder, handleToggleSort } = useStaffSearch(items);
   const dialog = useStaffDialog(apply);
@@ -59,16 +61,18 @@ export function StaffCatalog({ entity, api }: StaffCatalogProps) {
             className={styles.search}
           />
 
-          <Button
-            disableRipple
-            variant="text"
-            startIcon={<AddIcon />}
-            onClick={() => dialog.open({ mode: "add" })}
-            className={`catalogAction ${styles.addButton}`}
-            disabled={isLoading}
-          >
-            {t(`add${entity}`).toUpperCase()}
-          </Button>
+          {canManage && (
+            <Button
+              disableRipple
+              variant="text"
+              startIcon={<AddIcon />}
+              onClick={() => dialog.open({ mode: "add" })}
+              className={`catalogAction ${styles.addButton}`}
+              disabled={isLoading}
+            >
+              {t(`add${entity}`).toUpperCase()}
+            </Button>
+          )}
         </Box>
 
         {isLoading ? (
@@ -101,13 +105,15 @@ export function StaffCatalog({ entity, api }: StaffCatalogProps) {
                     <Typography className={styles.cell}>{item._count.users}</Typography>
 
                     <Box className={styles.rowActions}>
-                      <IconButton
-                        onClick={(event) => setMenu({ anchor: event.currentTarget, item })}
-                        size="small"
-                        aria-label={t("actions")}
-                      >
-                        <MoreVertIcon />
-                      </IconButton>
+                      {canManage && (
+                        <IconButton
+                          onClick={(event) => setMenu({ anchor: event.currentTarget, item })}
+                          size="small"
+                          aria-label={t("actions")}
+                        >
+                          <MoreVertIcon />
+                        </IconButton>
+                      )}
                     </Box>
                   </Box>
                 ))
@@ -117,69 +123,73 @@ export function StaffCatalog({ entity, api }: StaffCatalogProps) {
         )}
       </Box>
 
-      <Menu anchorEl={menu?.anchor} open={Boolean(menu)} onClose={() => setMenu(null)}>
-        <MenuItem onClick={() => openFromMenu("edit")}>
-          <EditIcon fontSize="small" className={styles.menuIcon} />
-          {t("edit")}
-        </MenuItem>
+      {canManage && (
+        <Menu anchorEl={menu?.anchor} open={Boolean(menu)} onClose={() => setMenu(null)}>
+          <MenuItem onClick={() => openFromMenu("edit")}>
+            <EditIcon fontSize="small" className={styles.menuIcon} />
+            {t("edit")}
+          </MenuItem>
 
-        <MenuItem onClick={() => openFromMenu("delete")}>
-          <DeleteIcon fontSize="small" className={styles.menuIcon} />
-          {t("delete")}
-        </MenuItem>
-      </Menu>
+          <MenuItem onClick={() => openFromMenu("delete")}>
+            <DeleteIcon fontSize="small" className={styles.menuIcon} />
+            {t("delete")}
+          </MenuItem>
+        </Menu>
+      )}
 
-      <Dialog
-        open={!!dialog.action}
-        onClose={close}
-        fullWidth
-        maxWidth="xs"
-        classes={{ paper: styles.dialog }}
-      >
-        <DialogTitle className={styles.dialogTitle}>
-          {t(deleting ? `delete${entity}Title` : `${dialog.action?.mode ?? "add"}${entity}`)}
-        </DialogTitle>
-        <DialogContent className={styles.dialogContent}>
-          {dialog.error && <Alert severity="error">{t(dialog.error)}</Alert>}
-          {dialog.action?.mode === "delete" ? (
-            <Typography>
-              {t(`delete${entity}Message`, { name: dialog.action.item.name })}
-            </Typography>
-          ) : (
-            <TextField
-              fullWidth
-              autoFocus
-              disabled={dialog.busy}
-              label={t(entity === "Position" ? "positionName" : "departmentName")}
-              value={dialog.name}
-              onChange={(event) => dialog.setName(event.target.value)}
-              className={styles.dialogField}
-            />
-          )}
-        </DialogContent>
-        <DialogActions className={styles.modalActions}>
-          <Button
-            variant="outlined"
-            onClick={close}
-            disabled={dialog.busy}
-            className={styles.cancelButton}
-          >
-            {t("cancel")}
-          </Button>
-          <Button
-            variant="contained"
-            onClick={dialog.confirm}
-            disabled={dialog.busy || (!deleting && !dialog.name.trim())}
-            className={styles.confirmButton}
-          >
-            {dialog.busy ? (
-              <CircularProgress size={20} color="inherit" />
+      {canManage && (
+        <Dialog
+          open={!!dialog.action}
+          onClose={close}
+          fullWidth
+          maxWidth="xs"
+          classes={{ paper: styles.dialog }}
+        >
+          <DialogTitle className={styles.dialogTitle}>
+            {t(deleting ? `delete${entity}Title` : `${dialog.action?.mode ?? "add"}${entity}`)}
+          </DialogTitle>
+          <DialogContent className={styles.dialogContent}>
+            {dialog.error && <Alert severity="error">{t(dialog.error)}</Alert>}
+            {dialog.action?.mode === "delete" ? (
+              <Typography>
+                {t(`delete${entity}Message`, { name: dialog.action.item.name })}
+              </Typography>
             ) : (
-              t(deleting ? "delete" : "confirm")
+              <TextField
+                fullWidth
+                autoFocus
+                disabled={dialog.busy}
+                label={t(entity === "Position" ? "positionName" : "departmentName")}
+                value={dialog.name}
+                onChange={(event) => dialog.setName(event.target.value)}
+                className={styles.dialogField}
+              />
             )}
-          </Button>
-        </DialogActions>
-      </Dialog>
+          </DialogContent>
+          <DialogActions className={styles.modalActions}>
+            <Button
+              variant="outlined"
+              onClick={close}
+              disabled={dialog.busy}
+              className={styles.cancelButton}
+            >
+              {t("cancel")}
+            </Button>
+            <Button
+              variant="contained"
+              onClick={dialog.confirm}
+              disabled={dialog.busy || (!deleting && !dialog.name.trim())}
+              className={styles.confirmButton}
+            >
+              {dialog.busy ? (
+                <CircularProgress size={20} color="inherit" />
+              ) : (
+                t(deleting ? "delete" : "confirm")
+              )}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      )}
     </Box>
   );
 }

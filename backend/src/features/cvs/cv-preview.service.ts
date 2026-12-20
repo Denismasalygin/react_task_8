@@ -2,11 +2,10 @@ import { professionalSkills } from "../../../../shared/experience";
 import { prisma } from "../../lib/prisma";
 import { projectsWithEnvironment } from "../projects/environment";
 
-export const getCvPreview = async (userId: string, cvId: string) => {
+export const getCvPreview = async (cvId: string) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
-      user_id: userId,
     },
     include: {
       skills: {
@@ -23,6 +22,7 @@ export const getCvPreview = async (userId: string, cvId: string) => {
       user: {
         select: {
           email: true,
+          position: { select: { name: true } },
           profile: {
             select: {
               first_name: true,

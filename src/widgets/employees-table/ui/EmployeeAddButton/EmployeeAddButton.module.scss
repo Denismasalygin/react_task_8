@@ -1,27 +1,21 @@
-.addButton:global(.MuiButton-root) {
-  padding: 6px 8px;
-  border: none;
-
-  background-color: transparent;
-  color: var(--color-employee-add-button);
-
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  transition: color var(--transition-base);
-
-  &:hover {
-    color: var(--color-employee-add-button-hover);
+@media (max-width: 900px) {
+  .addButton:global(.MuiButton-root) {
+    width: var(--size-36);
+    min-width: var(--size-36);
+    height: var(--size-36);
+    padding: var(--spacing-6);
   }
 
-  &:active {
-    color: var(--color-employee-add-button-active);
+  .addButton :global(.MuiButton-startIcon) {
+    margin: 0;
   }
 
-  :global(.MuiButton-startIcon) {
-    margin-right: 6px;
+  .addButton :global(.MuiButton-startIcon .MuiSvgIcon-root) {
+    width: var(--size-24);
+    height: var(--size-24);
   }
 
-  :global(.MuiSvgIcon-root) {
-    font-size: 24px;
+  .label {
+    display: none;
   }
 }

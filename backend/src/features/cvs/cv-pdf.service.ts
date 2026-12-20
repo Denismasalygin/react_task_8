@@ -11,8 +11,8 @@ const formatDate = (date: Date) =>
     timeZone: "UTC",
   }).format(date);
 
-export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer> => {
-  const cv = await getCvPreview(userId, cvId);
+export const exportCvPdf = async (cvId: string): Promise<Buffer> => {
+  const cv = await getCvPreview(cvId);
 
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
@@ -97,6 +97,7 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
 
   addText([profile?.first_name, profile?.last_name].filter(Boolean).join(" ") || "CV", true, 22);
   addText(cv.user.email);
+  if (cv.user.position) addText(cv.user.position.name);
   addText(cv.name, true, 16);
 
   if (cv.education) {

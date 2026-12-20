@@ -41,9 +41,15 @@ export interface CvProjectDialogProps {
   onSubmit: (values: CvProjectFormValues) => void | Promise<void>;
 }
 
-export type CvProjectSortDirection = "asc" | "desc";
+export type CvProjectSortField = "projectName" | "domain" | "startDate" | "endDate";
+
+export type CvProjectSort = {
+  field: CvProjectSortField;
+  direction: "asc" | "desc";
+};
 
 export interface CvProjectsSectionProps {
+  isEditable: boolean;
   cvId: string;
   projects: CvProject[];
   onUpdated: (cv: Cv) => void;

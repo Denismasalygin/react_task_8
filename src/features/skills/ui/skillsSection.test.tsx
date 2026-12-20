@@ -7,20 +7,16 @@ import { SkillsSection } from "./skillsSection";
 import { NextIntlClientProvider } from "next-intl";
 import messages from "../../../../messages/en.json";
 import { setupSkillApi } from "../model/testSkills";
-
 vi.mock("../api/skills.api");
 setupSkillApi();
-
 async function setup(isEditable = true) {
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
       <SkillsSection userId="user" isEditable={isEditable} />
     </NextIntlClientProvider>,
   );
-
   await screen.findByText("JavaScript");
 }
-
 describe("SkillsSection", () => {
   it("renders skill groups and their skills", async () => {
     await setup(true);
@@ -42,7 +38,7 @@ describe("SkillsSection", () => {
     expect(screen.getByRole("button", { name: /JavaScript/ })).toBeDisabled();
   });
 
-  it("adds an available skill through the modal", async () => {
+  it("adds a skill through the modal", async () => {
     const user = userEvent.setup();
 
     await setup(true);
@@ -56,15 +52,7 @@ describe("SkillsSection", () => {
     const selects = within(dialog).getAllByRole("combobox");
 
     await user.click(selects[0]);
-
-    const skillOptions = await screen.findAllByRole("option");
-    const availableSkillOption = skillOptions.find((option) => Boolean(option.textContent?.trim()));
-
-    expect(availableSkillOption).toBeDefined();
-
-    const skillName = availableSkillOption!.textContent!.trim();
-
-    await user.click(availableSkillOption!);
+    await user.click(screen.getByRole("option", { name: "Python" }));
 
     await user.click(selects[1]);
     await user.click(screen.getByRole("option", { name: "Expert" }));
@@ -73,7 +61,7 @@ describe("SkillsSection", () => {
 
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
 
-    expect(await screen.findByText(skillName)).toBeInTheDocument();
+    expect(screen.getByText("Python")).toBeInTheDocument();
   });
 
   it("updates the mastery level of a skill", async () => {

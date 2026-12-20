@@ -1,5 +1,6 @@
 export interface CvsDetailsProps {
   cvId: string;
+  activeTab?: CvTab;
 }
 
 export interface CvDetailsValues {

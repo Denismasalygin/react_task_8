@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { cvEditMiddleware } from "./cv-edit.middleware";
 
 import {
   addCvSkillController,
@@ -8,8 +9,8 @@ import {
 
 const router = Router();
 
-router.post("/:cvId", addCvSkillController);
-router.patch("/:cvId/:skillId", updateCvSkillController);
-router.delete("/:cvId/:skillId", deleteCvSkillController);
+router.post("/:cvId", cvEditMiddleware, addCvSkillController);
+router.patch("/:cvId/:skillId", cvEditMiddleware, updateCvSkillController);
+router.delete("/:cvId/:skillId", cvEditMiddleware, deleteCvSkillController);
 
 export default router;

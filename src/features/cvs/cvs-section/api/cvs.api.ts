@@ -23,6 +23,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export async function getCvs(params: GetCvsParams = {}): Promise<Cv[]> {
   const query = new URLSearchParams();
 
+  if (params.userId) query.set("userId", params.userId);
   if (params.search) query.set("search", params.search);
   if (params.sortBy) query.set("sortBy", params.sortBy);
   if (params.order) query.set("order", params.order);

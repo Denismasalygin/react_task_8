@@ -15,7 +15,7 @@ test("CV preview displays the saved language without visiting other tabs", async
   });
   expect(response.ok()).toBe(true);
   await page.reload();
-  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await page.getByRole("link", { name: "Preview", exact: true }).click();
   await expect(page.getByText("Polish", { exact: true })).toBeVisible();
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
 });

@@ -3,7 +3,8 @@ export interface Cv {
   name: string;
   education: string;
   description: string;
-  employeeEmail: string;
+  ownerId: string;
+  ownerName: string;
 }
 
 export interface CvFormValues {
@@ -12,7 +13,7 @@ export interface CvFormValues {
   description: string;
 }
 
-export type CvSortField = "name";
+export type CvSortField = "name" | "ownerName";
 
 export type SortDirection = "asc" | "desc";
 

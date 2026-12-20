@@ -34,6 +34,7 @@ export interface SkillsSectionProps {
 }
 
 export interface CvSkillsSectionProps {
+  isEditable: boolean;
   cvId: string;
   groups: SkillGroup[];
   setGroups: Dispatch<SetStateAction<SkillGroup[]>>;

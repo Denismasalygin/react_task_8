@@ -4,7 +4,14 @@ import { prisma } from "../../lib/prisma";
 
 export const allowedCvSortFields = ["name", "created_at"] as const;
 
+export const cvOwnerSelect = {
+  email: true,
+  profile: { select: { first_name: true, last_name: true } },
+  position: { select: { name: true } },
+} as const;
+
 const cvInclude = {
+  user: { select: cvOwnerSelect },
   skills: {
     include: {
       skill: {
@@ -14,11 +21,11 @@ const cvInclude = {
       },
     },
   },
-  languages: true,
+  languages: { include: { language: true } },
   projects: projectsWithEnvironment,
 };
 
-export const getCvs = async (userId: string, params: GetCvsParams) => {
+export const getCvs = async (userId: string | undefined, params: GetCvsParams) => {
   const { search, sortBy = "created_at", order = "desc" } = params;
 
   return prisma.cv.findMany({
@@ -35,11 +42,10 @@ export const getCvs = async (userId: string, params: GetCvsParams) => {
   });
 };
 
-export const getCvById = async (userId: string, cvId: string) => {
-  return prisma.cv.findFirst({
+export const getCvById = async (cvId: string) => {
+  return prisma.cv.findUnique({
     where: {
       id: cvId,
-      user_id: userId,
     },
     include: cvInclude,
   });

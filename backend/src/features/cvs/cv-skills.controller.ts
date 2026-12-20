@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import type { Request, Response } from "express";
 import { addCvSkill, deleteCvSkill, updateCvSkill } from "./cv-skills.service";
 
@@ -24,13 +25,18 @@ export const addCvSkillController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await addCvSkill(req.userId!, cvId, {
+    const cv = await addCvSkill(res.locals.cvOwnerId, cvId, {
       skillId: skillId.trim(),
       mastery,
     });
 
     res.status(201).json({ cv });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Skill is already assigned to this CV" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "CV_NOT_FOUND") {
       res.status(404).json({ message: "CV not found" });
       return;
@@ -71,13 +77,18 @@ export const updateCvSkillController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await updateCvSkill(req.userId!, cvId, cvSkillId, {
+    const cv = await updateCvSkill(res.locals.cvOwnerId, cvId, cvSkillId, {
       ...(skillId !== undefined && { skillId: skillId.trim() }),
       ...(mastery !== undefined && { mastery }),
     });
 
     res.status(200).json({ cv });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Skill is already assigned to this CV" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "CV_NOT_FOUND") {
       res.status(404).json({ message: "CV not found" });
       return;
@@ -98,7 +109,7 @@ export const deleteCvSkillController = async (req: Request, res: Response) => {
     const cvId = getParamId(req.params.cvId);
     const cvSkillId = getParamId(req.params.skillId);
 
-    const cv = await deleteCvSkill(req.userId!, cvId, cvSkillId);
+    const cv = await deleteCvSkill(res.locals.cvOwnerId, cvId, cvSkillId);
 
     res.status(200).json({ cv });
   } catch (error) {

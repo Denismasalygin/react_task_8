@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { getDepartments } from "@/features/employees/api/getDepartments";
 import { getPositions } from "@/features/employees/api/getPositions";
@@ -7,7 +8,8 @@ import type { EmployeeProfile } from "@/features/employees/api/getUserById.type"
 import type { Department } from "@/features/employees/api/getDepartments.type";
 import type { Position } from "@/features/employees/api/getPositions.type";
 
-export function useProfileData(userId: string) {
+export function useProfileData(userId: string, isEditable: boolean) {
+  const t = useTranslations("Profile");
   const [profileUser, setProfileUser] = useState<EmployeeProfile | null>(null);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [positions, setPositions] = useState<Position[]>([]);
@@ -26,12 +28,13 @@ export function useProfileData(userId: string) {
       try {
         const [userData, departmentsData, positionsData] = await Promise.all([
           getUserById(userId),
-          getDepartments(),
-          getPositions(),
+          isEditable ? getDepartments() : [],
+          isEditable ? getPositions() : [],
         ]);
 
         if (!isActive) return;
 
+        setError("");
         setProfileUser(userData);
         setDepartments(departmentsData);
         setPositions(positionsData);
@@ -39,7 +42,7 @@ export function useProfileData(userId: string) {
         console.error("Failed to load employee profile:", error);
 
         if (isActive) {
-          setError("Failed to load employee profile");
+          setError(t("loadError"));
         }
       } finally {
         if (isActive) {
@@ -53,10 +56,10 @@ export function useProfileData(userId: string) {
     return () => {
       isActive = false;
     };
-  }, [userId]);
+  }, [userId, isEditable, t]);
 
   return {
     data: { profileUser, departments, positions, isLoading, error },
-    handlers: { loadProfile, setProfileUser },
+    handlers: { loadProfile },
   };
 }

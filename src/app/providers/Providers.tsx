@@ -21,6 +21,11 @@ export default function Providers({ children }: ProvidersProps) {
       pathname,
     );
 
+  const guestPage = pathname === APP_ROUTES.login || pathname === APP_ROUTES.signup;
+  const canRender = guestPage
+    ? isAuthChecked && !isAuthenticated
+    : !protectedPage || (isAuthChecked && isAuthenticated);
+
   useEffect(() => {
     if (isAuthChecked) return;
 
@@ -40,15 +45,19 @@ export default function Providers({ children }: ProvidersProps) {
   }, [isAuthChecked, setUser, logout]);
 
   useEffect(() => {
-    if (isAuthChecked && !isAuthenticated && protectedPage) {
+    if (!isAuthChecked) return;
+
+    if (guestPage && isAuthenticated) {
+      router.replace(APP_ROUTES.employees);
+    } else if (protectedPage && !isAuthenticated) {
       router.replace(APP_ROUTES.login);
     }
-  }, [isAuthChecked, isAuthenticated, protectedPage, router]);
+  }, [guestPage, isAuthChecked, isAuthenticated, protectedPage, router]);
 
   return (
     <>
       <ThemeInitializer />
-      {(!protectedPage || (isAuthChecked && isAuthenticated)) && children}
+      {canRender && children}
     </>
   );
 }

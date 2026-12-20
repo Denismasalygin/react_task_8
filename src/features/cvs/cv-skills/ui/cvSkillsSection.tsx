@@ -13,7 +13,7 @@ import { useCvSkillsSave } from "../model/useCvSkillsSave";
 import { useCvSkillsRemoval } from "../model/useCvSkillsRemoval";
 import { useCvSkillsSubmission } from "../model/useCvSkillsSubmission";
 
-export function CvSkillsSection({ cvId, groups, setGroups }: CvSkillsSectionProps) {
+export function CvSkillsSection({ cvId, groups, setGroups, isEditable }: CvSkillsSectionProps) {
   const [actionError, setActionError] = useState<string | null>(null);
 
   const submission = useCvSkillsSubmission();
@@ -33,6 +33,7 @@ export function CvSkillsSection({ cvId, groups, setGroups }: CvSkillsSectionProp
 
   const form = useSkillsForm({
     groups,
+    isEditable,
     isRemoving: removal.isRemoving,
     isLoading: data.isLoading,
     isSubmitting: submission.isSubmitting,
@@ -62,6 +63,7 @@ export function CvSkillsSection({ cvId, groups, setGroups }: CvSkillsSectionProp
   if (data.isLoading) return <CircularProgress />;
   return (
     <SkillEditor
+      isEditable={isEditable}
       groups={groups}
       catalog={data.skillCatalog}
       form={form}

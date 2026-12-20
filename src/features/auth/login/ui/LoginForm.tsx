@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -21,8 +21,6 @@ export function LoginForm() {
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
   const [serverError, setServerError] = useState("");
 
@@ -35,12 +33,6 @@ export function LoginForm() {
       }),
     [t],
   );
-
-  useEffect(() => {
-    if (isAuthChecked && isAuthenticated) {
-      router.replace("/");
-    }
-  }, [isAuthChecked, isAuthenticated, router]);
 
   const {
     register,

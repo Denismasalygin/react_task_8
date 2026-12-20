@@ -1,6 +1,9 @@
+import type { useProfileData } from "./useProfileData";
+
 export interface ProfileEditFormProps {
   userId: string;
   isEditable: boolean;
+  profile: ReturnType<typeof useProfileData>;
 }
 
 export interface UpdateProfileRequest {

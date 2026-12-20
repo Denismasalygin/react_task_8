@@ -78,6 +78,11 @@
   font-weight: var(--font-weight-bold);
 }
 
+.search {
+  width: min(100%, 320px);
+  margin-bottom: var(--spacing-lg);
+}
+
 .tableWrapper {
   width: 100%;
   overflow-x: auto;

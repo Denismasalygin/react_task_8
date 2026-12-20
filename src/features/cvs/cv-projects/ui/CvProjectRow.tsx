@@ -17,25 +17,34 @@ function formatProjectDate(date: string | null, tillNow: string) {
 }
 
 import type { CvProjectRowProps } from "./CvProjectRow.type";
-export function CvProjectRow({ item, handleOpenUpdate, handleOpenMenu }: CvProjectRowProps) {
+export function CvProjectRow({
+  item,
+  isEditable,
+  handleOpenUpdate,
+  handleOpenMenu,
+}: CvProjectRowProps) {
   const t = useTranslations("cvs");
   return (
     <Box className={styles.projectRow}>
       <Box className={styles.projectMain}>
-        <Typography
-          className={`${styles.nameColumn} ${styles.projectNameButton}`}
-          onClick={() => handleOpenUpdate(item)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              handleOpenUpdate(item);
-            }
-          }}
-        >
-          {item.project.name}
-        </Typography>
+        {isEditable ? (
+          <Typography
+            className={`${styles.nameColumn} ${styles.projectNameButton}`}
+            onClick={() => handleOpenUpdate(item)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                handleOpenUpdate(item);
+              }
+            }}
+          >
+            {item.project.name}
+          </Typography>
+        ) : (
+          <Typography className={styles.nameColumn}>{item.project.name}</Typography>
+        )}
 
         <Typography className={styles.domainColumn}>{item.project.domain}</Typography>
 
@@ -48,14 +57,16 @@ export function CvProjectRow({ item, handleOpenUpdate, handleOpenMenu }: CvProje
         </Typography>
 
         <Box className={styles.menuColumn}>
-          <IconButton
-            size="small"
-            className={styles.menuButton}
-            aria-label={t("projectActions")}
-            onClick={(event) => handleOpenMenu(event, item.id)}
-          >
-            <MoreVertIcon />
-          </IconButton>
+          {isEditable && (
+            <IconButton
+              size="small"
+              className={styles.menuButton}
+              aria-label={t("projectActions")}
+              onClick={(event) => handleOpenMenu(event, item.id)}
+            >
+              <MoreVertIcon />
+            </IconButton>
+          )}
         </Box>
       </Box>
 

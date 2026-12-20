@@ -175,6 +175,10 @@ export default function EmployeesTable({
         isAdmin={isAdmin}
         canDelete={isAdmin && selectedEmployee?.id !== user?.id}
         onClose={handleCloseMenu}
+        onView={() => {
+          if (selectedEmployee) onViewEmployee(selectedEmployee);
+          handleCloseMenu();
+        }}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />

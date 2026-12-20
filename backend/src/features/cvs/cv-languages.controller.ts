@@ -22,7 +22,7 @@ export const addCvLanguageController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await addCvLanguage(req.userId!, cvId, {
+    const cv = await addCvLanguage(res.locals.cvOwnerId, cvId, {
       languageId: languageId.trim(),
       proficiency,
     });
@@ -68,7 +68,7 @@ export const updateCvLanguageController = async (req: Request, res: Response) =>
       return;
     }
 
-    const cv = await updateCvLanguage(req.userId!, cvId, cvLanguageId, {
+    const cv = await updateCvLanguage(res.locals.cvOwnerId, cvId, cvLanguageId, {
       ...(languageId !== undefined && { languageId: languageId.trim() }),
       ...(proficiency !== undefined && { proficiency }),
     });
@@ -95,7 +95,7 @@ export const deleteCvLanguageController = async (req: Request, res: Response) =>
     const cvId = getParamId(req.params.cvId);
     const cvLanguageId = getParamId(req.params.languageId);
 
-    const cv = await deleteCvLanguage(req.userId!, cvId, cvLanguageId);
+    const cv = await deleteCvLanguage(res.locals.cvOwnerId, cvId, cvLanguageId);
 
     res.status(200).json({ cv });
   } catch (error) {

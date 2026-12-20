@@ -153,6 +153,7 @@ model ProfileSkill {
   profile_id String
   profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
+  @@unique([profile_id, skill_id])
   @@map("profile_skills")
 }
 
@@ -166,6 +167,7 @@ model ProfileLanguage {
   profile_id String
   profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
+  @@unique([profile_id, language_id])
   @@map("profile_languages")
 }
 
@@ -179,6 +181,7 @@ model CvSkill {
   cv_id String
   cv    Cv     @relation(fields: [cv_id], references: [id], onDelete: Cascade)
 
+  @@unique([cv_id, skill_id])
   @@map("cv_skills")
 }
 

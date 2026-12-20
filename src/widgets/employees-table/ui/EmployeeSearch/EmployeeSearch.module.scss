@@ -1,51 +1,46 @@
 .search {
-  width: min(100%, 320px);
+  max-width: var(--size-420);
+}
 
-  :global(.MuiOutlinedInput-root) {
-    height: 40px;
-    padding: 8px 12px;
-    border-radius: 40px;
-    background-color: var(--color-background);
-    color: var(--color-text-primary);
-  }
+.search :global(.MuiOutlinedInput-root) {
+  height: var(--size-40);
+  padding-left: var(--spacing-14);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  border-radius: var(--radius-24);
+}
 
-  :global(.MuiOutlinedInput-notchedOutline) {
-    transition: border-color var(--transition-base);
-    border-color: var(--color-border-search);
-  }
+.search :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
 
-  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-    border-color: var(--color-border-search);
-  }
+.search :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
 
-  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-    border-color: var(--color-accent);
-    border-width: 1px;
-  }
+.search :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+}
 
-  :global(.MuiOutlinedInput-input) {
-    height: auto;
-    padding: 0;
-    font-family: var(--font-family-base), sans-serif;
-    font-size: var(--font-size-sm);
-    color: var(--color-text-primary);
-  }
+.search :global(.MuiInputBase-input) {
+  font-size: var(--font-size-small);
+}
 
-  :global(.MuiOutlinedInput-input::placeholder) {
-    color: var(--color-text-muted);
-    opacity: 1;
-  }
+.search :global(.MuiInputBase-input::placeholder) {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
 
-  :global(.MuiInputAdornment-root svg) {
-    color: var(--color-text-primary);
-    transition: color var(--transition-base);
-  }
+.icon {
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-right: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
 
-  :global(.MuiOutlinedInput-root:hover .MuiInputAdornment-root svg) {
-    color: var(--color-text-secondary);
-  }
-
-  :global(.MuiOutlinedInput-root.Mui-focused .MuiInputAdornment-root svg) {
-    color: var(--color-accent);
+@media (max-width: 768px) {
+  .search {
+    max-width: var(--size-320);
+    min-width: 0;
   }
 }

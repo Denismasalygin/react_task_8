@@ -13,6 +13,10 @@
     "collapse": "Collapse menu"
   },
   "Profile": {
+    "email": "Email",
+    "loading": "Loading profile",
+    "loadError": "Could not load the employee profile.",
+
     "title": "Profile",
     "employees": "Employees",
     "firstName": "First name",
@@ -29,6 +33,7 @@
     "requiredFieldsError": "First name and last name are required.",
     "saveError": "Failed to update profile.",
     "tabs": {
+      "cvs": "CVs",
       "profile": "Profile",
       "skills": "Skills",
       "languages": "Languages"
@@ -228,6 +233,8 @@
     }
   },
   "Languages": {
+    "searchCatalog": "Search languages",
+    "noCatalogResults": "No languages found",
     "loadError": "Failed to load languages",
     "empty": "No languages available",
     "saveError": "Failed to add language",
@@ -256,6 +263,8 @@
     }
   },
   "cvs": {
+    "sortAscending": "ascending",
+    "sortDescending": "descending",
     "title": "CVs",
     "search": "Search CVs",
     "create": "Create",
@@ -299,6 +308,8 @@
     "dateRequired": "Start date is required",
     "invalidDateError": "Enter a valid date",
     "futureDateError": "Date cannot be in the future",
+    "previewPrint": "Print",
+    "previewDownloadError": "Could not download the PDF.",
     "previewExportPdf": "Export PDF",
     "previewNotSpecified": "Not specified",
     "previewLanguageProficiency": "Language proficiency",

@@ -23,15 +23,18 @@ import { useTranslations } from "next-intl";
 import { useParticipationDialog } from "../model/useParticipationDialog";
 import { useCvProjects } from "../model/useCvProjects";
 
-import type { CvProjectsSectionProps } from "../model/cv-projects.type";
+import type { CvProjectsSectionProps, CvProjectSortField } from "../model/cv-projects.type";
 
 import { CvProjectDialog } from "../components/cv-project-dialog/cvProjectDialog";
 
 import styles from "./cvProjectsSection.module.css";
 
 import { CvProjectRow } from "./CvProjectRow";
+const columns: CvProjectSortField[] = ["projectName", "domain", "startDate", "endDate"];
+
 export function CvProjectsSection({
   cvId,
+  isEditable,
   projects: initialProjects,
   onUpdated,
 }: CvProjectsSectionProps) {
@@ -40,10 +43,10 @@ export function CvProjectsSection({
   const { data, state, handlers } = useCvProjects(cvId, initialProjects, onUpdated);
 
   const { projects, availableProjects } = data;
-  const { searchQuery, sortDirection, isLoading, error } = state;
+  const { searchQuery, sort, isLoading, error } = state;
   const {
     setSearchQuery,
-    handleSortByEndDate,
+    handleSort,
 
     handleDeleteProject,
   } = handlers;
@@ -100,15 +103,17 @@ export function CvProjectsSection({
           }}
         />
 
-        <Button
-          disableRipple
-          onClick={handleOpenCreate}
-          disabled={isLoading || availableProjects.length === 0}
-          className={`catalogAction ${styles.addButton}`}
-          startIcon={<AddIcon />}
-        >
-          <span className={styles.addLabel}>{t("addProject")}</span>
-        </Button>
+        {isEditable && (
+          <Button
+            disableRipple
+            onClick={handleOpenCreate}
+            disabled={isLoading || availableProjects.length === 0}
+            className={`catalogAction ${styles.addButton}`}
+            startIcon={<AddIcon />}
+          >
+            <span className={styles.addLabel}>{t("addProject")}</span>
+          </Button>
+        )}
       </Box>
 
       {error && (
@@ -122,44 +127,64 @@ export function CvProjectsSection({
           <CircularProgress />
         </Box>
       ) : (
-        <Box className={styles.table}>
-          <Box className={styles.tableHeader}>
-            <Typography className={styles.nameColumn}>{t("projectName")}</Typography>
+        <Box className={styles.tableScroll}>
+          <Box className={styles.table}>
+            <Box className={styles.tableHeader}>
+              {columns.map((field) => {
+                const direction = sort?.field === field ? sort.direction : null;
+                const sortLabel = direction
+                  ? t(direction === "asc" ? "sortAscending" : "sortDescending")
+                  : null;
 
-            <Typography className={styles.domainColumn}>{t("domain")}</Typography>
+                return (
+                  <button
+                    key={field}
+                    type="button"
+                    className={styles.sortButton}
+                    aria-pressed={direction !== null}
+                    aria-label={sortLabel ? `${t(field)}: ${sortLabel}` : t(field)}
+                    onClick={() => handleSort(field)}
+                  >
+                    {t(field)}
+                    {direction && (
+                      <ArrowDownwardIcon
+                        aria-hidden="true"
+                        className={direction === "asc" ? styles.sortAscending : undefined}
+                      />
+                    )}
+                  </button>
+                );
+              })}
 
-            <Typography className={styles.dateColumn}>{t("startDate")}</Typography>
+              <Box className={styles.menuColumn} />
+            </Box>
 
-            <button type="button" className={styles.sortButton} onClick={handleSortByEndDate}>
-              {t("endDate")}
-              <ArrowDownwardIcon
-                className={sortDirection === "asc" ? styles.sortAscending : styles.sortDescending}
-              />
-            </button>
-
-            <Box className={styles.menuColumn} />
+            {projects.length === 0 ? (
+              <Typography className={styles.empty}>{t("projectsEmpty")}</Typography>
+            ) : (
+              projects.map((item) => (
+                <CvProjectRow
+                  key={item.id}
+                  item={item}
+                  isEditable={isEditable}
+                  handleOpenUpdate={handleOpenUpdate}
+                  handleOpenMenu={handleOpenMenu}
+                />
+              ))
+            )}
           </Box>
-
-          {projects.length === 0 ? (
-            <Typography className={styles.empty}>{t("projectsEmpty")}</Typography>
-          ) : (
-            projects.map((item) => (
-              <CvProjectRow
-                key={item.id}
-                item={item}
-                handleOpenUpdate={handleOpenUpdate}
-                handleOpenMenu={handleOpenMenu}
-              />
-            ))
-          )}
         </Box>
       )}
 
-      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleCloseMenu}>
+      <Menu
+        anchorEl={menuAnchor}
+        open={isEditable && Boolean(menuAnchor)}
+        onClose={handleCloseMenu}
+      >
         <MenuItem onClick={handleDelete}>{t("delete")}</MenuItem>
       </Menu>
 
-      {isDialogOpen && (
+      {isEditable && isDialogOpen && (
         <CvProjectDialog
           key={`${dialogMode}-${selectedProject?.id ?? "new"}`}
           open={isDialogOpen}

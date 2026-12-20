@@ -6,6 +6,7 @@ import type { CvProjectDisplay } from "@/features/cvs/cv-projects/model/cv-proje
 export interface CvPreviewProps {
   cv: Cv;
   employeeName: string;
+  employeePosition?: string;
   skills: SkillGroup[];
   languages: CvLanguage[];
   projects: CvProjectDisplay[];

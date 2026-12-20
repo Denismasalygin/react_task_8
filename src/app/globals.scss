@@ -98,10 +98,6 @@
   --color-skill-expert: #ed8b25;
   --color-skill-master: #b03a3e;
 
-  --color-employee-add-button: var(--color-accent);
-  --color-employee-add-button-hover: #1565c0;
-  --color-employee-add-button-active: #0d47a1;
-
   --color-form-button: var(--color-accent);
   --color-form-button-hover: #1565c0;
   --color-form-button-cancel-hover: #b4d4f4;
@@ -303,10 +299,6 @@ html[data-theme="dark"] {
   --color-action: #60a5fa;
   --color-action-hover: #3b82f6;
 
-  --color-employee-add-button: #f65d25;
-  --color-employee-add-button-hover: #fa7a4d;
-  --color-employee-add-button-active: #d35a30;
-
   --color-form-button: #787676;
   --color-form-button-hover: #979494;
   --color-form-button-cancel-hover: #979494;
@@ -423,10 +415,6 @@ html[data-theme="dark"] .MuiOutlinedInput-notchedOutline {
     min-height: var(--size-52);
     margin: 0;
     padding-inline: var(--tablet-title-inset);
-  }
-
-  [data-theme-control] {
-    display: none;
   }
 }
 

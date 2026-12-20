@@ -14,7 +14,6 @@ import {
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
 
-import { useProfileData } from "../model/useProfileData";
 import { useProfileDraft } from "../model/useProfileDraft";
 import { useProfileAvatar } from "../model/useProfileAvatar";
 import { useProfileSave } from "../model/useProfileSave";
@@ -24,7 +23,7 @@ import { useLogout } from "../model/useLogout";
 import { ProfileInfo } from "./ProfileInfo";
 import styles from "./profileEditForm.module.css";
 
-export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
+export function ProfileEditForm({ userId, isEditable, profile }: ProfileEditFormProps) {
   const t = useTranslations("Profile");
 
   const currentUser = useAuthStore((state) => state.user);
@@ -32,20 +31,11 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
   const { handleLogout, isLoggingOut, logoutError } = useLogout();
   const isOwnProfile = currentUser?.id === userId;
 
-  const profile = useProfileData(userId);
   const draft = useProfileDraft();
   const avatarState = useProfileAvatar();
 
-  const {
-    profileUser,
-    departments,
-    positions,
-    error: loadError,
-    loadProfile,
-  } = {
-    ...profile.data,
-    ...profile.handlers,
-  };
+  const { profileUser, departments, positions } = profile.data;
+  const { loadProfile } = profile.handlers;
 
   const firstName = draft.state.firstNameDraft ?? profileUser?.profile?.first_name ?? "";
 
@@ -55,9 +45,11 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
 
   const positionId = draft.state.positionIdDraft ?? profileUser?.position?.id ?? "";
 
+  const email = draft.state.emailDraft ?? profileUser?.email ?? "";
   const avatar = avatarState.state.avatarPreview ?? profileUser?.profile?.avatar ?? null;
   const isDirty =
     Boolean(avatarState.state.avatarFile) ||
+    email !== (profileUser?.email ?? "") ||
     firstName !== (profileUser?.profile?.first_name ?? "") ||
     lastName !== (profileUser?.profile?.last_name ?? "") ||
     departmentId !== (profileUser?.department?.id ?? "") ||
@@ -65,6 +57,7 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
 
   const { isSaving, saveError, handleUpdate } = useProfileSave({
     userId,
+    isEditable,
     isOwnProfile,
     currentUser,
     profile: {
@@ -76,6 +69,7 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
     form: {
       firstName,
       lastName,
+      email,
       departmentId,
       positionId,
       avatarFile: avatarState.state.avatarFile,
@@ -101,6 +95,17 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
         handleLogout={handleLogout}
       />
       <Box className={styles.fieldsGrid}>
+        {isEditable && !isOwnProfile && (
+          <TextField
+            className={styles.field}
+            label={t("email")}
+            value={email}
+            type="email"
+            onChange={(event) => draft.handlers.setEmailDraft(event.target.value)}
+            fullWidth
+          />
+        )}
+
         <TextField
           className={styles.field}
           label={t("firstName")}
@@ -129,6 +134,7 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
               label={t("department")}
               onChange={(event) => draft.handlers.setDepartmentIdDraft(event.target.value)}
             >
+              <MenuItem value="">—</MenuItem>
               {departments.map((item) => (
                 <MenuItem key={item.id} value={item.id}>
                   {item.name}
@@ -141,7 +147,7 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
             fullWidth
             className={styles.field}
             label={t("department")}
-            value={departments.find((item) => item.id === departmentId)?.name ?? "—"}
+            value={profileUser?.department?.name ?? "—"}
             slotProps={{ input: { readOnly: true } }}
           />
         )}
@@ -156,6 +162,7 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
               label={t("position")}
               onChange={(event) => draft.handlers.setPositionIdDraft(event.target.value)}
             >
+              <MenuItem value="">—</MenuItem>
               {positions.map((item) => (
                 <MenuItem key={item.id} value={item.id}>
                   {item.name}
@@ -168,15 +175,13 @@ export function ProfileEditForm({ userId, isEditable }: ProfileEditFormProps) {
             fullWidth
             className={styles.field}
             label={t("position")}
-            value={positions.find((item) => item.id === positionId)?.name ?? "—"}
+            value={profileUser?.position?.name ?? "—"}
             slotProps={{ input: { readOnly: true } }}
           />
         )}
       </Box>
 
-      {(saveError || loadError) && (
-        <Typography className={styles.avatarError}>{saveError || loadError}</Typography>
-      )}
+      {saveError && <Typography className={styles.avatarError}>{saveError}</Typography>}
 
       {logoutError && <Typography className={styles.avatarError}>{logoutError}</Typography>}
 

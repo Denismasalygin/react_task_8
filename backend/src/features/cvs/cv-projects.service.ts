@@ -1,3 +1,4 @@
+import { cvOwnerSelect } from "./cvs.service";
 import { projectsWithEnvironment } from "../projects/environment";
 import type { UpdateCvProjectData } from "./cv-projects.service.type";
 import { prisma } from "../../lib/prisma";
@@ -40,8 +41,9 @@ export const addCvProject = async (userId: string, cvId: string, projectId: stri
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
+      languages: { include: { language: true } },
       projects: projectsWithEnvironment,
     },
   });
@@ -84,8 +86,9 @@ export const updateCvProject = async (
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
+      languages: { include: { language: true } },
       projects: projectsWithEnvironment,
     },
   });
@@ -122,8 +125,9 @@ export const deleteCvProject = async (userId: string, cvId: string, cvProjectId:
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
+      languages: { include: { language: true } },
       projects: projectsWithEnvironment,
     },
   });

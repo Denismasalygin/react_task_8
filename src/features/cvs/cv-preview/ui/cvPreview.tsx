@@ -11,12 +11,15 @@ import type { CvPreviewProps } from "../model/cv-preview.type";
 
 import styles from "./cvPreview.module.css";
 
-export function CvPreview({ cv, employeeName, skills, languages, projects }: CvPreviewProps) {
+export function CvPreview({
+  cv,
+  employeeName,
+  employeePosition,
+  skills,
+  languages,
+  projects,
+}: CvPreviewProps) {
   const t = useTranslations("cvs");
-
-  const handleExport = () => {
-    window.print();
-  };
 
   return (
     <Box className={styles.previewPage}>
@@ -24,13 +27,16 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
         <Box className={styles.documentHeader}>
           <Box>
             <Typography className={styles.employeeName}>{employeeName}</Typography>
+            {employeePosition && (
+              <Typography className={styles.professionalTitle}>{employeePosition}</Typography>
+            )}
             <Typography className={styles.professionalTitle}>{cv.name}</Typography>
           </Box>
 
           <Button
             variant="outlined"
             startIcon={<FileDownloadOutlinedIcon />}
-            onClick={handleExport}
+            onClick={() => window.print()}
             className={styles.exportButton}
           >
             {t("previewExportPdf")}
@@ -54,7 +60,9 @@ export function CvPreview({ cv, employeeName, skills, languages, projects }: CvP
                 {!languages.length && <Typography>{t("previewNotSpecified")}</Typography>}
                 {languages.map((language) => (
                   <Box key={language.id} className={styles.languageItem}>
-                    <Typography className={styles.languageName}>{language.name}</Typography>
+                    <Typography className={styles.languageName}>
+                      {language.language.name}
+                    </Typography>
                     <Typography className={styles.languageLevel}>{language.proficiency}</Typography>
                   </Box>
                 ))}

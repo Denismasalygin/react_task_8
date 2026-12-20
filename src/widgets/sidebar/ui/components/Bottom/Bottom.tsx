@@ -1,20 +1,20 @@
 "use client";
 
 import clsx from "clsx";
-import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { APP_ROUTES, getUserProfilePath } from "@/shared/constants/app-routes";
 
 import { Avatar } from "@mui/material";
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
 import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
+import ThemeSwitch from "@/features/theme-switcher/ui/ThemeSwitch";
 
 import type { BottomProps } from "./BottomProps.type";
 import styles from "../../Sidebar.module.scss";
 
 export default function Bottom({ collapsed }: BottomProps) {
-  const locale = useLocale();
   const router = useRouter();
 
   const user = useAuthStore((state) => state.user);
@@ -29,15 +29,18 @@ export default function Bottom({ collapsed }: BottomProps) {
 
   const handleProfileClick = () => {
     if (user) {
-      router.push(`/${locale}/users/${user.id}/profile`);
+      router.push(getUserProfilePath(user.id));
       return;
     }
 
-    router.push(`/${locale}/auth/login`);
+    router.push(APP_ROUTES.login);
   };
 
   return (
     <div className={styles.bottom}>
+      <div className={styles.themeControl}>
+        <ThemeSwitch />
+      </div>
       <LanguageSwitcher collapsed={collapsed} />
 
       <button

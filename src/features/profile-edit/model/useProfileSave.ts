@@ -7,6 +7,7 @@ import type { UseProfileSaveOptions } from "./useProfileSave.type";
 
 export function useProfileSave({
   userId,
+  isEditable,
   isOwnProfile,
   currentUser,
   profile,
@@ -19,7 +20,7 @@ export function useProfileSave({
   const [saveError, setSaveError] = useState("");
 
   const handleUpdate = async () => {
-    if (!profile.profileUser) return;
+    if (!isEditable || !profile.profileUser) return;
 
     if (!form.firstName.trim() || !form.lastName.trim()) {
       setSaveError(t("requiredFieldsError"));
@@ -79,12 +80,13 @@ export function useProfileSave({
 
         await profile.loadProfile();
       } else {
-        const response = await apiFetch(`/users/${userId}`, {
+        const response = await apiFetch(`/users/${encodeURIComponent(userId)}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            email: form.email.trim(),
             first_name,
             last_name,
             department_id: form.departmentId || null,

@@ -40,6 +40,10 @@
   display: inline;
 }
 
+.tableScroll {
+  overflow-x: auto;
+}
+
 .table {
   width: 100%;
   min-width: 0;
@@ -87,15 +91,12 @@
 .sortButton svg {
   width: var(--size-16);
   height: var(--size-16);
+  flex-shrink: 0;
   transition: transform var(--transition-normal);
 }
 
 .sortAscending {
   transform: rotate(180deg);
-}
-
-.sortDescending {
-  transform: rotate(0);
 }
 
 .projectRow {
@@ -195,16 +196,8 @@
     height: var(--size-24);
   }
 
-  .tableHeader,
-  .projectMain {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--size-36);
-    column-gap: var(--spacing-lg);
-  }
-
-  .tableHeader > .dateColumn,
-  .tableHeader > .sortButton,
-  .projectMain > .dateColumn {
-    display: none;
+  .table {
+    min-width: 540px;
   }
 
   .description,
@@ -227,6 +220,10 @@
   .tableHeader,
   .projectMain {
     column-gap: var(--spacing-10);
+  }
+
+  .tableHeader {
+    padding-inline: var(--spacing-sm);
   }
 
   .projectRow {

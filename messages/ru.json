@@ -13,6 +13,10 @@
     "collapse": "Свернуть меню"
   },
   "Profile": {
+    "email": "Почта",
+    "loading": "Загрузка профиля",
+    "loadError": "Не удалось загрузить профиль сотрудника.",
+
     "title": "Профиль",
     "employees": "Сотрудники",
     "firstName": "Имя",
@@ -29,6 +33,7 @@
     "requiredFieldsError": "Имя и фамилия обязательны для заполнения.",
     "saveError": "Не удалось обновить профиль.",
     "tabs": {
+      "cvs": "Резюме",
       "profile": "Профиль",
       "skills": "Навыки",
       "languages": "Языки"
@@ -228,6 +233,8 @@
     }
   },
   "Languages": {
+    "searchCatalog": "Поиск языков",
+    "noCatalogResults": "Языки не найдены",
     "loadError": "Не удалось загрузить языки",
     "empty": "Список языков пуст",
     "saveError": "Не удалось добавить язык",
@@ -256,6 +263,8 @@
     }
   },
   "cvs": {
+    "sortAscending": "по возрастанию",
+    "sortDescending": "по убыванию",
     "title": "Резюме",
     "search": "Поиск резюме",
     "create": "Создать",
@@ -299,6 +308,8 @@
     "dateRequired": "Укажите дату начала",
     "invalidDateError": "Введите корректную дату",
     "futureDateError": "Дата не может быть в будущем",
+    "previewPrint": "Печать",
+    "previewDownloadError": "Не удалось скачать PDF.",
     "previewExportPdf": "Экспорт PDF",
     "previewNotSpecified": "Не указано",
     "previewLanguageProficiency": "Владение языками",

@@ -64,6 +64,7 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
     Number.isSafeInteger(limit) && limit! > 0 ? Math.min(limit!, MAX_LIMIT) : DEFAULT_LIMIT;
 
   const normalizedSearch = search?.trim().slice(0, 100);
+  const nameParts = normalizedSearch?.split(/\s+/) ?? [];
 
   const where: Prisma.UserWhereInput = normalizedSearch
     ? {
@@ -76,10 +77,9 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
           {
             profile: {
               is: {
-                OR: [
-                  { first_name: { contains: normalizedSearch } },
-                  { last_name: { contains: normalizedSearch } },
-                ],
+                AND: nameParts.map((part) => ({
+                  OR: [{ first_name: { contains: part } }, { last_name: { contains: part } }],
+                })),
               },
             },
           },

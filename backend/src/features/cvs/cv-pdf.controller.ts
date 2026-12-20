@@ -5,7 +5,7 @@ export const exportCvPdfController = async (req: Request, res: Response) => {
   try {
     const cvId = Array.isArray(req.params.cvId) ? req.params.cvId[0] : req.params.cvId;
 
-    const pdfBuffer = await exportCvPdf(req.userId!, cvId);
+    const pdfBuffer = await exportCvPdf(cvId);
 
     res
       .status(200)

@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import type { Request, Response } from "express";
 import {
   addProfileLanguage,
@@ -52,6 +53,11 @@ export const addProfileLanguageController = async (req: Request, res: Response) 
 
     res.status(201).json({ profile });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Language is already assigned to this profile" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "PROFILE_NOT_FOUND") {
       res.status(404).json({ message: "Profile not found" });
       return;
@@ -101,6 +107,11 @@ export const updateProfileLanguageController = async (req: Request, res: Respons
 
     res.status(200).json({ profile });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Language is already assigned to this profile" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "PROFILE_NOT_FOUND") {
       res.status(404).json({ message: "Profile not found" });
       return;

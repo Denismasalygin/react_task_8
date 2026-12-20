@@ -3,6 +3,7 @@ export interface EmployeeActionsMenuProps {
   isAdmin: boolean;
   canDelete: boolean;
   onClose: () => void;
+  onView: () => void;
   onEdit: () => void;
   onDelete: () => void;
 }

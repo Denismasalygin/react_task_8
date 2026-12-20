@@ -22,33 +22,46 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 import styles from "./cvsSection.module.css";
 
+import type { CvSortField } from "../model/cvs.type";
 import type { CvTableProps } from "./CvTable.type";
-export function CvTable({ filters, isLoading, error, handleOpenCv, handleOpenMenu }: CvTableProps) {
+export function CvTable({
+  filters,
+  isLoading,
+  error,
+  canManage,
+  handleOpenCv,
+  handleOpenMenu,
+}: CvTableProps) {
   const t = useTranslations("cvs");
+  const sortButton = (field: CvSortField, label: string) => (
+    <Button
+      aria-pressed={filters.state.sortField === field}
+      onClick={() => filters.handlers.handleSort(field)}
+      className={styles.sortButton}
+      endIcon={
+        filters.state.sortField === field &&
+        (filters.state.sortDirection === "asc" ? (
+          <KeyboardArrowUpIcon />
+        ) : (
+          <KeyboardArrowDownIcon />
+        ))
+      }
+    >
+      {label}
+    </Button>
+  );
   return (
     <Paper className={styles.tableContainer} elevation={0}>
       <Table className={styles.table}>
         <TableHead>
           <TableRow className={styles.tableHeadRow}>
-            <TableCell className={styles.nameColumn}>
-              <Button
-                onClick={() => filters.handlers.handleSort("name")}
-                className={styles.sortButton}
-                endIcon={
-                  filters.state.sortDirection === "asc" ? (
-                    <KeyboardArrowUpIcon />
-                  ) : (
-                    <KeyboardArrowDownIcon />
-                  )
-                }
-              >
-                {t("name")}
-              </Button>
-            </TableCell>
+            <TableCell className={styles.nameColumn}>{sortButton("name", t("name"))}</TableCell>
 
             <TableCell className={styles.educationColumn}>{t("education")}</TableCell>
 
-            <TableCell className={styles.employeeColumn}>{t("employer")}</TableCell>
+            <TableCell className={styles.employeeColumn}>
+              {sortButton("ownerName", t("employer"))}
+            </TableCell>
 
             <TableCell className={styles.actionsColumn} />
           </TableRow>
@@ -86,16 +99,18 @@ export function CvTable({ filters, isLoading, error, handleOpenCv, handleOpenMen
 
                   <TableCell className={styles.educationCell}>{cv.education || "—"}</TableCell>
 
-                  <TableCell className={styles.employeeCell}>{cv.employeeEmail}</TableCell>
+                  <TableCell className={styles.employeeCell}>{cv.ownerName}</TableCell>
 
                   <TableCell className={styles.actionsCell}>
-                    <IconButton
-                      onClick={(event) => handleOpenMenu(event, cv.id)}
-                      className={styles.menuButton}
-                      aria-label={t("actions")}
-                    >
-                      <MoreVertIcon />
-                    </IconButton>
+                    {canManage(cv.ownerId) && (
+                      <IconButton
+                        onClick={(event) => handleOpenMenu(event, cv.id)}
+                        className={styles.menuButton}
+                        aria-label={t("actions")}
+                      >
+                        <MoreVertIcon />
+                      </IconButton>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

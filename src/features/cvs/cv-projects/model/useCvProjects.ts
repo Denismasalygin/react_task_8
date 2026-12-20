@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -12,10 +13,18 @@ import type {
   CvProject,
   CvProjectDisplay,
   CvProjectFormValues,
-  CvProjectSortDirection,
+  CvProjectSort,
+  CvProjectSortField,
 } from "./cv-projects.type";
 
 import type { Cv } from "@/features/cvs/cvs-section/api/cvs.api.type";
+
+const sortValue: Record<CvProjectSortField, (item: CvProjectDisplay) => string> = {
+  projectName: (item) => item.project.name,
+  domain: (item) => item.project.domain,
+  startDate: (item) => item.startDate,
+  endDate: (item) => item.endDate ?? "9999-12-31",
+};
 
 const formatDate = (value: string) => new Date(value).toISOString();
 
@@ -33,7 +42,8 @@ function projectDetails(values: CvProjectFormValues) {
 export function useCvProjects(cvId: string, projects: CvProject[], onUpdated: (cv: Cv) => void) {
   const [availableProjects, setAvailableProjects] = useState<AvailableProject[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortDirection, setSortDirection] = useState<CvProjectSortDirection>("desc");
+  const [sort, setSort] = useState<CvProjectSort | null>(null);
+  const locale = useLocale();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -71,7 +81,7 @@ export function useCvProjects(cvId: string, projects: CvProject[], onUpdated: (c
   const displayedProjects = useMemo<CvProjectDisplay[]>(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return projects
+    const filteredProjects = projects
       .map((participation) => {
         const project = availableProjects.find((item) => item.id === participation.projectId);
 
@@ -91,18 +101,23 @@ export function useCvProjects(cvId: string, projects: CvProject[], onUpdated: (c
           project.description.toLowerCase().includes(query) ||
           responsibilities.some((item) => item.toLowerCase().includes(query))
         );
-      })
-      .sort((first, second) => {
-        const firstDate = first.endDate ?? "9999-12-31";
-        const secondDate = second.endDate ?? "9999-12-31";
-        const comparison = firstDate.localeCompare(secondDate);
-
-        return sortDirection === "asc" ? comparison : -comparison;
       });
-  }, [projects, availableProjects, searchQuery, sortDirection]);
 
-  const handleSortByEndDate = () => {
-    setSortDirection((previous) => (previous === "asc" ? "desc" : "asc"));
+    if (!sort) return filteredProjects;
+
+    const value = sortValue[sort.field];
+    const collator = new Intl.Collator(locale, { sensitivity: "base" });
+    const direction = sort.direction === "asc" ? 1 : -1;
+    return filteredProjects.sort(
+      (first, second) => direction * collator.compare(value(first), value(second)),
+    );
+  }, [projects, availableProjects, searchQuery, sort, locale]);
+
+  const handleSort = (field: CvProjectSortField) => {
+    setSort((previous) => {
+      if (previous?.field !== field) return { field, direction: "asc" };
+      return previous.direction === "asc" ? { field, direction: "desc" } : null;
+    });
   };
 
   const handleAddProject = async (values: CvProjectFormValues) => {
@@ -165,13 +180,13 @@ export function useCvProjects(cvId: string, projects: CvProject[], onUpdated: (c
     },
     state: {
       searchQuery,
-      sortDirection,
+      sort,
       isLoading,
       error,
     },
     handlers: {
       setSearchQuery,
-      handleSortByEndDate,
+      handleSort,
       handleAddProject,
       handleUpdateProject,
       handleDeleteProject,

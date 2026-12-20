@@ -5,6 +5,11 @@ export interface Cv {
   description: string | null;
   created_at: string;
   user_id: string;
+  user: {
+    email: string;
+    profile: { first_name: string; last_name: string } | null;
+    position: { name: string } | null;
+  };
   skills: CvSkill[];
   languages: CvLanguage[];
   projects: CvProject[];
@@ -28,7 +33,7 @@ export interface CvSkill {
 
 export interface CvLanguage {
   id: string;
-  name: string;
+  language: { name: string };
   proficiency: string;
   cv_id: string;
 }
@@ -55,6 +60,7 @@ export interface CreateCvData {
 }
 export type UpdateCvData = Partial<CreateCvData>;
 export interface GetCvsParams {
+  userId?: string;
   search?: string;
   sortBy?: "name" | "created_at";
   order?: "asc" | "desc";

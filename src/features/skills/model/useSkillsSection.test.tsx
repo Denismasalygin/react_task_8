@@ -9,16 +9,13 @@ import { NextIntlClientProvider } from "next-intl";
 import messages from "../../../../messages/en.json";
 import { setupSkillApi } from "./testSkills";
 import { useProfileSkillActions } from "./useProfileSkillActions";
-
 vi.mock("../api/skills.api");
 setupSkillApi();
-
 async function setup(editable: boolean) {
   const { result } = renderHook(
     () => {
       const data = useSkillsSection("user");
       const actions = useProfileSkillActions("user", editable, data);
-
       return { data, ...actions };
     },
     {
@@ -29,35 +26,24 @@ async function setup(editable: boolean) {
       ),
     },
   );
-
   await waitFor(() => expect(result.current.data.groups).toHaveLength(2));
-
   return { result };
 }
-
 describe("useSkillsSection", () => {
   it("initializes with groups and available skills", async () => {
     const { result } = await setup(true);
 
     expect(result.current.data.groups).toEqual(INITIAL_GROUPS_MOCK);
-
-    const availableSkills = result.current.data.catalog.filter(
-      (item) =>
-        !result.current.data.groups.some((group) =>
-          group.skills.some((skill) => skill.name === item.name),
-        ),
-    );
-
-    expect(availableSkills.length).toBeGreaterThan(0);
-
     expect(
-      availableSkills.every(
-        (item) =>
-          !result.current.data.groups.some((group) =>
-            group.skills.some((skill) => skill.name === item.name),
-          ),
-      ),
-    ).toBe(true);
+      result.current.data.catalog
+        .filter(
+          (item) =>
+            !result.current.data.groups.some((group) =>
+              group.skills.some((skill) => skill.name === item.name),
+            ),
+        )
+        .map((skill) => skill.name),
+    ).toEqual(["Python", "Next.js"]);
   });
 
   it("opens the add modal and resets selected values", async () => {
@@ -80,18 +66,9 @@ describe("useSkillsSection", () => {
   it("adds a skill to the corresponding group", async () => {
     const { result } = await setup(true);
 
-    const availableSkill = result.current.data.catalog.find(
-      (item) =>
-        !result.current.data.groups.some((group) =>
-          group.skills.some((skill) => skill.name === item.name),
-        ),
-    );
-
-    expect(availableSkill).toBeDefined();
-
     act(() => {
       result.current.form.handlers.handleAdd();
-      result.current.form.handlers.setSelectedSkillId(availableSkill!.name);
+      result.current.form.handlers.setSelectedSkillId("Python");
       result.current.form.handlers.setSelectedMastery(SkillMastery.Expert);
     });
 
@@ -101,17 +78,14 @@ describe("useSkillsSection", () => {
       await result.current.onConfirm();
     });
 
-    const skillGroup = result.current.data.groups.find(
-      (group) => group.id === availableSkill!.categoryId,
-    );
+    const programmingGroup = result.current.data.groups.find((group) => group.id === "programming");
 
-    expect(skillGroup?.skills).toContainEqual(
+    expect(programmingGroup?.skills).toContainEqual(
       expect.objectContaining({
-        name: availableSkill!.name,
+        name: "Python",
         mastery: SkillMastery.Expert,
       }),
     );
-
     expect(result.current.form.modalMode).toBeNull();
   });
 
@@ -148,7 +122,6 @@ describe("useSkillsSection", () => {
     act(() => {
       result.current.removal.handleStartRemoving();
     });
-
     act(() => {
       result.current.removal.handleToggleRemoval("1");
       result.current.removal.handleToggleRemoval("3");
@@ -174,7 +147,6 @@ describe("useSkillsSection", () => {
     act(() => {
       result.current.removal.handleStartRemoving();
     });
-
     act(() => {
       result.current.removal.handleToggleRemoval("1");
       result.current.removal.handleCancelRemoving();

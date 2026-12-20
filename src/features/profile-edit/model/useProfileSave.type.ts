@@ -5,6 +5,7 @@ import type { EmployeeProfile } from "@/features/employees/api/getUserById.type"
 
 export interface UseProfileSaveOptions {
   userId: string;
+  isEditable: boolean;
   isOwnProfile: boolean;
   currentUser: User | null;
   profile: {
@@ -16,6 +17,7 @@ export interface UseProfileSaveOptions {
   form: {
     firstName: string;
     lastName: string;
+    email: string;
     departmentId: string;
     positionId: string;
     avatarFile: File | null;

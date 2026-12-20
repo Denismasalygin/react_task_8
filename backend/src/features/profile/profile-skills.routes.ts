@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { profileTargetMiddleware } from "./profile-target.middleware";
 import {
   addProfileSkillController,
   deleteProfileSkillController,
@@ -6,6 +7,8 @@ import {
 } from "./profile-skills.controller";
 
 const router = Router();
+
+router.use(profileTargetMiddleware);
 
 router.post("/", addProfileSkillController);
 router.patch("/:skillId", updateProfileSkillController);

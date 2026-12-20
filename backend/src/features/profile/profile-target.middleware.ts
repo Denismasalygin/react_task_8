@@ -1,19 +1,20 @@
 import type { Request, Response, NextFunction } from "express";
+import { adminMiddleware } from "../../middlewares/admin.middleware";
 
 export const profileTargetMiddleware = (req: Request, res: Response, next: NextFunction) => {
-  const targetUserId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+  const targetUserId = req.query.userId ?? req.body?.userId ?? req.userId;
 
-  if (!targetUserId) {
-    res.status(400).json({ message: "User ID is required" });
+  if (typeof targetUserId !== "string" || !targetUserId.trim()) {
+    res.status(400).json({ message: "Invalid user ID" });
     return;
   }
 
-  if (req.userRole !== "Admin" && req.userId !== targetUserId) {
-    res.status(403).json({ message: "You cannot edit this profile" });
+  res.locals.profileUserId = targetUserId;
+
+  if (targetUserId === req.userId) {
+    next();
     return;
   }
 
-  req.userId = targetUserId;
-
-  next();
+  return adminMiddleware(req, res, next);
 };

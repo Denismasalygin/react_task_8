@@ -1,56 +1,51 @@
 "use client";
 import type { ProfilePageProps } from "./profilePage.type";
 
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Box, Breadcrumbs, Link, Tab, Tabs, Typography, SvgIcon } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Breadcrumbs,
+  CircularProgress,
+  Link,
+  Tab,
+  Tabs,
+  Typography,
+  SvgIcon,
+} from "@mui/material";
 
 import { ProfileEditForm } from "@/features/profile-edit/ui/profileEditForm";
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { SkillsSection } from "@/features/skills/ui/skillsSection";
+import { CvsSection } from "@/features/cvs/cvs-section/ui/cvsSection";
 import { LanguagesSection } from "@/features/languages/ui/languagesSection";
-import { getUserById } from "@/features/employees/api/getUserById";
+import { useProfileData } from "@/features/profile-edit/model/useProfileData";
+import { EmployeeRole } from "@/features/employees/model/employee-role.enum";
+import { Link as LocalizedLink } from "@/i18n/navigation";
+import { APP_ROUTES } from "@/shared/constants/app-routes";
 
 import styles from "./profilePage.module.css";
 
-export default function ProfilePage({ userId }: ProfilePageProps) {
-  const [activeTab, setActiveTab] = useState(0);
-  const [employeeName, setEmployeeName] = useState("");
+const tabs = ["profile", "skills", "languages", "cvs"] as const;
 
+export default function ProfilePage({ userId, activeTab = "profile" }: ProfilePageProps) {
   const currentUser = useAuthStore((state) => state.user);
   const t = useTranslations("Profile");
 
-  const isEditable = currentUser?.id === userId || currentUser?.role === "Admin";
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadEmployee = async () => {
-      try {
-        const employee = await getUserById(userId);
-
-        if (!isMounted) return;
-
-        const firstName = employee.profile?.first_name ?? "";
-        const lastName = employee.profile?.last_name ?? "";
-
-        setEmployeeName([firstName, lastName].filter(Boolean).join(" "));
-      } catch (error) {
-        console.error("Failed to load employee name:", error);
-      }
-    };
-
-    void loadEmployee();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [userId]);
+  const isEditable = currentUser?.id === userId || currentUser?.role === EmployeeRole.Admin;
+  const profile = useProfileData(userId, isEditable);
+  const { profileUser, isLoading, error } = profile.data;
+  const employeeName = profileUser?.profile?.full_name || profileUser?.email;
 
   return (
     <Box className={styles.page}>
       <Breadcrumbs className={styles.breadcrumbs} separator="›">
-        <Link underline="hover" href="/employees" className={styles.breadcrumbLink}>
+        <Link
+          component={LocalizedLink}
+          underline="hover"
+          href={APP_ROUTES.employees}
+          className={styles.breadcrumbLink}
+        >
           {t("employees")}
         </Link>
 
@@ -58,26 +53,42 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
           <SvgIcon className={styles.employeeIcon} viewBox="0 0 24 24">
             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
           </SvgIcon>
-          {employeeName || "..."}
+          {employeeName || t("title")}
         </Typography>
       </Breadcrumbs>
 
-      <Tabs
-        value={activeTab}
-        onChange={(_, newValue: number) => setActiveTab(newValue)}
-        className={styles.tabs}
-        classes={{ indicator: styles.indicator }}
-      >
-        <Tab label={t("tabs.profile")} className={styles.tab} />
-        <Tab label={t("tabs.skills")} className={styles.tab} />
-        <Tab label={t("tabs.languages")} className={styles.tab} />
-      </Tabs>
+      {isLoading && <CircularProgress aria-label={t("loading")} />}
 
-      {activeTab === 0 && <ProfileEditForm userId={userId} isEditable={isEditable} />}
+      {error && <Alert severity="error">{error}</Alert>}
 
-      {activeTab === 1 && <SkillsSection userId={userId} isEditable={isEditable} />}
+      {profileUser && (
+        <>
+          <Tabs value={activeTab} className={styles.tabs} classes={{ indicator: styles.indicator }}>
+            {tabs.map((tab) => (
+              <Tab
+                key={tab}
+                value={tab}
+                label={t(`tabs.${tab}`)}
+                className={styles.tab}
+                component={LocalizedLink}
+                href={`/users/${encodeURIComponent(userId)}/${tab}`}
+              />
+            ))}
+          </Tabs>
 
-      {activeTab === 2 && <LanguagesSection userId={userId} isEditable={isEditable} />}
+          {activeTab === "profile" && (
+            <ProfileEditForm userId={userId} isEditable={isEditable} profile={profile} />
+          )}
+
+          {activeTab === "skills" && <SkillsSection userId={userId} isEditable={isEditable} />}
+
+          {activeTab === "cvs" && <CvsSection key={userId} userId={userId} />}
+
+          {activeTab === "languages" && (
+            <LanguagesSection userId={userId} isEditable={isEditable} />
+          )}
+        </>
+      )}
     </Box>
   );
 }

@@ -1,8 +1,10 @@
+import { cvOwnerSelect } from "./cvs.service";
 import type { UpdateCvSkillData, AddCvSkillData } from "./cv-skills.service.type";
 import { prisma } from "../../lib/prisma";
 import { projectsWithEnvironment } from "../projects/environment";
 
 const cvInclude = {
+  user: { select: cvOwnerSelect },
   skills: {
     include: {
       skill: {

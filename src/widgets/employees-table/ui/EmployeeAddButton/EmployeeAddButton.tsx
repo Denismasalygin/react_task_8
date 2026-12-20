@@ -17,10 +17,11 @@ export default function EmployeeAddButton({ isAdmin, onClick }: EmployeeAddButto
       disableRipple
       startIcon={<Add />}
       onClick={onClick}
-      className={styles.addButton}
+      aria-label={t("addEmployee")}
+      className={`catalogAction ${styles.addButton}`}
       data-testid="employee-add-button"
     >
-      {t("addEmployee")}
+      <span className={styles.label}>{t("addEmployee")}</span>
     </Button>
   );
 }

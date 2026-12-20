@@ -7,8 +7,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .paper {
@@ -41,6 +41,7 @@
     white-space: normal;
     overflow-wrap: anywhere;
     vertical-align: middle;
+    border-bottom-color: var(--color-border);
 
     color: var(--color-text-table);
     font-size: var(--font-size-sm);
@@ -117,7 +118,21 @@
   }
 }
 
+@media (min-width: 769px) {
+  .table :global(.MuiTableCell-root) {
+    padding-inline: var(--spacing-lg);
+  }
+
+  .table :global(.MuiTableCell-body) {
+    height: 72px;
+  }
+}
+
 @media (max-width: 768px) {
+  .toolbar {
+    padding-inline: var(--tablet-title-inset);
+  }
+
   .table {
     min-width: 920px;
 

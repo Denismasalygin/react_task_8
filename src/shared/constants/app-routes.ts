@@ -12,3 +12,6 @@ export const APP_ROUTES = {
   forgotPassword: "/auth/forgot-password",
   resetPassword: "/auth/reset-password",
 } as const;
+
+export const getUserProfilePath = (userId: string) =>
+  `/users/${encodeURIComponent(userId)}/profile`;

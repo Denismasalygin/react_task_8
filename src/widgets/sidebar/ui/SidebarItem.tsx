@@ -12,7 +12,8 @@ export default function SidebarItem({ item, translationKey, collapsed }: Sidebar
   const pathname = usePathname();
 
   const isActive =
-    pathname === item.path || (translationKey === "employees" && pathname.startsWith("/users/"));
+    pathname === item.path ||
+    (translationKey === "employees" && (pathname === "/users" || pathname.startsWith("/users/")));
   const label = t(translationKey);
 
   const Icon = item.icon;

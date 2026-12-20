@@ -37,15 +37,16 @@ import type { CvFormValues, CvMenu } from "../model/cvs.type";
 
 import styles from "./cvsSection.module.css";
 
-export function CvsSection() {
+export function CvsSection({ userId }: { userId?: string } = {}) {
   const t = useTranslations("cvs");
   const locale = useLocale();
   const router = useRouter();
 
   const user = useAuthStore((state) => state.user);
-  const employeeEmail = user?.email ?? "";
+  const isAdmin = user?.role === "Admin";
+  const canCreate = Boolean(user && !isAdmin && (!userId || user.id === userId));
 
-  const data = useCvsData(employeeEmail);
+  const data = useCvsData(userId);
 
   const filters = useCvsFilters(data.data.cvs);
 
@@ -116,15 +117,17 @@ export function CvsSection() {
             }}
           />
 
-          <Button
-            disableRipple
-            onClick={create.handleOpenCreateModal}
-            aria-label={t("create")}
-            className={`catalogAction ${styles.createButton}`}
-            startIcon={<AddIcon />}
-          >
-            <span className={styles.createLabel}>{t("create")}</span>
-          </Button>
+          {canCreate && (
+            <Button
+              disableRipple
+              onClick={create.handleOpenCreateModal}
+              aria-label={t("create")}
+              className={`catalogAction ${styles.createButton}`}
+              startIcon={<AddIcon />}
+            >
+              <span className={styles.createLabel}>{t("create")}</span>
+            </Button>
+          )}
         </Box>
 
         <CvTable
@@ -133,6 +136,7 @@ export function CvsSection() {
           error={data.data.error}
           handleOpenCv={handleOpenCv}
           handleOpenMenu={handleOpenMenu}
+          canManage={(ownerId) => isAdmin || user?.id === ownerId}
         />
       </Box>
 

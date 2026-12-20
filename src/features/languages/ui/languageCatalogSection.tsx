@@ -1,10 +1,19 @@
 "use client";
 import { LanguageCreateDialog } from "./LanguageCreateDialog";
 
-import { Box, Button, ButtonBase, CircularProgress, Typography } from "@mui/material";
+import { useState } from "react";
+import {
+  Box,
+  Button,
+  ButtonBase,
+  CircularProgress,
+  TableSortLabel,
+  TextField,
+  Typography,
+} from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { useLanguagesData } from "../model/useLanguagesData";
 import { useLanguageForm } from "../model/useLanguageForm";
@@ -15,6 +24,9 @@ import styles from "./languageCatalogSection.module.css";
 
 export function LanguageCatalogSection() {
   const t = useTranslations("Languages");
+  const locale = useLocale();
+  const [search, setSearch] = useState("");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
   const data = useLanguagesData();
 
@@ -38,6 +50,10 @@ export function LanguageCatalogSection() {
   });
 
   const { languages, isLoading, error } = data.data;
+  const query = search.trim().toLocaleLowerCase(locale);
+  const visibleLanguages = languages
+    .filter((language) => language.name.toLocaleLowerCase(locale).includes(query))
+    .sort((a, b) => a.name.localeCompare(b.name, locale) * (sortDirection === "asc" ? 1 : -1));
   const { selectedLanguages, isDeleting } = deletion.state;
   const { hasSelectedLanguages } = deletion.data;
 
@@ -82,10 +98,26 @@ export function LanguageCatalogSection() {
           </Typography>
         )}
 
+        <TextField
+          size="small"
+          className={styles.search}
+          placeholder={t("searchCatalog")}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          slotProps={{ htmlInput: { "aria-label": t("searchCatalog") } }}
+        />
+
         <Box className={styles.tableWrapper}>
           <Box className={styles.table}>
             <Box className={`${styles.tableRow} ${styles.tableHeader}`}>
-              <Typography className={styles.headerCell}>{t("language")}</Typography>
+              <TableSortLabel
+                active
+                direction={sortDirection}
+                className={styles.headerCell}
+                onClick={() => setSortDirection((value) => (value === "asc" ? "desc" : "asc"))}
+              >
+                {t("language")}
+              </TableSortLabel>
 
               <Typography className={styles.headerCell}>{t("nativeName")}</Typography>
 
@@ -100,10 +132,12 @@ export function LanguageCatalogSection() {
               </Box>
             ) : error === "loadError" ? (
               <Typography className={styles.empty}>{t("loadError")}</Typography>
-            ) : languages.length === 0 ? (
-              <Typography className={styles.empty}>{t("empty")}</Typography>
+            ) : visibleLanguages.length === 0 ? (
+              <Typography className={styles.empty}>
+                {t(query ? "noCatalogResults" : "empty")}
+              </Typography>
             ) : (
-              languages.map((language) => {
+              visibleLanguages.map((language) => {
                 const isSelected = selectedLanguages.includes(language.id);
 
                 return (
