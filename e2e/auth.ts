@@ -15,3 +15,12 @@ export async function logout(page: Page, email: string) {
   await page.getByRole("button", { name: "Выйти из аккаунта" }).click();
   await expect(page).toHaveURL("/ru/auth/login");
 }
+
+export const api = "http://localhost:3001/api";
+
+export async function loginFixture(page: Page, email = "employee.050@example.com") {
+  const response = await page.request.post(api + "/auth/login", {
+    data: { email, password: "Employee123!" },
+  });
+  expect(response.status()).toBe(200);
+}

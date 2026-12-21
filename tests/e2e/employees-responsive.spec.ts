@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { loginFixture } from "../../e2e/auth";
 
 test.describe("Адаптивность таблицы сотрудников", () => {
   test.use({
@@ -8,6 +9,7 @@ test.describe("Адаптивность таблицы сотрудников", 
   });
 
   test("таблица прокручивается горизонтально внутри своего контейнера", async ({ page }) => {
+    await loginFixture(page);
     await page.goto("/ru/employees");
 
     const table = page.getByRole("table");

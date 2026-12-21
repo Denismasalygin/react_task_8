@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { loginFixture } from "../../e2e/auth";
 import { performSwipe } from "./helpers/performSwipe";
 import { cancelTouch } from "./helpers/cancelTouch";
 
@@ -13,6 +14,7 @@ test.describe("Mobile navigation", () => {
   });
 
   test.beforeEach(async ({ page }) => {
+    await loginFixture(page);
     await page.goto("/ru/employees");
   });
 
@@ -21,7 +23,7 @@ test.describe("Mobile navigation", () => {
 
     await expect(navigation).toBeVisible();
 
-    await expect(navigation.getByRole("link")).toHaveCount(4);
+    await expect(navigation.getByRole("link")).toHaveCount(3);
 
     const box = await navigation.boundingBox();
     const viewport = page.viewportSize();
@@ -76,7 +78,8 @@ test.describe("Mobile navigation", () => {
   test("navigates to the previous page when swiping right", async ({ page }) => {
     await page.goto("/ru/skills");
 
-    const main = page.locator("main");
+    const main = page.getByRole("heading", { level: 1 });
+    await expect(main).toBeVisible();
     const box = await main.boundingBox();
 
     if (!box) {

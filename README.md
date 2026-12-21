@@ -19,7 +19,7 @@ npm ci --prefix backend
 
 ```sh
 cp -n .env.example .env.local
-cp -n backend/.env.example backend/.env
+touch backend/.env
 ```
 
 В `.env.local` укажите `NEXT_PUBLIC_API_URL=http://localhost:3001/api`. В `backend/.env` для локальной SQLite используйте `DATABASE_URL="file:./dev.db"`. Если `JWT_SECRET` пуст, сгенерируйте секрет и вставьте его в значение этой переменной.
@@ -81,7 +81,7 @@ npm run test:run
 npm run build
 ```
 
-Браузерные тесты создают пользователей и резюме. Настройте отдельную тестовую базу и освободите порты 3000 и 3001. Playwright запустит оба сервера.
+Браузерные тесты используют временную SQLite-базу с тестовыми данными. Освободите порты 3000 и 3001 перед запуском. Playwright запустит оба сервера и выполнит тесты из `e2e/` и `tests/e2e/`.
 
 ```sh
 npx playwright install chromium

@@ -17,7 +17,7 @@ export default function Providers({ children }: ProvidersProps) {
   const router = useRouter();
 
   const protectedPage =
-    /^\/(?:users|employees|cvs|resume|projects|languages|departments|positions|skills)(?:\/|$)/.test(
+    /^\/(?:users|employees|cvs|resume|projects|languages|departments|positions|skills|settings)(?:\/|$)/.test(
       pathname,
     );
 

@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { loginFixture } from "../../e2e/auth";
 
 test.describe("Sidebar navigation", () => {
   test.beforeEach(async ({ page }) => {
+    await loginFixture(page);
     await page.goto("/ru/employees");
   });
 
@@ -50,7 +52,7 @@ test.describe("Sidebar navigation", () => {
 
     await navigation.getByRole("link", { name: "Резюме" }).click();
 
-    await expect(page).toHaveURL(/\/ru\/resume$/);
+    await expect(page).toHaveURL(/\/ru\/cvs$/);
 
     await expect(navigation.getByRole("link", { name: "Резюме" })).toHaveAttribute(
       "aria-current",

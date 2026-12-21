@@ -48,9 +48,9 @@ export default function EmployeeTableRow({
 
       <TableCell>{employee.profile?.first_name || "—"}</TableCell>
 
-      <TableCell>{employee.profile?.last_name || "—"}</TableCell>
+      <TableCell className={styles.desktopColumn}>{employee.profile?.last_name || "—"}</TableCell>
 
-      <TableCell>{employee.email}</TableCell>
+      <TableCell className={styles.desktopColumn}>{employee.email}</TableCell>
 
       <TableCell>{employee.department?.name || "—"}</TableCell>
 

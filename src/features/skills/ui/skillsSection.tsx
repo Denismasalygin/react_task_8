@@ -15,21 +15,6 @@ function ProfileSkills({ userId, isEditable }: SkillsSectionProps) {
   const data = useSkillsSection(userId);
   const actions = useProfileSkillActions(userId, isEditable, data);
 
-  console.log("GROUPS:", data.groups);
-  console.log(
-    "GROUP IDS:",
-    data.groups.map((group) => group.id),
-  );
-  console.log(
-    "SKILLS:",
-    data.groups.flatMap((group) =>
-      group.skills.map((skill) => ({
-        id: skill.id,
-        name: skill.name,
-      })),
-    ),
-  );
-
   return (
     <SkillEditor
       showTitle

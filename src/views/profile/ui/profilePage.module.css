@@ -7,8 +7,15 @@
   color: var(--color-text-primary);
 }
 
-.breadcrumbs {
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
   margin-bottom: var(--spacing-2xl);
+}
+
+.breadcrumbs {
   color: var(--color-text-secondary);
 }
 

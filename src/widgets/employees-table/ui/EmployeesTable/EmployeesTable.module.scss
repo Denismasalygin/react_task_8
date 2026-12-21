@@ -134,14 +134,10 @@
   }
 
   .table {
-    min-width: 920px;
+    table-layout: fixed;
 
     :global(.MuiTableCell-root) {
-      white-space: nowrap;
-      overflow-wrap: normal;
-    }
-
-    :global(.MuiTableCell-root) {
+      padding-inline: var(--spacing-6);
       font-size: var(--font-size-xs);
     }
 
@@ -152,6 +148,17 @@
   }
 
   .pagination {
+    :global(.MuiTablePagination-toolbar) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: var(--spacing-xs);
+      padding-inline: var(--spacing-xs);
+    }
+
+    :global(.MuiTablePagination-spacer) {
+      display: none;
+    }
+
     :global(.MuiTablePagination-selectLabel),
     :global(.MuiTablePagination-displayedRows),
     :global(.MuiTablePagination-select) {

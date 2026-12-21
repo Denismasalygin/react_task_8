@@ -1,12 +1,14 @@
 "use client";
 import type { ProfilePageProps } from "./profilePage.type";
 
+import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import { useTranslations } from "next-intl";
 import {
   Alert,
   Box,
   Breadcrumbs,
   CircularProgress,
+  IconButton,
   Link,
   Tab,
   Tabs,
@@ -31,6 +33,7 @@ const tabs = ["profile", "skills", "languages", "cvs"] as const;
 export default function ProfilePage({ userId, activeTab = "profile" }: ProfilePageProps) {
   const currentUser = useAuthStore((state) => state.user);
   const t = useTranslations("Profile");
+  const settingsTitle = useTranslations("Settings")("title");
 
   const isEditable = currentUser?.id === userId || currentUser?.role === EmployeeRole.Admin;
   const profile = useProfileData(userId, isEditable);
@@ -39,23 +42,36 @@ export default function ProfilePage({ userId, activeTab = "profile" }: ProfilePa
 
   return (
     <Box className={styles.page}>
-      <Breadcrumbs className={styles.breadcrumbs} separator="›">
-        <Link
-          component={LocalizedLink}
-          underline="hover"
-          href={APP_ROUTES.employees}
-          className={styles.breadcrumbLink}
-        >
-          {t("employees")}
-        </Link>
+      <Box className={styles.header}>
+        <Breadcrumbs className={styles.breadcrumbs} separator="›">
+          <Link
+            component={LocalizedLink}
+            underline="hover"
+            href={APP_ROUTES.employees}
+            className={styles.breadcrumbLink}
+          >
+            {t("employees")}
+          </Link>
 
-        <Typography className={styles.breadcrumbCurrent}>
-          <SvgIcon className={styles.employeeIcon} viewBox="0 0 24 24">
-            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-          </SvgIcon>
-          {employeeName || t("title")}
-        </Typography>
-      </Breadcrumbs>
+          <Typography className={styles.breadcrumbCurrent}>
+            <SvgIcon className={styles.employeeIcon} viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </SvgIcon>
+            {employeeName || t("title")}
+          </Typography>
+        </Breadcrumbs>
+        {currentUser?.id === userId && (
+          <IconButton
+            component={LocalizedLink}
+            href={APP_ROUTES.settings}
+            aria-label={settingsTitle}
+            title={settingsTitle}
+            size="small"
+          >
+            <SettingsOutlined fontSize="small" />
+          </IconButton>
+        )}
+      </Box>
 
       {isLoading && <CircularProgress aria-label={t("loading")} />}
 

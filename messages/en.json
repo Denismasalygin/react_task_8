@@ -1,4 +1,14 @@
 {
+  "Settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "system": "Device settings",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "ru": "Russian",
+    "en": "English"
+  },
   "Navigation": {
     "employees": "Employees",
     "projects": "Projects",
@@ -24,11 +34,11 @@
     "department": "Department",
     "position": "Position",
     "uploadAvatar": "Upload avatar image",
-    "fileHint": "PNG, JPEG or GIF no more than 0.5 MB",
+    "fileHint": "PNG or JPEG no more than 0.5 MB",
     "update": "Update",
     "saving": "Saving...",
     "memberSince": "Member since",
-    "avatarTypeError": "Only PNG, JPEG and GIF images are allowed.",
+    "avatarTypeError": "Only PNG and JPEG images are allowed.",
     "avatarSizeError": "Image size must not exceed 500 KB.",
     "requiredFieldsError": "First name and last name are required.",
     "saveError": "Failed to update profile.",
@@ -308,8 +318,6 @@
     "dateRequired": "Start date is required",
     "invalidDateError": "Enter a valid date",
     "futureDateError": "Date cannot be in the future",
-    "previewPrint": "Print",
-    "previewDownloadError": "Could not download the PDF.",
     "previewExportPdf": "Export PDF",
     "previewNotSpecified": "Not specified",
     "previewLanguageProficiency": "Language proficiency",

@@ -3,8 +3,11 @@ export enum Theme {
   Dark = "dark",
 }
 
+export type ThemePreference = Theme | "system";
+
 export interface ThemeState {
   theme: Theme;
-  setTheme: (theme: Theme) => void;
+  preference: ThemePreference;
+  setTheme: (theme: ThemePreference) => void;
   syncTheme: () => void;
 }

@@ -1,4 +1,14 @@
 {
+  "Settings": {
+    "title": "Настройки",
+    "appearance": "Оформление",
+    "system": "Как на устройстве",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "language": "Язык",
+    "ru": "Русский",
+    "en": "Английский"
+  },
   "Navigation": {
     "employees": "Сотрудники",
     "projects": "Проекты",
@@ -24,11 +34,11 @@
     "department": "Отдел",
     "position": "Должность",
     "uploadAvatar": "Загрузить фотографию",
-    "fileHint": "PNG, JPEG или GIF, размер не более 0,5 МБ",
+    "fileHint": "PNG или JPEG размером не более 0,5 МБ",
     "update": "Обновить",
     "saving": "Сохранение...",
     "memberSince": "Дата регистрации",
-    "avatarTypeError": "Разрешены только изображения PNG, JPEG и GIF.",
+    "avatarTypeError": "Разрешены только изображения PNG и JPEG.",
     "avatarSizeError": "Размер изображения не должен превышать 500 КБ.",
     "requiredFieldsError": "Имя и фамилия обязательны для заполнения.",
     "saveError": "Не удалось обновить профиль.",
@@ -308,8 +318,6 @@
     "dateRequired": "Укажите дату начала",
     "invalidDateError": "Введите корректную дату",
     "futureDateError": "Дата не может быть в будущем",
-    "previewPrint": "Печать",
-    "previewDownloadError": "Не удалось скачать PDF.",
     "previewExportPdf": "Экспорт PDF",
     "previewNotSpecified": "Не указано",
     "previewLanguageProficiency": "Владение языками",

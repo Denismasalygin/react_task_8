@@ -6,7 +6,7 @@ test("tablet navigation keeps CVs accessible and adapts to a phone", async ({ pa
   await signup(page, `tablet-${crypto.randomUUID()}@example.com`);
   await page.goto("/en/employees");
   await expect(page.getByRole("columnheader", { name: "First name" })).toBeVisible();
-  await expect(page.getByRole("columnheader", { name: "Email" })).toHaveCount(0);
+  await expect(page.getByRole("columnheader", { name: "Email" })).toBeVisible();
   await expect(page.locator("aside nav").getByRole("link")).toHaveCount(3);
   await page.getByRole("button", { name: "Expand menu" }).click();
   await page.getByRole("link", { name: "CVs", exact: true }).click();

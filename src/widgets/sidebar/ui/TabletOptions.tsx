@@ -5,8 +5,6 @@ import ExpandLess from "@mui/icons-material/ExpandLess";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
-import ThemeSwitch from "@/features/theme-switcher/ui/ThemeSwitch";
 import { adminNavigationLinks, navigationLinks, primaryLinks } from "../config/navigation";
 import styles from "./Sidebar.module.scss";
 
@@ -16,6 +14,9 @@ export default function TabletOptions() {
   const links = isAdmin ? adminNavigationLinks : navigationLinks;
   const t = useTranslations();
   const close = () => setAnchor(null);
+  const secondaryLinks = Object.entries(links).filter(([key]) => !primaryLinks.has(key));
+
+  if (!secondaryLinks.length) return null;
   return (
     <>
       <IconButton
@@ -34,16 +35,12 @@ export default function TabletOptions() {
         transformOrigin={{ vertical: "bottom", horizontal: "right" }}
       >
         <div className={styles.preferences}>
-          {Object.entries(links)
-            .filter(([key]) => !primaryLinks.has(key))
-            .map(([key, { path, icon: Icon }]) => (
-              <Link key={key} href={path} onClick={close}>
-                <Icon />
-                {t("Navigation." + key)}
-              </Link>
-            ))}
-          <ThemeSwitch />
-          <LanguageSwitcher collapsed={false} />
+          {secondaryLinks.map(([key, { path, icon: Icon }]) => (
+            <Link key={key} href={path} onClick={close}>
+              <Icon />
+              {t("Navigation." + key)}
+            </Link>
+          ))}
         </div>
       </Popover>
     </>

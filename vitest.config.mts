@@ -9,7 +9,11 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./vitest.setup.ts",
 
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: [
+      "src/**/*.{test,spec}.{ts,tsx}",
+      "shared/**/*.{test,spec}.{ts,tsx}",
+      "tests/integration/**/*.test.ts",
+    ],
 
     clearMocks: true,
     restoreMocks: true,

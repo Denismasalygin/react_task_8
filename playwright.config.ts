@@ -1,8 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: ".",
+  testMatch: "**/e2e/*.spec.ts",
   fullyParallel: false,
+  workers: 1,
   reporter: "list",
 
   use: {
@@ -15,15 +17,17 @@ export default defineConfig({
 
   webServer: [
     {
-      command: "npm run dev",
+      command: "npm run build && npm run start",
+      env: { NEXT_PUBLIC_API_URL: "http://localhost:3001/api" },
       url: "http://localhost:3000",
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: "npm run dev --prefix backend",
+      command: "node e2e/backend.mjs",
+      gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
       url: "http://localhost:3001/api/health",
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
   ],

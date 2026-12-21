@@ -8,8 +8,6 @@ import { Avatar } from "@mui/material";
 
 import { useAuthStore } from "@/features/auth/model/auth.store";
 import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
-import LanguageSwitcher from "@/features/language-switcher/ui/LanguageSwitcher";
-import ThemeSwitch from "@/features/theme-switcher/ui/ThemeSwitch";
 
 import type { BottomProps } from "./BottomProps.type";
 import styles from "../../Sidebar.module.scss";
@@ -38,11 +36,6 @@ export default function Bottom({ collapsed }: BottomProps) {
 
   return (
     <div className={styles.bottom}>
-      <div className={styles.themeControl}>
-        <ThemeSwitch />
-      </div>
-      <LanguageSwitcher collapsed={collapsed} />
-
       <button
         type="button"
         onClick={handleProfileClick}

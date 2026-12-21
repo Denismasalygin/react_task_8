@@ -63,6 +63,17 @@
   font-size: var(--font-size-xs);
 }
 @media print {
+  .section {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .section h2,
+  .section thead {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
   .section tr > :nth-last-child(-n + 2) {
     width: 20%;
   }

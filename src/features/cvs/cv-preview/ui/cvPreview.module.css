@@ -324,26 +324,23 @@
 }
 
 @media print {
-  :global(html),
-  :global(body) {
+  :global(html):has(.previewPage),
+  :global(body):has(.previewPage),
+  :global(body) :has(.previewPage) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     margin: 0;
     padding: 0;
-    background: var(--color-background);
+    overflow: visible;
   }
 
-  :global(body *) {
-    visibility: hidden;
-  }
-
-  .previewPage,
-  .previewPage * {
-    visibility: visible;
+  :global(body):has(.previewPage) :not(.previewPage, .previewPage *, :has(.previewPage)) {
+    display: none;
   }
 
   .previewPage {
-    position: absolute;
-    top: 0;
-    left: 0;
     display: block;
     width: 100%;
     margin: 0;
@@ -357,8 +354,7 @@
   }
 
   .document {
-    display: flex;
-    gap: var(--spacing-2xl);
+    display: block;
     width: 100%;
     max-width: none;
     margin: 0;
@@ -368,6 +364,10 @@
     border: none;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  .document > * + * {
+    margin-top: var(--spacing-2xl);
   }
 
   .documentHeader {
@@ -506,18 +506,5 @@
     min-width: var(--size-150);
     height: var(--size-40);
     font-size: var(--font-size-button);
-  }
-}
-
-.exportActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--spacing-sm);
-}
-
-@media print {
-  .exportActions {
-    display: none;
   }
 }

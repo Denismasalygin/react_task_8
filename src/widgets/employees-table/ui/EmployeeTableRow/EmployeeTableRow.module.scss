@@ -6,3 +6,20 @@
 .actionsCell {
   text-align: center;
 }
+
+@media (max-width: 768px) {
+  .desktopColumn:global(.MuiTableCell-root) {
+    display: none;
+  }
+
+  .avatarCell:global(.MuiTableCell-root),
+  .actionsCell:global(.MuiTableCell-root) {
+    width: var(--size-44);
+  }
+
+  .avatarCell :global(.MuiAvatar-root) {
+    width: var(--size-30);
+    height: var(--size-30);
+    font-size: var(--font-size-sm);
+  }
+}

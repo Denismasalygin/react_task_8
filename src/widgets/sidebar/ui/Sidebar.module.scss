@@ -43,19 +43,6 @@
   margin-top: auto;
 }
 
-.themeControl {
-  padding-inline: var(--spacing-sm);
-  color: var(--color-text-secondary);
-
-  :global(.MuiFormControlLabel-root) {
-    margin: 0;
-  }
-
-  :global(.MuiFormControlLabel-label) {
-    font-size: var(--font-size-md);
-  }
-}
-
 @media (min-width: 769px) {
   .sidebar {
     padding-block: var(--spacing-3xl) var(--spacing-sm);
@@ -68,19 +55,6 @@
   .navigation {
     min-height: 0;
     overflow-y: auto;
-  }
-
-  .collapsed .themeControl {
-    padding-inline: 0;
-
-    :global(.MuiFormControlLabel-label) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
   }
 }
 
@@ -168,8 +142,7 @@
     background-color: var(--color-background);
   }
 
-  .collapseButton,
-  .themeControl {
+  .collapseButton {
     display: none;
   }
 
@@ -230,8 +203,7 @@
   }
 }
 @media (max-width: 768px) {
-  .navigation > div,
-  .bottom > :global(.MuiButton-root) {
+  .navigation > div {
     display: none;
   }
   .profile .avatar {

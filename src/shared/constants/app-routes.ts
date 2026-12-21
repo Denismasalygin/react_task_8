@@ -1,5 +1,6 @@
 export const APP_ROUTES = {
   employees: "/employees",
+  settings: "/settings",
   projects: "/projects",
   resume: "/cvs",
   departments: "/departments",

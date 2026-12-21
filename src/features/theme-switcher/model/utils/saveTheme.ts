@@ -1,7 +1,7 @@
 import { THEME_STORAGE_KEY } from "@/features/theme-switcher/model/constants";
-import { Theme } from "@/features/theme-switcher/model/theme.type";
+import type { ThemePreference } from "@/features/theme-switcher/model/theme.type";
 
-export function saveTheme(theme: Theme): void {
+export function saveTheme(theme: ThemePreference): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch (error) {
