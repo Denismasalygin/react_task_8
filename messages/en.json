@@ -272,5 +272,15 @@
     "saveError": "Failed to save project",
     "deleteError": "Failed to delete selected projects",
     "invalidEndDate": "End date cannot be earlier than start date"
+  },
+  "Settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageDescription": "Choose the application language",
+    "appearance": "Appearance",
+    "appearanceDescription": "Customize the application appearance",
+    "deviceSettings": "Device settings",
+    "light": "Light",
+    "dark": "Dark"
   }
 }
