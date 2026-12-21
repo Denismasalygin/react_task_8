@@ -4,11 +4,7 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { Theme } from "@/features/theme-switcher/model/theme.types";
 import { useThemeStore } from "@/features/theme-switcher/model/theme.store";
-import {
-  SETTINGS_SELECT_WIDTH,
-  settingsSelectMenuStyles,
-  settingsSelectStyles,
-} from "../../ui/styles/settingsSelect.styles";
+import { SETTINGS_SELECT_WIDTH } from "../../ui/styles/settingsSelect.styles";
 
 export default function AppearanceSelect() {
   const theme = useThemeStore((state) => state.theme);
