@@ -6,7 +6,18 @@
 
 ## Локальный запуск
 
-Для запуска нужны Node.js 24 и npm. Выполните команды из корня репозитория в Git Bash или другом совместимом терминале.
+Для запуска нужны Git, Node.js 24 и npm. На Windows команды можно выполнить в Git Bash.
+
+### Клонирование проекта
+
+Откройте терминал в папке, куда хотите скачать проект, и выполните:
+
+```sh
+git clone --branch project-experiments --single-branch https://github.com/Denismasalygin/react_task_8.git
+cd react_task_8
+```
+
+Команды установки выполняйте из открывшейся папки `react_task_8`.
 
 ### Установка
 
@@ -59,6 +70,24 @@ npm run dev
 ```
 
 Откройте [регистрацию](http://localhost:3000/ru/auth/signup) или [вход](http://localhost:3000/ru/auth/login). Проверить доступность API можно через [health](http://localhost:3001/api/health).
+
+### Демоданные и вход администратором
+
+1. После подготовки локальной базы откройте отдельный терминал в корне проекта. Заполните базу демонстрационными сотрудниками, справочниками, проектами и резюме:
+
+   ```sh
+   cd backend
+   node --env-file=.env --import tsx prisma/seed.ts
+   ```
+
+2. В том же терминале запустите Prisma Studio:
+
+   ```sh
+   npx prisma studio
+   ```
+
+3. Откройте адрес Prisma Studio, указанный в терминале. В модели `User` найдите `ivan.petrov@example.com`, измените поле `role` с `Employee` на `Admin` и сохраните.
+4. Если вы уже вошли в приложение, выйдите из текущего аккаунта. На [странице входа](http://localhost:3000/ru/auth/login) введите `ivan.petrov@example.com` и пароль `Employee123!`. После входа появятся функции администратора.
 
 ## Структура
 
