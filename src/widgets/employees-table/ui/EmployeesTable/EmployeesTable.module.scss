@@ -26,14 +26,12 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow: visible;
 }
 
 .table {
   width: 100%;
-  table-layout: auto;
+  table-layout: fixed;
 
   :global(.MuiTableCell-root) {
     box-sizing: border-box;
@@ -79,10 +77,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background-color: rgba(106, 106, 106, 0.14);
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
 }
 
 .pagination {
@@ -119,6 +113,15 @@
 }
 
 @media (min-width: 769px) {
+  .table th:first-child,
+  .table th:last-child {
+    width: 72px;
+  }
+
+  .table th:nth-child(4) {
+    width: 28%;
+  }
+
   .table :global(.MuiTableCell-root) {
     padding-inline: var(--spacing-lg);
   }
@@ -134,8 +137,6 @@
   }
 
   .table {
-    table-layout: fixed;
-
     :global(.MuiTableCell-root) {
       padding-inline: var(--spacing-6);
       font-size: var(--font-size-xs);

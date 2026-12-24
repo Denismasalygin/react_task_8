@@ -43,9 +43,11 @@ export default function EmployeeFormField<
           {...commonProps}
           {...field}
           select
-          disabled={config.disabled}
+          disabled={config.disabled || config.options.every((option) => option.value === "")}
           slotProps={{
+            inputLabel: { shrink: true },
             select: {
+              displayEmpty: true,
               MenuProps: selectMenuProps,
             },
           }}

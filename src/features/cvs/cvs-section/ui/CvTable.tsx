@@ -57,7 +57,9 @@ export function CvTable({
           <TableRow className={styles.tableHeadRow}>
             <TableCell className={styles.nameColumn}>{sortButton("name", t("name"))}</TableCell>
 
-            <TableCell className={styles.educationColumn}>{t("education")}</TableCell>
+            <TableCell className={styles.educationColumn}>
+              {sortButton("education", t("education"))}
+            </TableCell>
 
             <TableCell className={styles.employeeColumn}>
               {sortButton("ownerName", t("employer"))}

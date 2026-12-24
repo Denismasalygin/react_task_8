@@ -1,14 +1,19 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { useLocale } from "next-intl";
+
 import type { Cv, CvSortField, SortDirection } from "./cvs.type";
 
 export function useCvsFilters(cvs: Cv[]) {
+  const locale = useLocale();
   const [searchQuery, setSearchQuery] = useState("");
   const [sortField, setSortField] = useState<CvSortField>("name");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   const filteredCvs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+
+    const { compare } = new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
 
     return cvs
       .filter(
@@ -18,11 +23,11 @@ export function useCvsFilters(cvs: Cv[]) {
           cv.description.toLowerCase().includes(query),
       )
       .sort((first, second) => {
-        const comparison = first[sortField].localeCompare(second[sortField]);
+        const comparison = compare(first[sortField].trim(), second[sortField].trim());
 
         return sortDirection === "asc" ? comparison : -comparison;
       });
-  }, [cvs, searchQuery, sortField, sortDirection]);
+  }, [cvs, locale, searchQuery, sortField, sortDirection]);
 
   const handleSort = useCallback(
     (field: CvSortField) => {

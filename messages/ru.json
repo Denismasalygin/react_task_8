@@ -188,6 +188,7 @@
     "deleteError": "Не удалось удалить должность"
   },
   "Skills": {
+    "noOptions": "Нет доступных навыков",
     "title": "Навыки",
     "type": "Тип",
     "categoryColumn": "Категория",
@@ -243,6 +244,8 @@
     }
   },
   "Languages": {
+    "allAssigned": "Все доступные языки уже добавлены",
+    "noOptions": "Нет доступных языков",
     "searchCatalog": "Поиск языков",
     "noCatalogResults": "Языки не найдены",
     "loadError": "Не удалось загрузить языки",

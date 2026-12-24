@@ -51,8 +51,11 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
   const languages = data.data.languages;
   const { isRemoving, selectedForRemoval } = removal.state;
 
+  const allAssigned =
+    data.data.languageCatalog.length > 0 && form.data.availableLanguages.length === 0;
+
   const handleAdd = () => {
-    if (!isEditable) return;
+    if (!isEditable || allAssigned) return;
 
     form.handlers.handleOpenAdd();
   };
@@ -104,8 +107,14 @@ export function LanguagesSection({ userId, isEditable }: LanguagesSectionProps) 
 
           {isEditable && (
             <Box className={styles.actions}>
+              {allAssigned && !isRemoving && (
+                <Typography role="status" className={styles.allAssigned}>
+                  {t("allAssigned")}
+                </Typography>
+              )}
               <Button
                 variant="outlined"
+                disabled={allAssigned && !isRemoving}
                 onClick={isRemoving ? removal.handlers.handleCancelRemoving : handleAdd}
                 className={styles.actionButton}
               >

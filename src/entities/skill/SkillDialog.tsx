@@ -20,6 +20,7 @@ export function SkillDialog({
   catalog: availableSkills,
 }: Pick<SkillEditorProps, "form" | "isSubmitting" | "onConfirm" | "error" | "catalog">) {
   const t = useTranslations("Skills");
+  const noSkills = form.modalMode === "add" && availableSkills.length === 0;
   return (
     <Dialog
       open={form.modalMode !== null}
@@ -40,13 +41,17 @@ export function SkillDialog({
         )}
         <Stack spacing="var(--spacing-2xl)" className={styles.dialogContent}>
           <FormControl fullWidth>
-            <InputLabel id="cv-skill-label">{t("skill")}</InputLabel>
+            <InputLabel id="cv-skill-label" shrink={noSkills || undefined}>
+              {t("skill")}
+            </InputLabel>
 
             <Select
               labelId="cv-skill-label"
               value={form.selectedSkillId}
               label={t("skill")}
-              disabled={form.modalMode === "update" || isSubmitting}
+              displayEmpty={noSkills}
+              renderValue={noSkills ? () => t("noOptions") : undefined}
+              disabled={noSkills || form.modalMode === "update" || isSubmitting}
               onChange={(event) => form.handlers.setSelectedSkillId(event.target.value)}
             >
               {form.modalMode === "add"
@@ -68,7 +73,7 @@ export function SkillDialog({
               labelId="cv-mastery-label"
               value={form.selectedMastery}
               label={t("mastery")}
-              disabled={isSubmitting}
+              disabled={isSubmitting || noSkills}
               onChange={(event) =>
                 form.handlers.setSelectedMastery(event.target.value as SkillMastery | "")
               }

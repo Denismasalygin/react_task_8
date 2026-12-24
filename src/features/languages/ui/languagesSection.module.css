@@ -75,6 +75,11 @@
   padding-right: 14%;
 }
 
+.allAssigned {
+  align-self: center;
+  color: var(--color-text-secondary);
+}
+
 .actionButton,
 .deleteButton {
   min-width: var(--size-150);
@@ -93,6 +98,10 @@
   border: var(--border-width) solid var(--color-text-secondary);
   background: var(--color-transparent);
   box-shadow: none;
+}
+
+.actionButton:disabled {
+  opacity: 0.45;
 }
 
 .actionButton:hover {

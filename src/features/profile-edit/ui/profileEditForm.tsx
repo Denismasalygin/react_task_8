@@ -25,6 +25,7 @@ import styles from "./profileEditForm.module.css";
 
 export function ProfileEditForm({ userId, isEditable, profile }: ProfileEditFormProps) {
   const t = useTranslations("Profile");
+  const employees = useTranslations("Employees");
 
   const currentUser = useAuthStore((state) => state.user);
   const setUser = useAuthStore((state) => state.setUser);
@@ -126,15 +127,19 @@ export function ProfileEditForm({ userId, isEditable, profile }: ProfileEditForm
 
         {isEditable ? (
           <FormControl fullWidth className={styles.field}>
-            <InputLabel id="department-label">{t("department")}</InputLabel>
+            <InputLabel shrink id="department-label">
+              {t("department")}
+            </InputLabel>
 
             <Select
+              displayEmpty
               labelId="department-label"
+              disabled={departments.length === 0}
               value={departmentId}
               label={t("department")}
               onChange={(event) => draft.handlers.setDepartmentIdDraft(event.target.value)}
             >
-              <MenuItem value="">—</MenuItem>
+              <MenuItem value="">{employees("noDepartment")}</MenuItem>
               {departments.map((item) => (
                 <MenuItem key={item.id} value={item.id}>
                   {item.name}
@@ -154,15 +159,19 @@ export function ProfileEditForm({ userId, isEditable, profile }: ProfileEditForm
 
         {isEditable ? (
           <FormControl fullWidth className={styles.field}>
-            <InputLabel id="position-label">{t("position")}</InputLabel>
+            <InputLabel shrink id="position-label">
+              {t("position")}
+            </InputLabel>
 
             <Select
+              displayEmpty
               labelId="position-label"
+              disabled={positions.length === 0}
               value={positionId}
               label={t("position")}
               onChange={(event) => draft.handlers.setPositionIdDraft(event.target.value)}
             >
-              <MenuItem value="">—</MenuItem>
+              <MenuItem value="">{employees("noPosition")}</MenuItem>
               {positions.map((item) => (
                 <MenuItem key={item.id} value={item.id}>
                   {item.name}

@@ -144,13 +144,13 @@ export default function EmployeesTable({
 
       <Paper variant="outlined" className={styles.paper}>
         <TableContainer className={styles.tableContainer} data-testid="employees-table-container">
-          <Table className={styles.table}>
+          <Table className={styles.table} aria-busy={loading}>
             <EmployeeTableHead sortBy={sortBy} order={order} onSortClick={handleSortClick} />
 
             <TableBody>{renderTableContent()}</TableBody>
           </Table>
 
-          {loading && (
+          {loading && employees.length === 0 && (
             <Box className={styles.loadingOverlay} role="status">
               <CircularProgress size={28} />
             </Box>

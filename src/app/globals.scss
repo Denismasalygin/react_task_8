@@ -364,6 +364,10 @@ html[data-theme="dark"] :is(.MuiInputLabel-root, .MuiDialogContentText-root) {
   color: var(--color-text-secondary);
 }
 
+.MuiSelect-select.Mui-disabled[aria-disabled="true"] {
+  -webkit-text-fill-color: var(--color-text-secondary);
+}
+
 html[data-theme="dark"] .MuiOutlinedInput-notchedOutline {
   border-color: var(--color-border-hover);
 }

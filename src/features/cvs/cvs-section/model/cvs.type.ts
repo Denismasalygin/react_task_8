@@ -13,7 +13,7 @@ export interface CvFormValues {
   description: string;
 }
 
-export type CvSortField = "name" | "ownerName";
+export type CvSortField = "name" | "education" | "ownerName";
 
 export type SortDirection = "asc" | "desc";
 

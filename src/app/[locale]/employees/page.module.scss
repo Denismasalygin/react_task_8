@@ -18,3 +18,15 @@
     gap: 0;
   }
 }
+
+@media screen {
+  /* Only the layout's content pane should scroll on this page. */
+  :global(html):has(.main),
+  :global(body):has(.main) {
+    overflow: hidden;
+  }
+
+  :global(div):has(> .main) {
+    scrollbar-gutter: stable;
+  }
+}

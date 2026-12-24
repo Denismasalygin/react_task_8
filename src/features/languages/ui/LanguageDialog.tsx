@@ -41,6 +41,7 @@ export function LanguageDialog({ form, save }: LanguageDialogProps) {
         )
       : Boolean(isUpdateChanged);
 
+  const noLanguages = modalMode === "add" && availableLanguages.length === 0;
   return (
     <Dialog
       open={modalMode !== null}
@@ -56,13 +57,17 @@ export function LanguageDialog({ form, save }: LanguageDialogProps) {
       <DialogContent>
         <Box className={styles.dialogContent}>
           <FormControl fullWidth>
-            <InputLabel id="language-label">{t("language")}</InputLabel>
+            <InputLabel id="language-label" shrink={noLanguages || undefined}>
+              {t("language")}
+            </InputLabel>
 
             <Select
               labelId="language-label"
               value={languageName}
               label={t("language")}
-              disabled={modalMode === "update"}
+              displayEmpty={noLanguages}
+              renderValue={noLanguages ? () => t("noOptions") : undefined}
+              disabled={noLanguages || modalMode === "update"}
               onChange={(event) => form.handlers.setLanguageName(event.target.value)}
             >
               {modalMode === "add" ? (
@@ -86,6 +91,7 @@ export function LanguageDialog({ form, save }: LanguageDialogProps) {
 
             <Select
               labelId="proficiency-label"
+              disabled={noLanguages}
               value={selectedProficiency}
               label={t("proficiency")}
               onChange={(event) =>

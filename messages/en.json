@@ -188,6 +188,7 @@
     "deleteError": "Failed to delete position"
   },
   "Skills": {
+    "noOptions": "No skills available",
     "title": "Skills",
     "type": "Type",
     "categoryColumn": "Category",
@@ -243,6 +244,8 @@
     }
   },
   "Languages": {
+    "allAssigned": "All available languages have been added",
+    "noOptions": "No languages available",
     "searchCatalog": "Search languages",
     "noCatalogResults": "No languages found",
     "loadError": "Failed to load languages",
