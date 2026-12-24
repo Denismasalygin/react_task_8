@@ -6,13 +6,13 @@ test.describe("Страницы авторизации", () => {
 
     expect(response?.status()).toBe(200);
 
-    await expect(page.getByText("С возвращением!", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Вход", exact: true })).toBeVisible();
 
     await expect(page.getByLabel("Электронная почта")).toBeVisible();
 
     await expect(page.locator('input[name="password"]')).toBeVisible();
 
-    await expect(page.getByRole("button", { name: "ВОЙТИ" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Войти", exact: true })).toBeVisible();
   });
 
   test("открывается страница восстановления пароля", async ({ page }) => {
@@ -26,11 +26,11 @@ test.describe("Страницы авторизации", () => {
       }),
     ).toBeVisible();
 
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByLabel("Электронная почта")).toBeVisible();
 
     await expect(
       page.getByRole("button", {
-        name: "ВОССТАНОВИТЬ ПАРОЛЬ",
+        name: "Восстановить пароль",
       }),
     ).toBeVisible();
   });
@@ -43,7 +43,7 @@ test.describe("Страницы авторизации", () => {
     await expect(page.getByRole("heading", { name: "Новый пароль" })).toBeVisible();
 
     await expect(
-      page.getByText("Ссылка для сброса пароля недействительна или отсутствует."),
+      page.getByText("Ссылка для сброса пароля недействительна или отсутствует"),
     ).toBeVisible();
   });
 
@@ -54,7 +54,7 @@ test.describe("Страницы авторизации", () => {
 
     await page.locator('input[name="password"]').fill("WrongPassword123!");
 
-    await page.getByRole("button", { name: "ВОЙТИ" }).click();
+    await page.getByRole("button", { name: "Войти", exact: true }).click();
 
     await expect(
       page.getByRole("alert").filter({

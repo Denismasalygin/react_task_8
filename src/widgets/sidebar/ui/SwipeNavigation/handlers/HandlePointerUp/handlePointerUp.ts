@@ -1,7 +1,7 @@
-import type { RoutePath } from "../../RoutePath.types";
+import type { RoutePath } from "../../RoutePath.type";
 import { SWIPE_DIRECTION_RATIO, SWIPE_THRESHOLD } from "../../constantSwipe";
 import { routePaths } from "../../utils/routePaths";
-import type { HandlePointerUpParams } from "./HandlePointerUpParams.types";
+import type { HandlePointerUpParams } from "./HandlePointerUpParams.type";
 
 export function handlePointerUp({ event, touchStart, pathname, navigate }: HandlePointerUpParams) {
   const start = touchStart.current;

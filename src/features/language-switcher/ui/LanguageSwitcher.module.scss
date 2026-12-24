@@ -1,13 +1,13 @@
 .trigger {
   color: var(--color-text-muted);
   text-transform: none;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-columns: var(--size-30) minmax(0, 1fr);
   justify-content: start;
   justify-items: start;
-  gap: 16px;
-  padding: 16px;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
   display: grid;
-  border-radius: 0 200px 200px 0;
+  border-radius: 0 var(--radius-200) var(--radius-200) 0;
 
   &:hover {
     background-color: var(--color-background-hover);
@@ -15,18 +15,18 @@
 }
 
 .triggerCollapsed {
-  grid-template-columns: 30px minmax(0, 0fr);
+  grid-template-columns: var(--size-30) minmax(0, 0fr);
   column-gap: 0;
-  padding-inline: 15px;
+  padding-inline: var(--spacing-15);
 }
 
 .badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 24px;
-  border-radius: 6px;
+  width: var(--size-30);
+  height: var(--size-24);
+  border-radius: var(--radius-6);
   background-color: var(--color-background-badge);
   color: var(--color-text-badge);
   font-size: var(--font-size-xs);
@@ -51,7 +51,7 @@
   .trigger {
     flex: 1;
     justify-content: center;
-    height: 64px;
+    height: var(--size-64);
     padding: 0;
     display: flex;
     background-color: var(--color-background);

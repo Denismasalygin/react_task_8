@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { AuthState } from "./auth.store.types";
+import type { AuthState } from "./auth.store.type";
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,

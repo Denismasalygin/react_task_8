@@ -1,15 +1,10 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { LocalePageProps } from "../types/next.types";
+import { setRequestLocale } from "next-intl/server";
+import type { LocalePageProps } from "../types/next.type";
+import { SkillsPageContent } from "@/features/skills/ui/skillsPageContent";
 
 export default async function SkillsPage({ params }: LocalePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("Navigation");
-
-  return (
-    <main>
-      <h1>{t("skills")}</h1>
-    </main>
-  );
+  return <SkillsPageContent />;
 }

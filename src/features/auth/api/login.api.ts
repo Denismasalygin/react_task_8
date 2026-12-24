@@ -1,7 +1,7 @@
 import { authRequest } from "./auth-request";
-import type { AuthResponse } from "./auth-response.types";
-import type { LoginCredentials } from "./types/auth-credentials.types";
+import type { AuthResponse } from "./model/auth-response.type";
+import type { LoginCredentials } from "./model/auth-credentials.type";
 
 export async function login(credentials: LoginCredentials): Promise<AuthResponse> {
-  return authRequest("api/auth/login", credentials);
+  return authRequest("login", credentials);
 }

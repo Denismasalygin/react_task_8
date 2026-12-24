@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import type { Request, Response } from "express";
 import { addProfileSkill, deleteProfileSkill, updateProfileSkill } from "./profile-skills.service";
 
@@ -15,13 +16,18 @@ export const addProfileSkillController = async (req: Request, res: Response) => 
       return;
     }
 
-    const profile = await addProfileSkill(req.userId!, {
+    const profile = await addProfileSkill(res.locals.profileUserId, {
       skillId: skillId.trim(),
       mastery,
     });
 
     res.status(201).json({ profile });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Skill is already assigned to this profile" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "PROFILE_NOT_FOUND") {
       res.status(404).json({ message: "Profile not found" });
       return;
@@ -59,13 +65,18 @@ export const updateProfileSkillController = async (req: Request, res: Response) 
       return;
     }
 
-    const profile = await updateProfileSkill(req.userId!, profileSkillId, {
+    const profile = await updateProfileSkill(res.locals.profileUserId, profileSkillId, {
       ...(skillId !== undefined && { skillId: skillId.trim() }),
       ...(mastery !== undefined && { mastery }),
     });
 
     res.status(200).json({ profile });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      res.status(409).json({ message: "Skill is already assigned to this profile" });
+      return;
+    }
+
     if (error instanceof Error && error.message === "PROFILE_NOT_FOUND") {
       res.status(404).json({ message: "Profile not found" });
       return;
@@ -87,7 +98,7 @@ export const deleteProfileSkillController = async (req: Request, res: Response) 
       ? req.params.skillId[0]
       : req.params.skillId;
 
-    const profile = await deleteProfileSkill(req.userId!, profileSkillId);
+    const profile = await deleteProfileSkill(res.locals.profileUserId, profileSkillId);
 
     res.status(200).json({ profile });
   } catch (error) {

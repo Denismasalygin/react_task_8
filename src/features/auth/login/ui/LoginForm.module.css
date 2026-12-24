@@ -1,28 +1,37 @@
 .forgotPassword {
   margin-top: -8px;
-  color: var(--auth-color-accent);
+  color: var(--color-link);
   font-family: var(--font-family-base);
-  font-size: var(--auth-font-size-small);
+  font-size: var(--font-size-small);
   text-decoration: none;
-  transition: var(--auth-transition-link);
+  transition: var(--transition-color);
 }
 
 .forgotPassword:hover {
-  color: var(--auth-color-accent-hover);
+  color: var(--color-link-hover);
   text-decoration: underline;
 }
 
 .resetLink {
-  margin-top: 4px;
-  color: var(--auth-color-accent);
+  margin-top: var(--spacing-xs);
+  color: var(--color-link);
   font-family: var(--font-family-base);
-  font-size: var(--auth-font-size-medium);
+  font-size: var(--font-size-link);
   font-weight: var(--font-weight-semibold);
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: var(--auth-transition-link);
+  transition: var(--transition-color);
 }
 
 .resetLink:hover {
-  color: var(--auth-color-accent-hover);
+  color: var(--color-link-hover);
+}
+
+@media (max-width: 768px) {
+  .forgotPassword {
+    margin-top: 0;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-button);
+  }
 }

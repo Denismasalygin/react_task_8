@@ -11,6 +11,7 @@ export default function EmployeeActionsMenu({
   isAdmin,
   canDelete,
   onClose,
+  onView,
   onEdit,
   onDelete,
 }: EmployeeActionsMenuProps) {
@@ -18,6 +19,8 @@ export default function EmployeeActionsMenu({
 
   return (
     <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onClose}>
+      <MenuItem onClick={onView}>{t("viewDetails")}</MenuItem>
+
       <MenuItem onClick={onEdit}>
         <EditOutlined fontSize="small" />
 

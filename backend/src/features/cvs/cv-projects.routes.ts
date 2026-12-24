@@ -1,14 +1,16 @@
 import { Router } from "express";
+import { cvEditMiddleware } from "./cv-edit.middleware";
+
 import {
   addCvProjectController,
   deleteCvProjectController,
   updateCvProjectController,
 } from "./cv-projects.controller";
 
-const router = Router();
+const router = Router({ mergeParams: true });
 
-router.post("/:cvId", addCvProjectController);
-router.patch("/:cvId/:cvProjectId", updateCvProjectController);
-router.delete("/:cvId/:cvProjectId", deleteCvProjectController);
+router.post("/", cvEditMiddleware, addCvProjectController);
+router.patch("/:cvProjectId", cvEditMiddleware, updateCvProjectController);
+router.delete("/:cvProjectId", cvEditMiddleware, deleteCvProjectController);
 
 export default router;

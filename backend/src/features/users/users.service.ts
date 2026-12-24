@@ -1,23 +1,15 @@
 import type { Prisma } from "@prisma/client";
-import { prisma } from "../../lib/prisma";
 import bcrypt from "bcryptjs";
-import type { CreateUserInput } from "./users.types";
-import type { UpdateUserInput } from "./users.types";
-import { USER_ROLE } from "../../constants/user-roles";
 
-interface GetUsersParams {
-  search?: string;
-  sortBy?: string;
-  order?: string;
-  page?: number;
-  limit?: number;
-}
+import { prisma } from "../../lib/prisma";
+import { USER_ROLE } from "../../constants/user-roles";
+import type { CreateUserInput, GetUsersParams, SortField, UpdateUserInput } from "./users.types";
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 100;
 
-export const allowedSortFields = [
+export const allowedSortFields: SortField[] = [
   "full_name",
   "first_name",
   "last_name",
@@ -26,13 +18,10 @@ export const allowedSortFields = [
   "position",
   "role",
   "created_at",
-] as const;
-
-export type SortField = (typeof allowedSortFields)[number];
-export type SortOrder = "asc" | "desc";
+];
 
 const isSortField = (value: string): value is SortField => {
-  return allowedSortFields.some((field) => field === value);
+  return allowedSortFields.includes(value as SortField);
 };
 
 const getOrderBy = (
@@ -65,8 +54,7 @@ const getOrderBy = (
 };
 
 export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersParams) => {
-  const sortField: SortField = sortBy && isSortField(sortBy) ? sortBy : "created_at";
-
+  const sortField = sortBy && isSortField(sortBy) ? sortBy : "created_at";
   const sortOrder = order === "asc" ? "asc" : "desc";
 
   const currentPage =
@@ -76,6 +64,7 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
     Number.isSafeInteger(limit) && limit! > 0 ? Math.min(limit!, MAX_LIMIT) : DEFAULT_LIMIT;
 
   const normalizedSearch = search?.trim().slice(0, 100);
+  const nameParts = normalizedSearch?.split(/\s+/) ?? [];
 
   const where: Prisma.UserWhereInput = normalizedSearch
     ? {
@@ -88,10 +77,9 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
           {
             profile: {
               is: {
-                OR: [
-                  { first_name: { contains: normalizedSearch } },
-                  { last_name: { contains: normalizedSearch } },
-                ],
+                AND: nameParts.map((part) => ({
+                  OR: [{ first_name: { contains: part } }, { last_name: { contains: part } }],
+                })),
               },
             },
           },
@@ -131,7 +119,6 @@ export const getUsers = async ({ search, sortBy, order, page, limit }: GetUsersP
         },
       },
     }),
-
     prisma.user.count({ where }),
   ]);
 
@@ -198,8 +185,8 @@ export const getUserById = async (id: string) => {
 };
 
 export const createUser = async (data: CreateUserInput) => {
-  const passwordHash = await bcrypt.hash(data.password, 12);
   const normalizedEmail = data.email.trim().toLowerCase();
+  const passwordHash = await bcrypt.hash(data.password, 12);
 
   return prisma.user.create({
     data: {
@@ -226,29 +213,26 @@ export const createUser = async (data: CreateUserInput) => {
         },
       },
     },
-
     select: {
       id: true,
       email: true,
       role: true,
       created_at: true,
-
       department: {
         select: {
           id: true,
           name: true,
         },
       },
-
       position: {
         select: {
           id: true,
           name: true,
         },
       },
-
       profile: {
         select: {
+          id: true,
           first_name: true,
           last_name: true,
           avatar: true,
@@ -266,6 +250,7 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
       where: { id },
       select: {
         id: true,
+        role: true,
         profile: {
           select: {
             first_name: true,
@@ -277,6 +262,18 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
 
     if (!existingUser) {
       throw new Error("USER_NOT_FOUND");
+    }
+
+    if (existingUser.role === USER_ROLE.Admin && data.role === USER_ROLE.Employee) {
+      const adminCount = await tx.user.count({
+        where: {
+          role: USER_ROLE.Admin,
+        },
+      });
+
+      if (adminCount <= 1) {
+        throw new Error("LAST_ADMIN_CANNOT_BE_DEMOTED");
+      }
     }
 
     const userData: Prisma.UserUpdateInput = {};
@@ -326,7 +323,6 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
       const profileData = {
         first_name: firstName,
         last_name: lastName,
-        full_name: `${firstName} ${lastName}`,
       };
 
       if (existingUser.profile) {
@@ -377,8 +373,8 @@ export const updateUser = async (id: string, data: UpdateUserInput) => {
   });
 };
 
-export const deleteUser = async (id: string) => {
-  await prisma.$transaction(async (tx) => {
+export const deleteUser = async (id: string, requestingUserId: string) => {
+  return prisma.$transaction(async (tx) => {
     const user = await tx.user.findUnique({
       where: { id },
       select: {
@@ -389,6 +385,10 @@ export const deleteUser = async (id: string) => {
 
     if (!user) {
       throw new Error("USER_NOT_FOUND");
+    }
+
+    if (id === requestingUserId) {
+      throw new Error("CANNOT_DELETE_SELF");
     }
 
     if (user.role === USER_ROLE.Admin) {

@@ -91,6 +91,7 @@ model Skill {
 
   profile_skills ProfileSkill[]
   cv_skills      CvSkill[]
+  projects Project[] @relation("ProjectEnvironment")
 
   @@map("skills")
 }
@@ -117,7 +118,7 @@ model Project {
   description   String
 
   cv_projects CvProject[]
-
+  environment Skill[] @relation("ProjectEnvironment")
   @@map("projects")
 }
 
@@ -152,6 +153,7 @@ model ProfileSkill {
   profile_id String
   profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
+  @@unique([profile_id, skill_id])
   @@map("profile_skills")
 }
 
@@ -165,6 +167,7 @@ model ProfileLanguage {
   profile_id String
   profile    Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
+  @@unique([profile_id, language_id])
   @@map("profile_languages")
 }
 
@@ -178,6 +181,7 @@ model CvSkill {
   cv_id String
   cv    Cv     @relation(fields: [cv_id], references: [id], onDelete: Cascade)
 
+  @@unique([cv_id, skill_id])
   @@map("cv_skills")
 }
 
@@ -199,6 +203,7 @@ model CvProject {
   name          String
   internal_name String
   description   String
+  responsibilities String @default("")
   domain        String
   start_date    DateTime
   end_date      DateTime?

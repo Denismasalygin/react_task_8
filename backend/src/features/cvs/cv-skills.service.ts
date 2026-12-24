@@ -1,9 +1,17 @@
+import { cvOwnerSelect } from "./cvs.service";
+import type { UpdateCvSkillData, AddCvSkillData } from "./cv-skills.service.type";
 import { prisma } from "../../lib/prisma";
+import { projectsWithEnvironment } from "../projects/environment";
 
 const cvInclude = {
+  user: { select: cvOwnerSelect },
   skills: {
     include: {
-      skill: true,
+      skill: {
+        include: {
+          category: true,
+        },
+      },
     },
   },
   languages: {
@@ -11,17 +19,10 @@ const cvInclude = {
       language: true,
     },
   },
-  projects: true,
+  projects: projectsWithEnvironment,
 };
 
-export const addCvSkill = async (
-  userId: string,
-  cvId: string,
-  data: {
-    skillId: string;
-    mastery?: string | null;
-  },
-) => {
+export const addCvSkill = async (userId: string, cvId: string, data: AddCvSkillData) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -52,10 +53,7 @@ export const updateCvSkill = async (
   userId: string,
   cvId: string,
   cvSkillId: string,
-  data: {
-    skillId?: string;
-    mastery?: string | null;
-  },
+  data: UpdateCvSkillData,
 ) => {
   const cv = await prisma.cv.findFirst({
     where: {

@@ -5,7 +5,7 @@ export const getCvPreviewController = async (req: Request, res: Response) => {
   try {
     const cvId = Array.isArray(req.params.cvId) ? req.params.cvId[0] : req.params.cvId;
 
-    const cv = await getCvPreview(req.userId!, cvId);
+    const cv = await getCvPreview(cvId);
 
     res.status(200).json({ cv });
   } catch (error) {

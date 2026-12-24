@@ -199,8 +199,24 @@ test.describe("Таблица сотрудников", () => {
 
     await expect(menu).toBeVisible();
 
-    // Для обычного сотрудника доступно только редактирование профиля.
-    // Пункт удаления отсутствует.
-    await expect(menu.getByRole("menuitem")).toHaveCount(1);
+    await expect(menu.getByRole("menuitem", { name: "Удалить", exact: true })).toHaveCount(0);
+    await expect(menu.getByRole("menuitem", { name: "Просмотреть сотрудника" })).toBeVisible();
   });
+});
+
+test("поиск по имени и фамилии фильтрует весь список до пагинации", async ({ page }) => {
+  await loginAsEmployee(page);
+  const response = await page.request.get("http://localhost:3001/api/users", {
+    params: { search: "Tester   Employee 50", page: 1, limit: 1 },
+  });
+  expect(response.status()).toBe(200);
+  const { users, pagination } = await response.json();
+  expect(pagination.total).toBe(1);
+  expect(users[0].email).toBe(EMPLOYEE_EMAIL);
+
+  await page.getByRole("textbox").first().fill("Employee 50 Tester");
+  await expect(page.getByRole("row").filter({ hasText: EMPLOYEE_EMAIL })).toBeVisible();
+  await expect(page.getByRole("row").filter({ hasText: "employee.051@example.com" })).toHaveCount(
+    0,
+  );
 });

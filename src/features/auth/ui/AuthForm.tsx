@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Alert, Button, IconButton, InputAdornment, Stack, TextField } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 
-import type { AuthFormProps } from "./AuthForm.types";
+import type { AuthFormProps } from "./AuthForm.type";
 import styles from "./AuthForm.module.css";
 
 export function AuthForm({
@@ -55,6 +55,7 @@ export function AuthForm({
                   onClick={() => setShowPassword((prev) => !prev)}
                   edge="end"
                   aria-label={showPassword ? texts.hidePassword : texts.showPassword}
+                  className={styles.passwordToggle}
                 >
                   {showPassword ? <VisibilityOff /> : <Visibility />}
                 </IconButton>

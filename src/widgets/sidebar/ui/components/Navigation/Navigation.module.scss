@@ -1,0 +1,11 @@
+.separator {
+  width: calc(100% - var(--size-24));
+  height: var(--border-width);
+  flex: 0 0 var(--border-width);
+  align-self: center;
+
+  margin: var(--spacing-sm) 0;
+
+  background-color: currentColor;
+  opacity: 0.2;
+}

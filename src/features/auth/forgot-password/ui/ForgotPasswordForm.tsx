@@ -12,7 +12,7 @@ import { createForgotPasswordSchema } from "@/shared/lib/validation/password";
 import authStyles from "@/features/auth/ui/AuthForm.module.css";
 import linkStyles from "@/features/auth/login/ui/LoginForm.module.css";
 
-import type { ForgotPasswordFormValues } from "../model/forgot-password.types";
+import type { ForgotPasswordFormValues } from "../model/forgot-password.type";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("ForgotPassword");

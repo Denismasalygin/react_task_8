@@ -1,34 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 
+import { useRouter } from "@/i18n/navigation";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { signup } from "@/features/auth/api/signup.api";
 import { useAuthStore } from "@/features/auth/model/auth.store";
+import { useAuthTexts } from "@/features/auth/model/auth-texts";
 import { AuthForm } from "@/features/auth/ui/AuthForm";
 import { createSignupSchema } from "@/shared/lib/validation/signup";
-import type { SignupFormValues } from "../model/signup.types";
+
+import type { SignupFormValues } from "../model/signup.type";
 
 export function SignupForm() {
-  const t = useTranslations("Signup");
+  const t = useAuthTexts();
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const isAuthChecked = useAuthStore((state) => state.isAuthChecked);
 
   const [serverError, setServerError] = useState("");
 
-  const signupSchema = createSignupSchema({
-    emailRequired: t("errors.emailRequired"),
-    emailInvalid: t("errors.emailInvalid"),
-    passwordRequired: t("errors.passwordRequired"),
-    passwordMinLength: t("errors.passwordMinLength"),
-  });
+  const signupSchema = useMemo(
+    () =>
+      createSignupSchema({
+        emailRequired: t("validation.emailRequired"),
+        emailInvalid: t("validation.invalidEmail"),
+        passwordRequired: t("validation.passwordRequired"),
+        passwordMinLength: t("validation.shortPassword"),
+      }),
+    [t],
+  );
 
   const {
     register,
@@ -42,12 +45,6 @@ export function SignupForm() {
     },
   });
 
-  useEffect(() => {
-    if (isAuthChecked && isAuthenticated) {
-      router.replace("/");
-    }
-  }, [isAuthChecked, isAuthenticated, router]);
-
   const onSubmit = async (data: SignupFormValues) => {
     setServerError("");
 
@@ -58,9 +55,9 @@ export function SignupForm() {
       router.replace("/");
     } catch (error) {
       if (error instanceof AuthApiError && error.code === "EMAIL_ALREADY_USED") {
-        setServerError(t("errors.emailAlreadyUsed"));
+        setServerError(t("signupTexts.errors.emailAlreadyUsed"));
       } else {
-        setServerError(t("errors.default"));
+        setServerError(t("signupTexts.errors.default"));
       }
     }
   };
@@ -71,20 +68,20 @@ export function SignupForm() {
       fields={{
         email: {
           register: register("email"),
-          label: t("email"),
+          label: t("signupTexts.email"),
           error: errors.email?.message,
         },
         password: {
           register: register("password"),
-          label: t("password"),
+          label: t("signupTexts.password"),
           error: errors.password?.message,
         },
       }}
       texts={{
-        submit: t("submit"),
-        submitting: t("submitting"),
-        showPassword: t("showPassword"),
-        hidePassword: t("hidePassword"),
+        submit: t("signupTexts.submit"),
+        submitting: t("signupTexts.submitting"),
+        showPassword: t("signupTexts.showPassword"),
+        hidePassword: t("signupTexts.hidePassword"),
       }}
       serverError={serverError}
       isSubmitting={isSubmitting}

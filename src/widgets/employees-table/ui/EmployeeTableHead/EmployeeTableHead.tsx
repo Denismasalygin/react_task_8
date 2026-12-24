@@ -25,7 +25,7 @@ export default function EmployeeTableHead({ sortBy, order, onSortClick }: Employ
           />
         </TableCell>
 
-        <TableCell>
+        <TableCell className={styles.desktopColumn}>
           <EmployeeSortLabel
             label={t("lastName")}
             field={EmployeeSortField.LastName}
@@ -35,7 +35,7 @@ export default function EmployeeTableHead({ sortBy, order, onSortClick }: Employ
           />
         </TableCell>
 
-        <TableCell>
+        <TableCell className={styles.desktopColumn}>
           <EmployeeSortLabel
             label={t("email")}
             field={EmployeeSortField.Email}

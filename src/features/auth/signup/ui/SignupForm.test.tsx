@@ -1,16 +1,22 @@
+import { NextIntlClientProvider } from "next-intl";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useRouter } from "next/navigation";
-import { SignupForm } from "./SignupForm";
+
+import messages from "../../../../../messages/ru.json";
+import { useRouter } from "@/i18n/navigation";
 import { signup } from "@/features/auth/api/signup.api";
 import { AuthApiError } from "@/features/auth/api/auth.errors";
 import { useAuthStore } from "@/features/auth/model/auth.store";
-import type { AuthState } from "@/features/auth/model/auth.store.types";
-import type { User } from "@/entities/user/model/user.types";
 
-vi.mock("next/navigation", () => ({
+import type { AuthState } from "@/features/auth/model/auth.store.type";
+import type { User } from "@/entities/user/model/user.type";
+
+import { SignupForm } from "./SignupForm";
+
+vi.mock("@/i18n/navigation", () => ({
   useRouter: vi.fn(),
+  Link: "a",
 }));
 
 vi.mock("@/features/auth/api/signup.api", () => ({
@@ -38,6 +44,13 @@ const mockAuthState: AuthState = {
   setAuthChecked: vi.fn(),
 };
 
+const renderSignupForm = () =>
+  render(
+    <NextIntlClientProvider locale="ru" messages={messages}>
+      <SignupForm />
+    </NextIntlClientProvider>,
+  );
+
 beforeEach(() => {
   vi.clearAllMocks();
 
@@ -53,7 +66,7 @@ beforeEach(() => {
 
 describe("SignupForm", () => {
   it("renders email, password and submit button", () => {
-    render(<SignupForm />);
+    renderSignupForm();
 
     expect(screen.getByLabelText("Почта")).toBeInTheDocument();
     expect(screen.getByLabelText("Пароль")).toBeInTheDocument();
@@ -63,7 +76,7 @@ describe("SignupForm", () => {
   it("shows validation errors when submitting empty fields", async () => {
     const user = userEvent.setup();
 
-    render(<SignupForm />);
+    renderSignupForm();
 
     await user.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
@@ -76,7 +89,7 @@ describe("SignupForm", () => {
   it("rejects password shorter than 8 characters", async () => {
     const user = userEvent.setup();
 
-    render(<SignupForm />);
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "1234567");
@@ -93,7 +106,7 @@ describe("SignupForm", () => {
   it("shows and hides the password", async () => {
     const user = userEvent.setup();
 
-    render(<SignupForm />);
+    renderSignupForm();
 
     const passwordInput = screen.getByLabelText("Пароль");
 
@@ -115,7 +128,7 @@ describe("SignupForm", () => {
       user: mockUser,
     } as Awaited<ReturnType<typeof signup>>);
 
-    render(<SignupForm />);
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");
@@ -138,7 +151,7 @@ describe("SignupForm", () => {
 
     vi.mocked(signup).mockRejectedValue(new AuthApiError("EMAIL_ALREADY_USED"));
 
-    render(<SignupForm />);
+    renderSignupForm();
 
     await user.type(screen.getByLabelText("Почта"), "test@example.com");
     await user.type(screen.getByLabelText("Пароль"), "password123");

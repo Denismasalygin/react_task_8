@@ -1,0 +1,22 @@
+.bottomLink {
+  width: var(--size-220);
+  margin: var(--spacing-md) auto 0;
+  text-align: center;
+}
+
+.link {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-button);
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--color-link);
+}

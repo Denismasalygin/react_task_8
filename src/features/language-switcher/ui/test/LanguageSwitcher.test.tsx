@@ -3,7 +3,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import styles from "../LanguageSwitcher.module.scss";
 import { renderLanguageSwitcher } from "./utils/renderLanguageSwitcher";
-import { Locale } from "@/i18n/locale.enum";
+import { Locale } from "@/i18n/locale.type";
 import { handleToggle } from "./constant";
 
 describe("LanguageSwitcher", () => {

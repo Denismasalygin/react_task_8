@@ -1,14 +1,14 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 56px;
-  padding: 16px;
-  border-radius: 0 200px 200px 0;
+  gap: var(--spacing-lg);
+  min-height: var(--size-56);
+  padding: var(--spacing-lg);
+  border-radius: 0 var(--radius-200) var(--radius-200) 0;
   color: var(--color-text-secondary);
   text-decoration: none;
   transition: background-color var(--transition-normal);
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: var(--color-transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -33,41 +33,36 @@
 
 @media (max-width: 768px) {
   .item {
-    border-radius: 0;
+    border-radius: var(--radius-button);
+    justify-content: center;
     flex: 1;
-    display: block;
-    position: relative;
+    min-width: 0;
+    min-height: var(--size-40);
+    padding: var(--spacing-sm);
+    gap: var(--spacing-md);
   }
-
+  .icon {
+    flex-shrink: 0;
+  }
   .item.active {
-    background-color: var(--color-background-active);
+    color: var(--color-text-primary);
+    background: var(--color-background-active);
   }
-
-  .item > .icon {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transition: transform var(--transition-normal);
+  .secondary {
+    display: none;
   }
-
-  .active > .icon {
-    transform: translate(-50%, calc(-50% - 7px));
-  }
-
   .label,
   .labelCollapsed {
-    visibility: hidden;
-    font-size: var(--font-size-xs);
-    position: absolute;
-    top: calc(50% + 9px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .active .label,
-  .active .labelCollapsed {
     display: block;
-    visibility: visible;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(var(--font-size-small), 2vw, var(--font-size-md));
+  }
+}
+@media (max-width: 600px) {
+  .label,
+  .labelCollapsed {
+    display: none;
   }
 }

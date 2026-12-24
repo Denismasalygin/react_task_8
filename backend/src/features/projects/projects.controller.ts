@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Request, Response } from "express";
 import {
   createProject,
@@ -39,91 +40,50 @@ export const getProjectByIdController = async (req: Request, res: Response) => {
   }
 };
 
+const requiredText = z.string().trim().min(1);
+const date = z.union([z.iso.date(), z.iso.datetime({ offset: true })]);
+const projectSchema = z
+  .object({
+    name: requiredText,
+    domain: requiredText,
+    description: requiredText,
+    start_date: date,
+    end_date: date.nullish(),
+    skillIds: z.array(requiredText).optional(),
+  })
+  .strict();
+
+function projectError(res: Response, error: unknown) {
+  if (error instanceof Error) {
+    if (error.message === "PROJECT_NOT_FOUND")
+      return res.status(404).json({ message: "Project not found" });
+    if (["INVALID_PERIOD", "INVALID_SKILL"].includes(error.message))
+      return res.status(400).json({ message: error.message });
+  }
+  console.error(error);
+  return res.status(500).json({ message: "Internal server error" });
+}
+
 export const createProjectController = async (req: Request, res: Response) => {
+  const parsed = projectSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ message: "Invalid project data" });
   try {
-    const { name, internal_name, domain, start_date, end_date, description } = req.body;
-
-    if (
-      [name, internal_name, domain, start_date, description].some(
-        (value) => typeof value !== "string" || !value.trim(),
-      ) ||
-      (end_date !== undefined && end_date !== null && typeof end_date !== "string")
-    ) {
-      res.status(400).json({ message: "Invalid project data" });
-      return;
-    }
-
-    const project = await createProject({
-      name: name.trim(),
-      internal_name: internal_name.trim(),
-      domain: domain.trim(),
-      start_date: start_date.trim(),
-      end_date,
-      description: description.trim(),
-    });
-
-    res.status(201).json({ project });
+    return res.status(201).json({ project: await createProject(parsed.data) });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
+    return projectError(res, error);
   }
 };
 
 export const updateProjectController = async (req: Request, res: Response) => {
+  const parsed = projectSchema.partial().safeParse(req.body);
+  if (!parsed.success || !Object.keys(parsed.data).length)
+    return res.status(400).json({ message: "Invalid project data" });
   try {
-    const projectId = getParamId(req.params.projectId);
-    const { name, internal_name, domain, start_date, end_date, description } = req.body;
-
-    const fields = {
-      name,
-      internal_name,
-      domain,
-      start_date,
-      end_date,
-      description,
-    };
-
-    if (Object.values(fields).every((value) => value === undefined)) {
-      res.status(400).json({ message: "No fields to update" });
-      return;
-    }
-
-    const requiredFields = [name, internal_name, domain, start_date, description];
-
-    if (
-      requiredFields.some(
-        (value) => value !== undefined && (typeof value !== "string" || !value.trim()),
-      ) ||
-      (end_date !== undefined && end_date !== null && typeof end_date !== "string")
-    ) {
-      res.status(400).json({ message: "Invalid project data" });
-      return;
-    }
-
-    const project = await updateProject(projectId, {
-      ...(name !== undefined && { name: name.trim() }),
-      ...(internal_name !== undefined && {
-        internal_name: internal_name.trim(),
-      }),
-      ...(domain !== undefined && { domain: domain.trim() }),
-      ...(start_date !== undefined && {
-        start_date: start_date.trim(),
-      }),
-      ...(end_date !== undefined && { end_date }),
-      ...(description !== undefined && {
-        description: description.trim(),
-      }),
+    return res.json({
+      project: await updateProject(getParamId(req.params.projectId), parsed.data),
     });
-
-    res.status(200).json({ project });
   } catch (error) {
-    if (error instanceof Error && error.message === "PROJECT_NOT_FOUND") {
-      res.status(404).json({ message: "Project not found" });
-      return;
-    }
-
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
+    return projectError(res, error);
   }
 };
 

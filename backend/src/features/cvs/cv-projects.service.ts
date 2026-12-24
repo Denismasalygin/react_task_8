@@ -1,3 +1,6 @@
+import { cvOwnerSelect } from "./cvs.service";
+import { projectsWithEnvironment } from "../projects/environment";
+import type { UpdateCvProjectData } from "./cv-projects.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const addCvProject = async (userId: string, cvId: string, projectId: string) => {
@@ -26,6 +29,7 @@ export const addCvProject = async (userId: string, cvId: string, projectId: stri
       name: project.name,
       internal_name: project.internal_name,
       description: project.description,
+      responsibilities: "",
       domain: project.domain,
       start_date: project.start_date,
       end_date: project.end_date,
@@ -37,9 +41,10 @@ export const addCvProject = async (userId: string, cvId: string, projectId: stri
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
-      projects: true,
+      languages: { include: { language: true } },
+      projects: projectsWithEnvironment,
     },
   });
 };
@@ -48,14 +53,7 @@ export const updateCvProject = async (
   userId: string,
   cvId: string,
   cvProjectId: string,
-  data: {
-    name?: string;
-    internal_name?: string;
-    description?: string;
-    domain?: string;
-    start_date?: string;
-    end_date?: string | null;
-  },
+  data: UpdateCvProjectData,
 ) => {
   const cv = await prisma.cv.findFirst({
     where: {
@@ -88,9 +86,10 @@ export const updateCvProject = async (
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
-      projects: true,
+      languages: { include: { language: true } },
+      projects: projectsWithEnvironment,
     },
   });
 };
@@ -126,9 +125,10 @@ export const deleteCvProject = async (userId: string, cvId: string, cvProjectId:
   return prisma.cv.findUnique({
     where: { id: cv.id },
     include: {
+      user: { select: cvOwnerSelect },
       skills: true,
-      languages: true,
-      projects: true,
+      languages: { include: { language: true } },
+      projects: projectsWithEnvironment,
     },
   });
 };

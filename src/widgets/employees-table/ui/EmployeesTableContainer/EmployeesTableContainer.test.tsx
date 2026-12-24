@@ -6,6 +6,9 @@ import type { EmployeesTableProps } from "../../model/EmployeesTableProps.types"
 
 import EmployeesTableContainer from "./EmployeesTableContainer";
 
+const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push }) }));
+
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, string>) => {
     const messages: Record<string, string> = {
@@ -150,18 +153,12 @@ describe("EmployeesTableContainer", () => {
     ).toBeInTheDocument();
   });
 
-  it("открывает диалог просмотра выбранного сотрудника", async () => {
+  it("переходит на страницу профиля выбранного сотрудника", () => {
     render(<EmployeesTableContainer />);
 
     fireEvent.click(screen.getByRole("button", { name: "Тест: просмотр" }));
 
-    const dialog = await screen.findByRole("dialog", {
-      name: "Просмотр сотрудника",
-    });
-
-    expect(dialog).toBeInTheDocument();
-
-    expect(within(dialog).getByText("Анна Иванова")).toBeInTheDocument();
+    expect(push).toHaveBeenCalledWith("/users/employee-1/profile");
   });
 
   it("закрывает диалог после нажатия на кнопку отмены", async () => {

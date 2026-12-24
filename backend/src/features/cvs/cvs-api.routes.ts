@@ -1,22 +1,20 @@
 import { Router } from "express";
+import { cvEditMiddleware } from "./cv-edit.middleware";
 
-import cvPdfRoutes from "./cv-pdf.routes";
-import cvPreviewRoutes from "./cv-preview.routes";
-import cvProjectsRoutes from "./cv-projects.routes";
-import cvLanguagesRoutes from "./cv-languages.routes";
-import cvSkillsRoutes from "./cv-skills.routes";
-import cvsRoutes from "./cvs.routes";
-import { authMiddleware } from "../../middlewares/auth.middleware";
+import {
+  getCvsController,
+  getCvByIdController,
+  createCvController,
+  updateCvController,
+  deleteCvController,
+} from "./cvs.controller";
 
 const router = Router();
 
-router.use(authMiddleware);
-
-router.use("/skills", cvSkillsRoutes);
-router.use("/pdf", cvPdfRoutes);
-router.use("/preview", cvPreviewRoutes);
-router.use("/projects", cvProjectsRoutes);
-router.use("/languages", cvLanguagesRoutes);
-router.use(cvsRoutes);
+router.get("/", getCvsController);
+router.get("/:cvId", getCvByIdController);
+router.post("/", createCvController);
+router.patch("/:cvId", cvEditMiddleware, updateCvController);
+router.delete("/:cvId", cvEditMiddleware, deleteCvController);
 
 export default router;

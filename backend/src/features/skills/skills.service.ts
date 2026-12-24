@@ -1,3 +1,8 @@
+import type {
+  UpdateSkillData,
+  UpdateSkillCategoryData,
+  CreateSkillCategoryData,
+} from "./skills.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const getSkills = async () => {
@@ -27,11 +32,7 @@ export const getSkillCategories = async () => {
   });
 };
 
-export const createSkillCategory = async (data: {
-  name: string;
-  order?: number;
-  parent_id?: string | null;
-}) => {
+export const createSkillCategory = async (data: CreateSkillCategoryData) => {
   return prisma.skillCategory.create({
     data,
     include: {
@@ -45,14 +46,7 @@ export const createSkillCategory = async (data: {
   });
 };
 
-export const updateSkillCategory = async (
-  id: string,
-  data: {
-    name?: string;
-    order?: number;
-    parent_id?: string | null;
-  },
-) => {
+export const updateSkillCategory = async (id: string, data: UpdateSkillCategoryData) => {
   return prisma.skillCategory.update({
     where: { id },
     data,
@@ -68,8 +62,16 @@ export const updateSkillCategory = async (
 };
 
 export const deleteSkillCategory = async (id: string) => {
-  return prisma.skillCategory.delete({
-    where: { id },
+  return prisma.$transaction(async (transaction) => {
+    await transaction.skillCategory.deleteMany({
+      where: {
+        parent_id: id,
+      },
+    });
+
+    return transaction.skillCategory.delete({
+      where: { id },
+    });
   });
 };
 
@@ -85,13 +87,7 @@ export const createSkill = async (name: string, category_id: string) => {
   });
 };
 
-export const updateSkill = async (
-  id: string,
-  data: {
-    name?: string;
-    category_id?: string;
-  },
-) => {
+export const updateSkill = async (id: string, data: UpdateSkillData) => {
   return prisma.skill.update({
     where: { id },
     data,

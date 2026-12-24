@@ -1,0 +1,238 @@
+.projectsPage {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.searchField {
+  width: 276px;
+}
+
+.searchField :global(.MuiOutlinedInput-root) {
+  height: var(--size-36);
+  border-radius: var(--radius-20);
+  color: var(--color-text-primary);
+  background: var(--color-transparent);
+}
+
+.searchField :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.searchField :global(.MuiInputBase-input) {
+  padding: var(--spacing-sm) 0;
+  font-size: var(--font-size-small);
+}
+
+.searchField :global(.MuiSvgIcon-root) {
+  color: var(--color-text-secondary);
+}
+
+.addLabel {
+  display: inline;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 0;
+}
+
+.tableHeader,
+.projectMain {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr)
+    minmax(0, 0.8fr)
+    36px;
+  align-items: center;
+  column-gap: var(--spacing-lg);
+}
+
+.tableHeader {
+  min-height: var(--size-36);
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.tableHeader > * {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  padding: 0;
+  border: 0;
+  color: var(--color-text-primary);
+  background: var(--color-transparent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sortButton svg {
+  width: var(--size-16);
+  height: var(--size-16);
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.sortAscending {
+  transform: rotate(180deg);
+}
+
+.projectRow {
+  min-width: 0;
+  padding: var(--spacing-18) var(--spacing-md) var(--spacing-14);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.projectMain {
+  min-height: var(--size-32);
+}
+
+.projectMain > * {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.menuColumn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menuButton {
+  color: var(--color-text-primary);
+}
+
+.menuButton:hover {
+  background: var(--color-background-hover);
+}
+
+.description {
+  margin-top: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-7);
+  margin-top: var(--spacing-md);
+}
+
+.tag {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: var(--spacing-xs) var(--spacing-9);
+  border-radius: var(--radius-16);
+  color: var(--color-text-badge);
+  background: var(--color-background-badge);
+  font-size: var(--font-size-button-small);
+  line-height: 1.3;
+  font-weight: var(--font-weight-regular);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.projectNameButton {
+  cursor: pointer;
+  transition: var(--transition-color);
+}
+
+.projectNameButton:hover {
+  color: var(--color-danger-text);
+}
+
+@media (max-width: 900px) {
+  .addButton {
+    flex-shrink: 0;
+    width: var(--size-36);
+    min-width: var(--size-36);
+    height: var(--size-36);
+    padding: var(--spacing-6);
+  }
+
+  .addLabel {
+    display: none;
+  }
+
+  .addButton :global(.MuiButton-startIcon) {
+    margin: 0;
+  }
+
+  .addButton :global(.MuiButton-startIcon .MuiSvgIcon-root) {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+
+  .table {
+    min-width: 540px;
+  }
+
+  .description,
+  .tags {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .searchField {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tableHeader,
+  .projectMain {
+    column-gap: var(--spacing-10);
+  }
+
+  .tableHeader {
+    padding-inline: var(--spacing-sm);
+  }
+
+  .projectRow {
+    padding: var(--spacing-14) var(--spacing-sm);
+  }
+}
+
+.nameColumn,
+.domainColumn {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

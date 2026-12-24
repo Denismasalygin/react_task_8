@@ -7,8 +7,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .paper {
@@ -26,14 +26,12 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow: visible;
 }
 
 .table {
   width: 100%;
-  table-layout: auto;
+  table-layout: fixed;
 
   :global(.MuiTableCell-root) {
     box-sizing: border-box;
@@ -41,6 +39,7 @@
     white-space: normal;
     overflow-wrap: anywhere;
     vertical-align: middle;
+    border-bottom-color: var(--color-border);
 
     color: var(--color-text-table);
     font-size: var(--font-size-sm);
@@ -78,10 +77,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background-color: rgba(106, 106, 106, 0.14);
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
 }
 
 .pagination {
@@ -117,16 +112,33 @@
   }
 }
 
+@media (min-width: 769px) {
+  .table th:first-child,
+  .table th:last-child {
+    width: 72px;
+  }
+
+  .table th:nth-child(4) {
+    width: 28%;
+  }
+
+  .table :global(.MuiTableCell-root) {
+    padding-inline: var(--spacing-lg);
+  }
+
+  .table :global(.MuiTableCell-body) {
+    height: 72px;
+  }
+}
+
 @media (max-width: 768px) {
+  .toolbar {
+    padding-inline: var(--tablet-title-inset);
+  }
+
   .table {
-    min-width: 920px;
-
     :global(.MuiTableCell-root) {
-      white-space: nowrap;
-      overflow-wrap: normal;
-    }
-
-    :global(.MuiTableCell-root) {
+      padding-inline: var(--spacing-6);
       font-size: var(--font-size-xs);
     }
 
@@ -137,6 +149,17 @@
   }
 
   .pagination {
+    :global(.MuiTablePagination-toolbar) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: var(--spacing-xs);
+      padding-inline: var(--spacing-xs);
+    }
+
+    :global(.MuiTablePagination-spacer) {
+      display: none;
+    }
+
     :global(.MuiTablePagination-selectLabel),
     :global(.MuiTablePagination-displayedRows),
     :global(.MuiTablePagination-select) {

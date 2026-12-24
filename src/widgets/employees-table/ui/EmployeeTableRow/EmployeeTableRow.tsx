@@ -3,6 +3,7 @@
 import type { MouseEvent } from "react";
 import { Avatar, IconButton, TableCell, TableRow, Tooltip } from "@mui/material";
 import { ChevronRight, MoreVert } from "@mui/icons-material";
+import { getAvatarUrl } from "@/shared/lib/getAvatarUrl";
 import { useTranslations } from "next-intl";
 import type { EmployeeTableRowProps } from "../../model/EmployeeTableRowProps.types";
 import styles from "./EmployeeTableRow.module.scss";
@@ -37,16 +38,19 @@ export default function EmployeeTableRow({
   return (
     <TableRow hover>
       <TableCell className={styles.avatarCell}>
-        <Avatar src={employee.profile?.avatar ?? undefined} alt={getEmployeeName()}>
+        <Avatar
+          src={getAvatarUrl(employee.profile?.avatar ?? null) ?? undefined}
+          alt={getEmployeeName()}
+        >
           {getEmployeeInitials()}
         </Avatar>
       </TableCell>
 
       <TableCell>{employee.profile?.first_name || "—"}</TableCell>
 
-      <TableCell>{employee.profile?.last_name || "—"}</TableCell>
+      <TableCell className={styles.desktopColumn}>{employee.profile?.last_name || "—"}</TableCell>
 
-      <TableCell>{employee.email}</TableCell>
+      <TableCell className={styles.desktopColumn}>{employee.email}</TableCell>
 
       <TableCell>{employee.department?.name || "—"}</TableCell>
 

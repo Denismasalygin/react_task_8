@@ -52,6 +52,7 @@ function createParams(overrides: Partial<UseEmployeesDataParams> = {}): UseEmplo
     loadErrorMessage: "Не удалось загрузить сотрудников",
     onPageLoaded: vi.fn(),
     onInvalidPage: vi.fn(),
+    refreshKey: 0,
     ...overrides,
   };
 }

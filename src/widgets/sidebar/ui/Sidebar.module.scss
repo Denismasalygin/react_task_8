@@ -1,8 +1,9 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  width: 200px;
-  min-height: 100vh;
+  width: var(--size-200);
+  flex-shrink: 0;
+  min-height: 0;
   transition: width var(--transition-normal);
   font-size: var(--font-size-md);
   font-family: var(--font-family-base), sans-serif;
@@ -11,16 +12,17 @@
 }
 
 .collapsed {
-  width: 60px;
+  width: var(--size-60);
 }
 
 .collapseButton {
-  width: 50px;
-  height: 50px;
+  flex-shrink: 0;
+  width: var(--size-56);
+  height: var(--size-44);
   border: none;
   cursor: pointer;
   font-size: var(--font-size-collapse-button);
-  background-color: transparent;
+  background-color: var(--color-transparent);
   color: var(--color-text-muted);
   display: flex;
   align-items: center;
@@ -30,45 +32,78 @@
 .navigation {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--spacing-14);
 }
 
 .bottom {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  flex-shrink: 0;
+  gap: var(--spacing-xs);
   margin-top: auto;
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    padding-block: var(--spacing-3xl) var(--spacing-sm);
+  }
+
+  .sidebar:not(.collapsed) {
+    width: 224px;
+  }
+
+  .navigation {
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 
 .profile {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: var(--size-36) minmax(0, 1fr);
   align-items: center;
-  column-gap: 16px;
-  min-height: 56px;
+  column-gap: var(--spacing-lg);
+  min-height: var(--size-56);
   width: 100%;
   min-width: 0;
-  padding: 16px;
-
+  padding: var(--spacing-lg);
+  appearance: none;
+  border: none;
+  outline: none;
+  background: var(--color-transparent);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     grid-template-columns var(--transition-normal),
     column-gap var(--transition-normal),
     padding var(--transition-normal);
 }
 
+.profile:hover {
+  background: var(--color-transparent);
+}
+
+.profile:focus-visible {
+  outline: var(--border-width-2) solid var(--color-link);
+  outline-offset: -2px;
+  border-radius: var(--radius-8);
+}
+
 .profileCollapsed {
-  grid-template-columns: 36px minmax(0, 0fr);
+  grid-template-columns: var(--size-36) minmax(0, 0fr);
   column-gap: 0;
-  padding-inline: 12px;
+  padding-inline: var(--spacing-md);
 }
 
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: var(--size-36);
+  height: var(--size-36);
+  border-radius: var(--radius-round);
   background: var(--color-background-accent);
   color: var(--color-accent);
   font-weight: var(--font-weight-semibold);
@@ -84,7 +119,7 @@
 
 .chevron {
   display: block;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-normal);
   transform: rotate(0deg);
 }
 
@@ -96,11 +131,15 @@
   .sidebar {
     z-index: 1;
     width: 100%;
-    flex-direction: row;
+    height: calc(var(--mobile-sidebar-height) + env(safe-area-inset-bottom, 0px));
     min-height: 0;
+    flex-direction: row;
     position: fixed;
     bottom: 0;
-    box-shadow: var(--shadow-sidebar);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    align-items: center;
+    padding-inline: var(--spacing-sm);
+    background-color: var(--color-background);
   }
 
   .collapseButton {
@@ -109,19 +148,25 @@
 
   .navigation {
     flex-direction: row;
-    flex: 4;
-    gap: 0;
+    flex: 3;
+    min-width: 0;
+    align-items: center;
+    gap: var(--spacing-xs);
     background-color: var(--color-background);
   }
 
   .bottom {
     flex-direction: row;
-    flex: 2;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
     gap: 0;
   }
 
   .profile {
     flex: 1;
+    min-width: 0;
+    gap: var(--spacing-sm);
     justify-content: center;
     padding: 0;
     display: flex;
@@ -130,5 +175,57 @@
 
   .profileLabel {
     display: none;
+  }
+}
+
+.options:global(.MuiIconButton-root),
+.profileCollapsed .profileLabel {
+  display: none;
+}
+.preferences {
+  display: grid;
+  padding: var(--spacing-md) var(--spacing-xl);
+  gap: var(--spacing-xs);
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-height: var(--size-44);
+  }
+  button {
+    min-height: var(--size-44);
+    height: auto;
+    justify-content: flex-start;
+    gap: var(--spacing-md);
+  }
+  button span {
+    display: flex;
+  }
+}
+@media (max-width: 768px) {
+  .navigation > div {
+    display: none;
+  }
+  .profile .avatar {
+    background: var(--color-avatar-neutral);
+    color: var(--color-white);
+    width: var(--size-40);
+    height: var(--size-40);
+    flex-shrink: 0;
+  }
+  .options:global(.MuiIconButton-root) {
+    display: inline-flex;
+    color: var(--color-text-secondary);
+  }
+}
+@media (min-width: 601px) and (max-width: 768px) {
+  .sidebar {
+    padding-inline: var(--spacing-lg) var(--spacing-xs);
+    gap: var(--spacing-sm);
+  }
+  .profile .profileLabel {
+    display: block;
+    text-overflow: ellipsis;
+    font-size: var(--font-size-small);
   }
 }

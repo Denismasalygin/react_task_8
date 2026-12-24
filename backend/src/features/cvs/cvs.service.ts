@@ -1,17 +1,31 @@
+import { projectsWithEnvironment } from "../projects/environment";
+import type { UpdateCvData, CreateCvData, GetCvsParams } from "./cvs.service.type";
 import { prisma } from "../../lib/prisma";
 
 export const allowedCvSortFields = ["name", "created_at"] as const;
 
-export type CvSortField = (typeof allowedCvSortFields)[number];
-export type CvSortOrder = "asc" | "desc";
+export const cvOwnerSelect = {
+  email: true,
+  profile: { select: { first_name: true, last_name: true } },
+  position: { select: { name: true } },
+} as const;
 
-interface GetCvsParams {
-  search?: string;
-  sortBy?: CvSortField;
-  order?: CvSortOrder;
-}
+const cvInclude = {
+  user: { select: cvOwnerSelect },
+  skills: {
+    include: {
+      skill: {
+        include: {
+          category: true,
+        },
+      },
+    },
+  },
+  languages: { include: { language: true } },
+  projects: projectsWithEnvironment,
+};
 
-export const getCvs = async (userId: string, params: GetCvsParams) => {
+export const getCvs = async (userId: string | undefined, params: GetCvsParams) => {
   const { search, sortBy = "created_at", order = "desc" } = params;
 
   return prisma.cv.findMany({
@@ -24,36 +38,20 @@ export const getCvs = async (userId: string, params: GetCvsParams) => {
     orderBy: {
       [sortBy]: order,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 
-export const getCvById = async (userId: string, cvId: string) => {
-  return prisma.cv.findFirst({
+export const getCvById = async (cvId: string) => {
+  return prisma.cv.findUnique({
     where: {
       id: cvId,
-      user_id: userId,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 
-export const createCv = async (
-  userId: string,
-  data: {
-    name: string;
-    education?: string;
-    description?: string;
-  },
-) => {
+export const createCv = async (userId: string, data: CreateCvData) => {
   return prisma.cv.create({
     data: {
       name: data.name,
@@ -61,23 +59,11 @@ export const createCv = async (
       description: data.description,
       user_id: userId,
     },
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 
-export const updateCv = async (
-  userId: string,
-  cvId: string,
-  data: {
-    name?: string;
-    education?: string | null;
-    description?: string | null;
-  },
-) => {
+export const updateCv = async (userId: string, cvId: string, data: UpdateCvData) => {
   const cv = await prisma.cv.findFirst({
     where: {
       id: cvId,
@@ -93,11 +79,7 @@ export const updateCv = async (
   return prisma.cv.update({
     where: { id: cvId },
     data,
-    include: {
-      skills: true,
-      languages: true,
-      projects: true,
-    },
+    include: cvInclude,
   });
 };
 

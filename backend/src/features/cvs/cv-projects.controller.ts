@@ -5,6 +5,14 @@ const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0
 
 export const addCvProjectController = async (req: Request, res: Response) => {
   try {
+    if (
+      req.body &&
+      typeof req.body === "object" &&
+      ("environment" in req.body || "skillIds" in req.body)
+    ) {
+      res.status(400).json({ message: "Project environment is read-only" });
+      return;
+    }
     const cvId = getParamId(req.params.cvId);
     const { projectId } = req.body;
 
@@ -13,7 +21,7 @@ export const addCvProjectController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await addCvProject(req.userId!, cvId, projectId);
+    const cv = await addCvProject(res.locals.cvOwnerId, cvId, projectId);
 
     res.status(201).json({ cv });
   } catch (error) {
@@ -34,15 +42,25 @@ export const addCvProjectController = async (req: Request, res: Response) => {
 
 export const updateCvProjectController = async (req: Request, res: Response) => {
   try {
+    if (
+      req.body &&
+      typeof req.body === "object" &&
+      ("environment" in req.body || "skillIds" in req.body)
+    ) {
+      res.status(400).json({ message: "Project environment is read-only" });
+      return;
+    }
     const cvId = getParamId(req.params.cvId);
     const cvProjectId = getParamId(req.params.cvProjectId);
 
-    const { name, internal_name, description, domain, start_date, end_date } = req.body;
+    const { name, internal_name, description, responsibilities, domain, start_date, end_date } =
+      req.body;
 
     const fields = {
       name,
       internal_name,
       description,
+      responsibilities,
       domain,
       start_date,
       end_date,
@@ -59,24 +77,20 @@ export const updateCvProjectController = async (req: Request, res: Response) => 
       requiredStringFields.some(
         (value) => value !== undefined && (typeof value !== "string" || !value.trim()),
       ) ||
+      (responsibilities !== undefined && typeof responsibilities !== "string") ||
       (end_date !== undefined && end_date !== null && typeof end_date !== "string")
     ) {
       res.status(400).json({ message: "Invalid project data" });
       return;
     }
 
-    const cv = await updateCvProject(req.userId!, cvId, cvProjectId, {
+    const cv = await updateCvProject(res.locals.cvOwnerId, cvId, cvProjectId, {
       ...(name !== undefined && { name: name.trim() }),
-      ...(internal_name !== undefined && {
-        internal_name: internal_name.trim(),
-      }),
-      ...(description !== undefined && {
-        description: description.trim(),
-      }),
+      ...(internal_name !== undefined && { internal_name: internal_name.trim() }),
+      ...(description !== undefined && { description: description.trim() }),
+      ...(responsibilities !== undefined && { responsibilities }),
       ...(domain !== undefined && { domain: domain.trim() }),
-      ...(start_date !== undefined && {
-        start_date: start_date.trim(),
-      }),
+      ...(start_date !== undefined && { start_date: start_date.trim() }),
       ...(end_date !== undefined && { end_date }),
     });
 
@@ -102,7 +116,7 @@ export const deleteCvProjectController = async (req: Request, res: Response) => 
     const cvId = getParamId(req.params.cvId);
     const cvProjectId = getParamId(req.params.cvProjectId);
 
-    const cv = await deleteCvProject(req.userId!, cvId, cvProjectId);
+    const cv = await deleteCvProject(res.locals.cvOwnerId, cvId, cvProjectId);
 
     res.status(200).json({ cv });
   } catch (error) {

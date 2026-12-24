@@ -61,6 +61,11 @@ export const createSkillCategoryController = async (req: Request, res: Response)
 
     res.status(201).json({ category });
   } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "P2002") {
+      res.status(409).json({ message: "Category already exists" });
+      return;
+    }
+
     if (error instanceof Error && "code" in error && error.code === "P2003") {
       res.status(400).json({ message: "Invalid parent category" });
       return;

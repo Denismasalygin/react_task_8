@@ -11,8 +11,8 @@ const formatDate = (date: Date) =>
     timeZone: "UTC",
   }).format(date);
 
-export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer> => {
-  const cv = await getCvPreview(userId, cvId);
+export const exportCvPdf = async (cvId: string): Promise<Buffer> => {
+  const cv = await getCvPreview(cvId);
 
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
@@ -95,8 +95,9 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
 
   const profile = cv.user.profile;
 
-  addText(profile?.full_name || "CV", true, 22);
+  addText([profile?.first_name, profile?.last_name].filter(Boolean).join(" ") || "CV", true, 22);
   addText(cv.user.email);
+  if (cv.user.position) addText(cv.user.position.name);
   addText(cv.name, true, 16);
 
   if (cv.education) {
@@ -132,6 +133,11 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
       addText(project.name, true);
       addText(project.domain);
       addText(project.description);
+      if (project.responsibilities) addText(project.responsibilities);
+      addText(
+        "Environment: " +
+          (project.project.environment.map((skill) => skill.name).join(", ") || "—"),
+      );
 
       addText(
         `${formatDate(project.start_date)} — ${
@@ -143,6 +149,69 @@ export const exportCvPdf = async (userId: string, cvId: string): Promise<Buffer>
     }
   }
 
+  if (cv.professionalSkills.length) {
+    const red = rgb(0.78, 0.16, 0.16);
+    const rule = (color = rgb(0.8, 0.8, 0.8)) =>
+      page.drawLine({
+        start: { x: margin, y },
+        end: { x: pageWidth - margin, y },
+        thickness: 0.6,
+        color,
+      });
+    const cell = (text: string, x: number, accent = false, center = false) => {
+      const size = 9;
+      page.drawText(text, {
+        x: center ? x - regularFont.widthOfTextAtSize(text, size) / 2 : x,
+        y,
+        size,
+        font: regularFont,
+        color: accent ? red : rgb(0.15, 0.15, 0.15),
+      });
+    };
+    const header = () => {
+      cell("SKILLS", margin);
+      cell("EXPERIENCE IN YEARS", 405, false, true);
+      cell("LAST USED", 507, false, true);
+      y -= 9;
+      rule(red);
+      y -= 16;
+    };
+    const wrap = (text: string) => {
+      const lines: string[] = [];
+      let line = "";
+      for (const char of text) {
+        if (regularFont.widthOfTextAtSize(line + char, 9) > 137) {
+          lines.push(line);
+          line = "";
+        }
+        line += char;
+      }
+      return [...lines, line];
+    };
+    addPageIfNeeded(86);
+    addSection("Professional skills");
+    header();
+    for (const group of cv.professionalSkills) {
+      const titles = wrap(group.title);
+      const names = group.skills.flatMap((skill) => wrap(skill.name));
+      const count = Math.max(titles.length, names.length);
+      for (let index = 0; index < count; index++) {
+        if (y < margin + 18) {
+          addPageIfNeeded(18);
+          header();
+        }
+        if (titles[index]) cell(titles[index], margin, true);
+        if (names[index]) cell(names[index], 198);
+        if (!index) {
+          cell(String(group.years ?? "—"), 405, false, true);
+          cell(String(group.lastUsed ?? "—"), 507, false, true);
+        }
+        y -= 15;
+      }
+      rule();
+      y -= 16;
+    }
+  }
   const pdfBytes = await pdf.save();
 
   return Buffer.from(pdfBytes);

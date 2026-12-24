@@ -1,0 +1,510 @@
+.previewPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.toolbarTitle {
+  margin-right: auto;
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+}
+
+.exportButton {
+  margin-left: auto;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  color: var(--color-danger-text);
+  background: var(--color-transparent);
+  border: var(--border-width) solid var(--color-danger);
+  border-radius: var(--radius-button);
+  box-shadow: none;
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: var(--transition-all);
+}
+
+.exportButton:hover {
+  color: var(--color-danger-hover);
+  background: var(--color-transparent);
+  border-color: var(--color-danger-hover);
+  box-shadow: none;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  width: 100%;
+  max-width: var(--cv-document-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+.documentHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2xl);
+}
+
+.employeeName {
+  font-size: var(--font-size-heading-mobile);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--font-letter-spacing-sidebar);
+  overflow-wrap: anywhere;
+}
+
+.professionalTitle {
+  margin-top: var(--spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-button);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, var(--cv-column-left))
+    minmax(0, var(--cv-column-right));
+}
+
+.leftColumn,
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.leftColumn {
+  padding-right: var(--spacing-2xl);
+}
+
+.rightColumn {
+  padding-left: var(--spacing-2xl);
+  border-left: var(--border-width) solid var(--color-link);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+}
+
+.cvTitle {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-relaxed);
+}
+
+.bodyText {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.languageList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.languageItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.languageName {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.languageLevel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.skillGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.groupTitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.projectsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding-top: var(--spacing-xs);
+}
+
+.projectsSection > .sectionTitle {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-regular);
+}
+
+.project {
+  display: grid;
+  grid-template-columns:
+    minmax(0, var(--cv-column-left))
+    minmax(0, var(--cv-column-right));
+  padding-bottom: var(--spacing-2xl);
+  border-bottom: var(--border-width) solid var(--color-border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.project:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding-right: var(--spacing-2xl);
+}
+
+.projectDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding-left: var(--spacing-2xl);
+  border-left: var(--border-width) solid var(--color-link);
+}
+
+.projectName {
+  color: var(--color-link);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  line-height: var(--line-height-normal);
+}
+
+.projectDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.detailLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.responsibilities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+.responsibilities li {
+  padding-left: var(--spacing-xs);
+}
+
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-4xl) var(--spacing-lg);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+  .document {
+    padding: var(--spacing-xl);
+  }
+
+  .mainGrid,
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .leftColumn {
+    padding-right: 0;
+  }
+
+  .rightColumn {
+    padding-top: var(--spacing-xl);
+    padding-left: 0;
+    border-top: var(--border-width) solid var(--color-link);
+    border-left: none;
+  }
+
+  .projectInfo {
+    padding-right: 0;
+  }
+
+  .projectDetails {
+    padding-top: var(--spacing-lg);
+    padding-left: 0;
+    border-top: var(--border-width) solid var(--color-link);
+    border-left: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .document {
+    padding: var(--spacing-lg);
+  }
+
+  .documentHeader {
+    flex-wrap: wrap;
+  }
+
+  .employeeName {
+    font-size: var(--font-size-large);
+  }
+}
+
+@page {
+  size: A4;
+  margin: var(--cv-page-margin);
+}
+
+@media print {
+  :global(html):has(.previewPage),
+  :global(body):has(.previewPage),
+  :global(body) :has(.previewPage) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  :global(body):has(.previewPage) :not(.previewPage, .previewPage *, :has(.previewPage)) {
+    display: none;
+  }
+
+  .previewPage {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-primary);
+    background: var(--color-background);
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .document {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-primary);
+    background: var(--color-background);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .document > * + * {
+    margin-top: var(--spacing-2xl);
+  }
+
+  .documentHeader {
+    padding-bottom: var(--spacing-lg);
+    border-color: var(--color-border);
+  }
+
+  .employeeName {
+    color: var(--color-text-primary);
+  }
+
+  .professionalTitle,
+  .bodyText,
+  .languageLevel,
+  .responsibilities {
+    color: var(--color-text-secondary);
+  }
+
+  .leftColumn,
+  .rightColumn {
+    gap: var(--spacing-md);
+  }
+
+  .rightColumn,
+  .projectDetails {
+    border-color: var(--color-link);
+  }
+
+  .sectionTitle,
+  .groupTitle,
+  .detailLabel,
+  .cvTitle,
+  .languageName {
+    color: var(--color-text-primary);
+  }
+
+  .projectName {
+    color: var(--color-link);
+  }
+
+  .tag {
+    color: var(--color-text-secondary);
+  }
+
+  .project {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: var(--color-border);
+  }
+
+  .empty {
+    display: none;
+  }
+
+  .mainGrid {
+    display: grid;
+    grid-template-columns: var(--cv-column-left-print) var(--cv-column-right-print);
+    gap: 0;
+    width: 100%;
+  }
+
+  .leftColumn {
+    display: flex;
+    flex-direction: column;
+    padding-right: var(--spacing-lg);
+    border: none;
+  }
+
+  .rightColumn {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    padding-left: var(--spacing-lg);
+    border-top: none;
+    border-left: var(--border-width) solid var(--color-link);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: var(--cv-column-left-print) var(--cv-column-right-print);
+    gap: 0;
+    width: 100%;
+  }
+
+  .projectInfo {
+    padding-right: var(--spacing-lg);
+  }
+
+  .projectDetails {
+    padding-top: 0;
+    padding-left: var(--spacing-lg);
+    border-top: none;
+    border-left: var(--border-width) solid var(--color-link);
+  }
+}
+@media print {
+  .exportButton {
+    display: none;
+  }
+}
+@media screen and (max-width: 768px) {
+  .document {
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 768px) {
+  .document {
+    --cv-column-left: 39%;
+    --cv-column-right: 61%;
+    padding: 0 var(--tablet-inset);
+  }
+  .employeeName,
+  .projectsSection > .sectionTitle {
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-regular);
+  }
+  .bodyText,
+  .languageName,
+  .languageLevel,
+  .professionalTitle,
+  .tag,
+  .responsibilities,
+  .projectName,
+  .detailLabel,
+  .groupTitle {
+    font-size: var(--font-size-md);
+  }
+  .projectDetails,
+  .projectInfo,
+  .leftColumn,
+  .rightColumn {
+    padding-block: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+  .exportButton {
+    min-width: var(--size-150);
+    height: var(--size-40);
+    font-size: var(--font-size-button);
+  }
+}

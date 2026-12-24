@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "@/i18n/navigation";
+import { getUserProfilePath } from "@/shared/constants/app-routes";
 import EmployeesTable from "../EmployeesTable/EmployeesTable";
 import EmployeeDialog from "../EmployeeDialog/EmployeeDialog";
 import type { ActiveDialog } from "../../model/ActiveDialog.types";
@@ -8,6 +10,7 @@ import { EmployeeAction } from "../../model/employee-action.enum";
 import type { Employee } from "@/features/employees/model/types/employee.types";
 
 export default function EmployeesTableContainer() {
+  const router = useRouter();
   const [dialog, setDialog] = useState<ActiveDialog | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -21,7 +24,9 @@ export default function EmployeesTableContainer() {
   const handleAddEmployee = createDialogHandler(EmployeeAction.Add);
   const handleEditEmployee = createDialogHandler(EmployeeAction.Edit);
   const handleDeleteEmployee = createDialogHandler(EmployeeAction.Delete);
-  const handleViewEmployee = createDialogHandler(EmployeeAction.View);
+  const handleViewEmployee = (employee: Employee) => {
+    router.push(getUserProfilePath(employee.id));
+  };
 
   const handleClose = () => {
     setDialog(null);

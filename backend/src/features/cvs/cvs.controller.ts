@@ -1,4 +1,6 @@
 import type { Request, Response } from "express";
+import { prisma } from "../../lib/prisma";
+import { USER_ROLE } from "../../constants/user-roles";
 
 import {
   allowedCvSortFields,
@@ -7,9 +9,8 @@ import {
   getCvById,
   getCvs,
   updateCv,
-  type CvSortField,
-  type CvSortOrder,
 } from "./cvs.service";
+import type { CvSortField, CvSortOrder } from "./cvs.service.type";
 
 const getParamId = (value: string | string[]) => (Array.isArray(value) ? value[0] : value);
 
@@ -20,7 +21,7 @@ const isCvSortOrder = (value: unknown): value is CvSortOrder => value === "asc" 
 
 export const getCvsController = async (req: Request, res: Response) => {
   try {
-    const { search, sortBy, order } = req.query;
+    const { search, sortBy, order, userId } = req.query;
 
     const isValidSearch = search === undefined || typeof search === "string";
 
@@ -28,12 +29,15 @@ export const getCvsController = async (req: Request, res: Response) => {
 
     const isValidOrder = order === undefined || isCvSortOrder(order);
 
-    if (!isValidSearch || !isValidSortBy || !isValidOrder) {
+    const isValidUserId =
+      userId === undefined || (typeof userId === "string" && Boolean(userId.trim()));
+
+    if (!isValidSearch || !isValidSortBy || !isValidOrder || !isValidUserId) {
       res.status(400).json({ message: "Invalid query parameters" });
       return;
     }
 
-    const cvs = await getCvs(req.userId!, {
+    const cvs = await getCvs(typeof userId === "string" ? userId : undefined, {
       search: typeof search === "string" ? search.trim() || undefined : undefined,
       sortBy,
       order,
@@ -49,7 +53,7 @@ export const getCvsController = async (req: Request, res: Response) => {
 export const getCvByIdController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
-    const cv = await getCvById(req.userId!, cvId);
+    const cv = await getCvById(cvId);
 
     if (!cv) {
       res.status(404).json({ message: "CV not found" });
@@ -82,7 +86,31 @@ export const createCvController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await createCv(req.userId!, {
+    if (!req.userId) {
+      res.status(401).json({ message: "User is not authenticated" });
+      return;
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: { role: true },
+    });
+
+    if (!user) {
+      res.status(401).json({ message: "User not found" });
+      return;
+    }
+
+    if (
+      user.role === USER_ROLE.Admin ||
+      req.body.userId !== undefined ||
+      req.body.user_id !== undefined
+    ) {
+      res.status(403).json({ message: "Only employees can create their own CV" });
+      return;
+    }
+
+    const cv = await createCv(req.userId, {
       name: name.trim(),
       education,
       description,
@@ -120,7 +148,7 @@ export const updateCvController = async (req: Request, res: Response) => {
       return;
     }
 
-    const cv = await updateCv(req.userId!, cvId, {
+    const cv = await updateCv(res.locals.cvOwnerId, cvId, {
       ...(name !== undefined && { name: name.trim() }),
       ...(education !== undefined && { education }),
       ...(description !== undefined && { description }),
@@ -142,7 +170,7 @@ export const deleteCvController = async (req: Request, res: Response) => {
   try {
     const cvId = getParamId(req.params.cvId);
 
-    await deleteCv(req.userId!, cvId);
+    await deleteCv(res.locals.cvOwnerId, cvId);
 
     res.status(200).json({ message: "CV deleted successfully" });
   } catch (error) {

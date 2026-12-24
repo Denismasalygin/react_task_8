@@ -1,0 +1,127 @@
+.dialogPaper {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
+}
+
+.dialogTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+}
+
+.closeButton {
+  color: var(--color-text-secondary);
+}
+
+.dialogContent:global(.MuiDialogContent-root) {
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-2xl);
+
+  :global(.MuiOutlinedInput-root) {
+    min-height: var(--size-48);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    border-radius: var(--radius-small);
+  }
+
+  :global(.MuiOutlinedInput-input) {
+    padding: var(--spacing-14) var(--spacing-md);
+    font-size: var(--font-size-input);
+  }
+
+  :global(.MuiOutlinedInput-input::placeholder) {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  :global(.MuiInputLabel-root) {
+    color: var(--color-text-secondary);
+  }
+
+  :global(.MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-border);
+  }
+
+  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-text-secondary);
+  }
+
+  :global(.MuiInputLabel-root.Mui-focused) {
+    color: var(--color-accent);
+  }
+
+  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-accent);
+  }
+
+  :global(.MuiSelect-icon) {
+    color: var(--color-text-secondary);
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-xl) var(--spacing-2xl);
+}
+
+.dialogActions {
+  padding: var(--spacing-md) var(--spacing-2xl) var(--spacing-2xl);
+  gap: var(--spacing-md);
+
+  :global(.MuiButton-root) {
+    min-width: var(--size-110);
+    border-radius: var(--radius-button);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.cancelButton:global(.MuiButton-root) {
+  color: var(--color-text-secondary);
+}
+
+.createButton:global(.MuiButton-contained) {
+  color: var(--color-white);
+  background-color: var(--color-error);
+  box-shadow: none;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-lg);
+}
+
+.error {
+  margin-top: var(--spacing-lg);
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .dialogTitle {
+    padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md);
+  }
+
+  .dialogContent:global(.MuiDialogContent-root) {
+    padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  }
+
+  .dialogActions {
+    padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+  }
+}

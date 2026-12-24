@@ -1,6 +1,6 @@
 "use client";
 
-import type { SwipeNavigationProps } from "./SwipeNavigationProps.types";
+import type { SwipeNavigationProps } from "./SwipeNavigationProps.type";
 import useSwipeNavigation from "./hooks/useSwipeNavigation";
 
 export default function SwipeNavigation({ children, className }: SwipeNavigationProps) {

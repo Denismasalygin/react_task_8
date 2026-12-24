@@ -4,7 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import { Prisma } from "@prisma/client";
 
-const ACCESS_TOKEN_TTL = process.env.ACCESS_TOKEN_TTL;
+const ACCESS_TOKEN_TTL = (process.env.ACCESS_TOKEN_TTL ?? "15m") as jwt.SignOptions["expiresIn"];
 const REFRESH_TOKEN_TTL_DAYS = Number(process.env.REFRESH_TOKEN_TTL_DAYS ?? 7);
 
 if (!Number.isInteger(REFRESH_TOKEN_TTL_DAYS) || REFRESH_TOKEN_TTL_DAYS <= 0) {
@@ -56,6 +56,10 @@ const createTokenPair = async (userId: string, role: string) => {
   return { token, refreshToken };
 };
 
+const getFullName = (firstName: string | null, lastName: string | null) => {
+  return [firstName, lastName].filter(Boolean).join(" ");
+};
+
 export const signup = async (email: string, password: string) => {
   const existingUser = await prisma.user.findUnique({
     where: { email },
@@ -98,7 +102,18 @@ export const signup = async (email: string, password: string) => {
 
   const tokens = await createTokenPair(user.id, user.role);
 
-  return { user, ...tokens };
+  return {
+    user: {
+      ...user,
+      profile: user.profile
+        ? {
+            ...user.profile,
+            full_name: getFullName(user.profile.first_name, user.profile.last_name),
+          }
+        : null,
+    },
+    ...tokens,
+  };
 };
 
 export const login = async (email: string, password: string) => {
@@ -128,6 +143,7 @@ export const login = async (email: string, password: string) => {
         ? {
             first_name: user.profile.first_name,
             last_name: user.profile.last_name,
+            full_name: getFullName(user.profile.first_name, user.profile.last_name),
             avatar: user.profile.avatar,
           }
         : null,

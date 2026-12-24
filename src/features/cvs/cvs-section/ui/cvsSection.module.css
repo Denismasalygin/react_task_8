@@ -1,0 +1,386 @@
+.cvsPage {
+  width: 100%;
+  min-height: 100%;
+  color: var(--color-text-primary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  width: 100%;
+  padding: var(--spacing-xl) 0 var(--spacing-40);
+}
+
+.pageTitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-regular);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.searchField {
+  max-width: var(--size-420);
+}
+
+.searchField :global(.MuiOutlinedInput-root) {
+  height: var(--size-40);
+  padding-left: var(--spacing-14);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  border-radius: var(--radius-24);
+}
+
+.searchField :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.searchField :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.searchField :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+}
+
+.searchField :global(.MuiInputBase-input) {
+  font-size: var(--font-size-small);
+}
+
+.searchField :global(.MuiInputBase-input::placeholder) {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.searchIcon {
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-right: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
+
+.createLabel {
+  display: inline;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: var(--color-background);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableHeadRow {
+  background: var(--color-background-hover);
+}
+
+.tableHeadRow :global(.MuiTableCell-root) {
+  height: var(--size-56);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.nameColumn {
+  width: 45%;
+  min-width: 280px;
+}
+
+.educationColumn {
+  width: 25%;
+  min-width: var(--size-180);
+}
+
+.employeeColumn {
+  width: 25%;
+  min-width: var(--size-180);
+}
+
+.actionsColumn {
+  width: var(--size-56);
+}
+
+.sortButton {
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: none;
+}
+
+.sortButton:hover {
+  background: var(--color-transparent);
+  color: var(--color-text-primary);
+}
+
+.sortButton :global(.MuiButton-endIcon) {
+  margin-left: var(--spacing-xs);
+}
+
+.tableRow {
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.tableRow:hover {
+  background: var(--color-background-hover);
+}
+
+.tableRow:last-child .MuiTableCell-root {
+  border-bottom: none;
+}
+
+.tableRow :global(.MuiTableCell-root) {
+  padding: var(--spacing-18) var(--spacing-xl);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+.nameCell {
+  max-width: 0;
+}
+
+.cvName {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+}
+
+.cvDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--spacing-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.educationCell,
+.employeeCell {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.actionsCell {
+  width: var(--size-56);
+  text-align: center;
+}
+
+.menuButton {
+  color: var(--color-text-secondary);
+}
+
+.menuButton:hover {
+  color: var(--color-text-primary);
+  background: var(--color-background-hover);
+}
+
+.emptyCell {
+  height: var(--size-120);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.menuPaper {
+  min-width: var(--size-140);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-8);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-menu);
+}
+
+.deleteMenuItem {
+  color: var(--color-danger-text);
+  font-size: var(--font-size-small);
+}
+
+.deleteMenuItem:hover {
+  background: var(--color-background-hover);
+}
+
+.dialog {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.dialogTitle {
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-lg);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+}
+
+.deleteDialogContent {
+  padding: var(--spacing-sm) var(--spacing-2xl) var(--spacing-2xl);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.dialogActions {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-xl);
+}
+
+.cancelButton,
+.deleteButton {
+  min-width: var(--size-120);
+  height: var(--size-40);
+  border-radius: var(--radius-20);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: none;
+  box-shadow: none;
+  transition: var(--transition-all);
+}
+
+.cancelButton {
+  border: var(--border-width) solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: var(--color-transparent);
+}
+
+.cancelButton:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-background-hover);
+}
+
+.deleteButton {
+  border: var(--border-width) solid var(--color-danger);
+  color: var(--color-white);
+  background: var(--color-danger);
+}
+
+.deleteButton:hover {
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .createButton {
+    flex-shrink: 0;
+    width: var(--size-36);
+    min-width: var(--size-36);
+    height: var(--size-36);
+    padding: var(--spacing-6);
+  }
+
+  .createLabel {
+    display: none;
+  }
+
+  .createButton :global(.MuiButton-startIcon) {
+    margin: 0;
+  }
+
+  .createButton :global(.MuiButton-startIcon .MuiSvgIcon-root) {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 0;
+    gap: 0;
+  }
+  .toolbar {
+    padding-inline: var(--tablet-title-inset);
+  }
+  .searchField {
+    max-width: var(--size-320);
+    min-width: 0;
+  }
+  .tableContainer {
+    border: none;
+    border-radius: 0;
+  }
+  .table,
+  .table :global(.MuiTableBody-root),
+  .table :global(.MuiTableHead-root) {
+    display: block;
+  }
+  .tableHeadRow,
+  .tableRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) var(--size-40);
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    background: var(--color-background);
+  }
+  .tableHeadRow :global(.MuiTableCell-root),
+  .tableRow :global(.MuiTableCell-root) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    height: auto;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tableRow .educationCell,
+  .tableHeadRow .educationColumn {
+    display: none;
+  }
+  .tableRow .nameCell {
+    display: contents;
+  }
+  .cvDescription {
+    display: block;
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+    font-size: var(--font-size-md);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+  }
+  .cvName {
+    overflow-wrap: anywhere;
+  }
+  .employeeCell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .actionsCell {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .emptyCell {
+    display: block;
+    width: 100%;
+  }
+}
