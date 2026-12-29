@@ -1,6 +1,5 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prisma";
-import { USER_ROLE } from "../../constants/user-roles";
 
 import {
   allowedCvSortFields,
@@ -24,11 +23,8 @@ export const getCvsController = async (req: Request, res: Response) => {
     const { search, sortBy, order, userId } = req.query;
 
     const isValidSearch = search === undefined || typeof search === "string";
-
     const isValidSortBy = sortBy === undefined || isCvSortField(sortBy);
-
     const isValidOrder = order === undefined || isCvSortOrder(order);
-
     const isValidUserId =
       userId === undefined || (typeof userId === "string" && Boolean(userId.trim()));
 
@@ -93,7 +89,7 @@ export const createCvController = async (req: Request, res: Response) => {
 
     const user = await prisma.user.findUnique({
       where: { id: req.userId },
-      select: { role: true },
+      select: { id: true },
     });
 
     if (!user) {
@@ -101,12 +97,8 @@ export const createCvController = async (req: Request, res: Response) => {
       return;
     }
 
-    if (
-      user.role === USER_ROLE.Admin ||
-      req.body.userId !== undefined ||
-      req.body.user_id !== undefined
-    ) {
-      res.status(403).json({ message: "Only employees can create their own CV" });
+    if (req.body.userId !== undefined || req.body.user_id !== undefined) {
+      res.status(403).json({ message: "Users can only create their own CV" });
       return;
     }
 

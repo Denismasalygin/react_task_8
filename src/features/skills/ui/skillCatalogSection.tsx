@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-
 import {
   Alert,
   Box,
@@ -18,34 +17,41 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-
 import AddIcon from "@mui/icons-material/Add";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import DeleteIcon from "@mui/icons-material/Delete";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
-
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useTranslations } from "next-intl";
 
 import { useSkillCatalog, useSkillDeletion } from "../model/useSkillCatalog";
+import { useSkillFilters } from "../model/useSkillFilters";
+import type { SkillMenu, SortField } from "../model/skillCatalog.type";
+import { SkillCreateDialog } from "./SkillCreateDialog";
 
 import styles from "./skillCatalogSection.module.css";
 
-import { useSkillFilters } from "../model/useSkillFilters";
-
-import type { SortField, SkillMenu } from "../model/skillCatalog.type";
-import { SkillCreateDialog } from "./SkillCreateDialog";
 export function SkillCatalogSection() {
   const t = useTranslations("Skills");
+  const actionsText = useTranslations("Positions");
   const { categories, skillsWithCategories, isLoading, error, reload, remove } = useSkillCatalog();
   const { search, setSearch, filteredSkills, sortOrder, sortField, handleSort } =
     useSkillFilters(skillsWithCategories);
   const { skillToDelete, isDeleting, failed, select, handleDeleteSkill } = useSkillDeletion(remove);
-  const [creating, setCreating] = useState(false);
+
+  const [form, setForm] = useState<{ skill?: SkillMenu["skill"] } | null>(null);
   const [menu, setMenu] = useState<SkillMenu | null>(null);
+
+  function handleEditFromMenu() {
+    if (menu) setForm({ skill: menu.skill });
+    setMenu(null);
+  }
+
   function handleDeleteFromMenu() {
     if (menu) select(menu.skill);
     setMenu(null);
   }
+
   const renderSortHeader = (field: SortField, label: string) => (
     <ButtonBase className={styles.sortHeader} onClick={() => handleSort(field)} disableRipple>
       <Typography>{label}</Typography>
@@ -82,7 +88,7 @@ export function SkillCatalogSection() {
             disableRipple
             variant="text"
             startIcon={<AddIcon />}
-            onClick={() => setCreating(true)}
+            onClick={() => setForm({})}
             className={`catalogAction ${styles.createButton}`}
             disabled={isLoading}
           >
@@ -112,16 +118,15 @@ export function SkillCatalogSection() {
                 filteredSkills.map((skill) => (
                   <Box key={skill.id} className={styles.tableRow}>
                     <Typography className={styles.cellName}>{skill.name}</Typography>
-
                     <Typography className={styles.cell}>{skill.typeName || "—"}</Typography>
-
                     <Typography className={styles.cell}>{skill.categoryName || "—"}</Typography>
 
                     <Box className={styles.rowActions}>
                       <IconButton
                         onClick={(event) => setMenu({ anchor: event.currentTarget, skill })}
                         size="small"
-                        aria-label={t("deleteSkill")}
+                        aria-label={`${actionsText("actions")}: ${skill.name}`}
+                        aria-haspopup="menu"
                       >
                         <MoreVertIcon />
                       </IconButton>
@@ -135,25 +140,32 @@ export function SkillCatalogSection() {
       </Box>
 
       <Menu anchorEl={menu?.anchor} open={Boolean(menu)} onClose={() => setMenu(null)}>
+        <MenuItem onClick={handleEditFromMenu}>
+          <EditIcon fontSize="small" className={styles.menuIcon} />
+          {actionsText("edit")}
+        </MenuItem>
         <MenuItem onClick={handleDeleteFromMenu}>
           <DeleteIcon fontSize="small" className={styles.menuIcon} />
           {t("deleteSkill")}
         </MenuItem>
       </Menu>
 
-      {creating && (
+      {form && (
         <SkillCreateDialog
+          key={form.skill?.id ?? "create"}
           categories={categories}
           skills={skillsWithCategories}
-          onClose={() => setCreating(false)}
+          skill={form.skill}
+          onClose={() => setForm(null)}
           onCreated={() => {
-            setCreating(false);
+            setForm(null);
             reload();
           }}
         />
       )}
+
       <Dialog
-        open={!!skillToDelete}
+        open={Boolean(skillToDelete)}
         onClose={() => select(null)}
         fullWidth
         maxWidth="xs"

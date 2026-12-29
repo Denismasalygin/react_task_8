@@ -88,7 +88,6 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-semibold);
-  
 }
 
 .actions {
@@ -155,7 +154,7 @@
 }
 
 .deleteCount {
-  margin-left: var(--spacing-1);
+  margin-inline-start: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

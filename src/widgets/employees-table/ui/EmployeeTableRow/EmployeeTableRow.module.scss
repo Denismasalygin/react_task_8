@@ -7,7 +7,7 @@
   text-align: center;
 }
 
-@media (max-width: 768px) {
+@container employees-table (width <= 760px) {
   .desktopColumn:global(.MuiTableCell-root) {
     display: none;
   }

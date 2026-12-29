@@ -41,7 +41,7 @@ export async function updateDepartment(
   id: string,
   data: UpdateDepartmentData,
 ): Promise<Department> {
-  const response = await apiFetch(`/departments/${id}`, {
+  const response = await apiFetch(`/reference/departments/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -53,7 +53,7 @@ export async function updateDepartment(
 }
 
 export async function deleteDepartment(id: string): Promise<void> {
-  const response = await apiFetch(`/departments/${id}`, {
+  const response = await apiFetch(`/reference/departments/${id}`, {
     method: "DELETE",
   });
 

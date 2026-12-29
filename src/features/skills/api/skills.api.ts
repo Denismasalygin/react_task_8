@@ -83,7 +83,7 @@ export async function createSkill(data: CreateSkillData): Promise<BackendSkill> 
 }
 
 export async function deleteSkill(id: string): Promise<void> {
-  await sendRequest<void>(`/skills/${id}`, "DELETE");
+  await sendRequest<void>(`/reference/skills/${id}`, "DELETE");
 }
 
 export async function getProfileSkills(userId: string) {

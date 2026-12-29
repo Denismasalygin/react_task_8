@@ -19,6 +19,7 @@ import {
 } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
@@ -28,6 +29,7 @@ import { useTranslations } from "next-intl";
 import { useStaffCatalog, useStaffSearch, useStaffDialog } from "./useStaffCatalog";
 import type { StaffMenu, StaffCatalogProps } from "./StaffCatalog.type";
 import styles from "./StaffCatalog.module.css";
+
 export function StaffCatalog({ entity, api }: StaffCatalogProps) {
   const t = useTranslations(`${entity}s`);
   const canManage = useAuthStore((state) => state.user?.role === "Admin");
@@ -35,12 +37,15 @@ export function StaffCatalog({ entity, api }: StaffCatalogProps) {
   const { filteredItems, search, setSearch, sortOrder, handleToggleSort } = useStaffSearch(items);
   const dialog = useStaffDialog(apply);
   const [menu, setMenu] = useState<StaffMenu | null>(null);
+
   function openFromMenu(mode: "edit" | "delete") {
     if (menu) dialog.open({ mode, item: menu.item });
     setMenu(null);
   }
+
   const deleting = dialog.action?.mode === "delete";
   const close = () => dialog.open(null);
+
   return (
     <Box className={styles.catalogPage}>
       <Box className={styles.content}>
@@ -85,7 +90,18 @@ export function StaffCatalog({ entity, api }: StaffCatalogProps) {
               <Box className={`${styles.tableRow} ${styles.tableHeader}`}>
                 <Button className={styles.sortHeader} onClick={handleToggleSort} disableRipple>
                   {t(entity === "Position" ? "positionName" : "departmentName")}
-                  <span>{sortOrder === "asc" ? "↑" : "↓"}</span>
+                  <ArrowUpwardIcon
+                    fontSize="inherit"
+                    aria-hidden="true"
+                    sx={{
+                      width: "var(--size-15)",
+                      height: "var(--size-15)",
+                      flexShrink: 0,
+                      color: "var(--color-text-primary)",
+                      transform: sortOrder === "desc" ? "rotate(180deg)" : "none",
+                      transition: "transform 0.2s ease",
+                    }}
+                  />
                 </Button>
 
                 <Typography className={styles.headerCell}>{t("employeesCount")}</Typography>

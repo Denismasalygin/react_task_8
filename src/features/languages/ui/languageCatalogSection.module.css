@@ -1,36 +1,32 @@
 .catalogPage {
   width: 100%;
   min-height: 100%;
-  padding: var(--spacing-xl) 0px;
+  padding: var(--spacing-xl) 0;
   color: var(--color-text-primary);
   box-sizing: border-box;
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
   width: 100%;
   max-width: none;
 }
 
-.pageHeader {
+.toolbar {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--spacing-xl);
-  margin-bottom: var(--spacing-2xl);
-}
-
-.title {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  width: 100%;
 }
 
 .headerActions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--spacing-md);
 }
 
@@ -79,8 +75,30 @@
 }
 
 .search {
-  width: min(100%, 320px);
-  margin-bottom: var(--spacing-lg);
+  width: var(--size-300);
+  max-width: 100%;
+}
+
+.search :global(.MuiOutlinedInput-root) {
+  height: var(--size-40);
+  border-radius: var(--radius-22);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+.search :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border);
+}
+
+.search :global(.MuiInputBase-input) {
+  padding-inline: var(--spacing-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+}
+
+.search :global(.MuiInputBase-input::placeholder) {
+  color: var(--color-text-secondary);
+  opacity: 1;
 }
 
 .tableWrapper {
@@ -130,6 +148,33 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
+}
+
+.sortHeader:global(.MuiButtonBase-root) {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--spacing-5);
+  width: 100%;
+  padding: 0;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+.sortHeader:global(.MuiButtonBase-root):hover {
+  color: var(--color-text-primary);
+}
+
+.sortHeader .sortIcon {
+  width: var(--size-15);
+  height: var(--size-15);
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  transition: transform 0.2s ease;
+}
+
+.sortIconDescending {
+  transform: rotate(180deg);
 }
 
 .codeHeader {
@@ -325,6 +370,26 @@
 }
 
 @media (max-width: 768px) {
+  .catalogPage {
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-3xl);
+  }
+
+  .toolbar {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .createButton:global(.MuiButton-root) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   .table {
     min-width: 0;
   }
@@ -340,32 +405,15 @@
     font-size: var(--font-size-caption);
   }
 
-  .headerActions {
-    flex-wrap: wrap;
-  }
-
   .languageName,
   .nativeName {
     white-space: normal;
-  }
-
-  .catalogPage {
-    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-3xl);
-  }
-
-  .headerActions {
-    width: 100%;
-    justify-content: flex-end;
   }
 }
 
 @media (max-width: 480px) {
   .catalogPage {
     padding: var(--spacing-lg) 0 var(--spacing-2xl);
-  }
-
-  .title {
-    font-size: var(--font-size-heading-mobile);
   }
 
   .modalActions {

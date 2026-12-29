@@ -5,7 +5,7 @@ export async function forgotPassword(
   email: string,
   locale: string,
 ): Promise<ForgotPasswordResponse> {
-  const response = await fetch(`${API_URL}/forgot-password`, {
+  const response = await fetch(`${API_URL}/auth/forgot-password`, {
     method: "POST",
     credentials: "include",
     headers: {

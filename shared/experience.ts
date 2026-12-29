@@ -3,7 +3,7 @@ import type { ExperienceGroup, ExperienceProject, Period } from "./experience.ty
 function utcDay(value: Date | string) {
   const date = new Date(value);
   return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-}
+} 
 
 function participation(item: ExperienceProject, today: number) {
   const start = Math.max(utcDay(item.startDate), utcDay(item.project.start_date));

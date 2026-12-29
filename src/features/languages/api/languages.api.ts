@@ -40,7 +40,7 @@ export async function updateLanguage(
   id: string,
   data: UpdateLanguageData,
 ): Promise<LanguageCatalogItem> {
-  const response = await apiFetch(`/languages/${id}`, {
+  const response = await apiFetch(`/reference/languages/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -52,7 +52,7 @@ export async function updateLanguage(
 }
 
 export async function deleteLanguage(id: string): Promise<void> {
-  const response = await apiFetch(`/languages/${id}`, {
+  const response = await apiFetch(`/reference/languages/${id}`, {
     method: "DELETE",
   });
 

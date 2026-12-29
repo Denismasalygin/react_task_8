@@ -361,7 +361,9 @@
     "environment": "Окружение",
     "skillsError": "Не удалось загрузить навыки",
     "noSkills": "Нет подходящих навыков",
-    "loadingSkills": "Загрузка…"
+    "loadingSkills": "Загрузка…",
+    "internalName": "Внутреннее название",
+    "sortProjects": "Сортировка проектов"
   },
   "AuthForms": {
     "authTabs": {

@@ -21,13 +21,15 @@ export default function EmployeeActionsMenu({
     <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onClose}>
       <MenuItem onClick={onView}>{t("viewDetails")}</MenuItem>
 
-      <MenuItem onClick={onEdit}>
-        <EditOutlined fontSize="small" />
+      {isAdmin && (
+        <MenuItem onClick={onEdit}>
+          <EditOutlined fontSize="small" />
 
-        <Box component="span" className={styles.menuItemText}>
-          {isAdmin ? t("edit") : t("editProfile")}
-        </Box>
-      </MenuItem>
+          <Box component="span" className={styles.menuItemText}>
+            {t("edit")}
+          </Box>
+        </MenuItem>
+      )}
 
       {canDelete && (
         <MenuItem onClick={onDelete}>

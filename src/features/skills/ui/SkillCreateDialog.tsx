@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { activeCategories } from "../model/categories";
 import {
   Alert,
   Button,
@@ -16,25 +15,35 @@ import {
   TextField,
 } from "@mui/material";
 import { useTranslations } from "next-intl";
+
+import { activeCategories } from "../model/categories";
 import { CREATE_NEW, useSkillCreation } from "../model/useSkillCreation";
-import type { SkillDialogProps } from "../model/skillCatalog.type";
+import type { SkillDialogProps, SkillMenu } from "../model/skillCatalog.type";
+
 import styles from "./skillCatalogSection.module.css";
-export function SkillCreateDialog({ categories, skills, onClose, onCreated }: SkillDialogProps) {
+
+type Props = SkillDialogProps & { skill?: SkillMenu["skill"] };
+
+export function SkillCreateDialog({ categories, skills, skill, onClose, onCreated }: Props) {
   const nameInput = useRef<HTMLInputElement>(null);
   const t = useTranslations("Skills");
   const { draft, change, isSaving, failed, errors, handleCreateSkill } = useSkillCreation(
     onCreated,
     categories,
+    skill,
   );
+
   const { skillName, newTypeName, newCategoryName, selectedTypeId, selectedCategoryId } = draft;
   const isCreatingType = selectedTypeId === CREATE_NEW;
   const isCreatingCategory = selectedCategoryId === CREATE_NEW;
-  const active = activeCategories(categories, skills);
-  const types = active.filter((item) => !item.parent_id);
-  const availableCategories = active.filter((item) => item.parent_id === selectedTypeId);
+  const available = skill ? categories : activeCategories(categories, skills);
+  const types = available.filter((item) => !item.parent_id);
+  const availableCategories = available.filter((item) => item.parent_id === selectedTypeId);
+
   const close = () => {
     if (!isSaving) onClose();
   };
+
   const handleSelectType = (id: string) =>
     change({
       selectedTypeId: id,
@@ -42,11 +51,15 @@ export function SkillCreateDialog({ categories, skills, onClose, onCreated }: Sk
       newTypeName: "",
       newCategoryName: "",
     });
+
   const handleSelectCategory = (id: string) =>
     change({ selectedCategoryId: id, newCategoryName: "" });
+
   return (
     <Dialog open onClose={close} fullWidth maxWidth="xs" classes={{ paper: styles.dialog }}>
-      <DialogTitle className={styles.dialogTitle}>{t("createSkillTitle")}</DialogTitle>
+      <DialogTitle className={styles.dialogTitle}>
+        {t(skill ? "update" : "createSkillTitle")}
+      </DialogTitle>
 
       <form
         noValidate
@@ -59,6 +72,7 @@ export function SkillCreateDialog({ categories, skills, onClose, onCreated }: Sk
       >
         <DialogContent className={styles.dialogContent}>
           {failed && <Alert severity="error">{t("saveError")}</Alert>}
+
           <TextField
             fullWidth
             autoFocus
@@ -104,9 +118,9 @@ export function SkillCreateDialog({ categories, skills, onClose, onCreated }: Sk
                     {type.name}
                   </MenuItem>
                 ))}
-
                 <MenuItem value={CREATE_NEW}>{t("createNewType")}</MenuItem>
               </Select>
+
               {errors?.type && (
                 <FormHelperText id="skill-type-error">{t("typeRequired")}</FormHelperText>
               )}
@@ -140,14 +154,15 @@ export function SkillCreateDialog({ categories, skills, onClose, onCreated }: Sk
                 label={t("categoryColumn")}
                 onChange={(event) => handleSelectCategory(event.target.value)}
               >
+                {skill && <MenuItem value="">—</MenuItem>}
                 {availableCategories.map((category) => (
                   <MenuItem key={category.id} value={category.id}>
                     {category.name}
                   </MenuItem>
                 ))}
-
                 <MenuItem value={CREATE_NEW}>{t("createNewCategory")}</MenuItem>
               </Select>
+
               {errors?.category && (
                 <FormHelperText id="skill-category-error">{t("categoryRequired")}</FormHelperText>
               )}

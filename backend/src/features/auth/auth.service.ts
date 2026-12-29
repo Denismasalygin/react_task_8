@@ -78,6 +78,12 @@ export const signup = async (email: string, password: string) => {
       data: {
         email,
         password_hash: passwordHash,
+        profile: {
+          create: {
+            first_name: "",
+            last_name: "",
+          },
+        },
       },
       select: {
         id: true,

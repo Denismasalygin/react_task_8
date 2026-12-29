@@ -1,35 +1,48 @@
 "use client";
-import { ProjectDeleteDialog } from "./ProjectDeleteDialog";
 
-import { Alert, Box, Button, CircularProgress, TextField, Typography } from "@mui/material";
-
+import {
+  Alert,
+  Box,
+  Button,
+  ButtonBase,
+  CircularProgress,
+  TextField,
+  Typography,
+} from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import DeleteIcon from "@mui/icons-material/Delete";
-
 import SearchIcon from "@mui/icons-material/Search";
-
 import { useTranslations } from "next-intl";
 
 import { ProjectDialog } from "../components/projectDialog/projectDialog";
-
-import { useProjectsData } from "../model/useProjectsData";
-import { useProjectsView } from "../model/useProjectsView";
-import { useProjectSelection } from "../model/useProjectSelection";
-import { useProjectDialog } from "../model/useProjectDialog";
-
-import { useProjectSubmit } from "../model/useProjectSubmit";
-import { useProjectDeleteDialog } from "../model/useProjectDeleteDialog";
 import { useProjectDelete } from "../model/useProjectDelete";
+import { useProjectDeleteDialog } from "../model/useProjectDeleteDialog";
+import { useProjectDialog } from "../model/useProjectDialog";
+import { useProjectSelection } from "../model/useProjectSelection";
+import { useProjectSubmit } from "../model/useProjectSubmit";
+import { useProjectsData } from "../model/useProjectsData";
+import { useProjectsView, type ProjectSortField } from "../model/useProjectsView";
+import { ProjectCard } from "./ProjectCard";
+import { ProjectDeleteDialog } from "./ProjectDeleteDialog";
 
 import styles from "./projectCatalogSection.module.css";
 
-import { ProjectCard } from "./ProjectCard";
 export function ProjectCatalogSection() {
   const t = useTranslations("Projects");
+  const sortText = useTranslations("cvs");
 
   const { projects, isLoading, error, loadProjects, setError } = useProjectsData();
+  const { displayedProjects, searchQuery, setSearchQuery, sort, handleSort } =
+    useProjectsView(projects);
 
-  const { displayedProjects, searchQuery, setSearchQuery } = useProjectsView(projects);
+  const sortFields: { field: ProjectSortField; label: string }[] = [
+    { field: "name", label: t("name") },
+    { field: "internal_name", label: t("internalName") },
+    { field: "domain", label: t("domain") },
+    { field: "start_date", label: t("startDate") },
+    { field: "end_date", label: t("endDate") },
+  ];
 
   const {
     selectedProjectIds,
@@ -48,6 +61,7 @@ export function ProjectCatalogSection() {
     handleCloseProjectDialog,
     closeAfterSubmit,
   } = useProjectDialog();
+
   const { isSaving, handleSubmitProject } = useProjectSubmit({
     dialogMode,
     selectedProject,
@@ -102,6 +116,60 @@ export function ProjectCatalogSection() {
           >
             {t("addProject")}
           </Button>
+        </Box>
+
+        <Box
+          role="group"
+          aria-label={t("sortProjects")}
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            columnGap: "var(--spacing-lg)",
+            rowGap: "var(--spacing-xs)",
+          }}
+        >
+          {sortFields.map(({ field, label }) => {
+            const direction = sort?.field === field ? sort.direction : undefined;
+
+            return (
+              <ButtonBase
+                key={field}
+                onClick={() => handleSort(field)}
+                disableRipple
+                aria-pressed={Boolean(direction)}
+                aria-label={
+                  direction
+                    ? `${label}, ${sortText(
+                        direction === "asc" ? "sortAscending" : "sortDescending",
+                      )}`
+                    : label
+                }
+                sx={{
+                  justifyContent: "flex-start",
+                  gap: "var(--spacing-5)",
+                  minHeight: "var(--size-32)",
+                  color: direction ? "var(--color-text-primary)" : "var(--color-text-secondary)",
+                  fontSize: "var(--font-size-small)",
+                  fontWeight: "var(--font-weight-medium)",
+                }}
+              >
+                {label}
+                <ArrowUpwardIcon
+                  aria-hidden="true"
+                  fontSize="inherit"
+                  sx={{
+                    width: "var(--size-15)",
+                    height: "var(--size-15)",
+                    flexShrink: 0,
+                    visibility: direction ? "visible" : "hidden",
+                    transform: direction === "desc" ? "rotate(180deg)" : "none",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </ButtonBase>
+            );
+          })}
         </Box>
 
         {isLoading ? (

@@ -44,7 +44,7 @@ export function CvsSection({ userId }: { userId?: string } = {}) {
 
   const user = useAuthStore((state) => state.user);
   const isAdmin = user?.role === "Admin";
-  const canCreate = Boolean(user && !isAdmin && (!userId || user.id === userId));
+  const canCreate = Boolean(user && (!userId || user.id === userId));
 
   const data = useCvsData(userId);
 

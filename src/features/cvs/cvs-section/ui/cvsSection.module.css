@@ -5,6 +5,7 @@
 }
 
 .content {
+  container: cvs-content / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2xl);
@@ -72,7 +73,9 @@
 }
 
 .tableContainer {
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-12);
@@ -313,22 +316,29 @@
     padding: 0;
     gap: 0;
   }
+
   .toolbar {
     padding-inline: var(--tablet-title-inset);
   }
+
   .searchField {
     max-width: var(--size-320);
     min-width: 0;
   }
+}
+
+@container cvs-content (max-width: 768px) {
   .tableContainer {
     border: none;
     border-radius: 0;
   }
+
   .table,
   .table :global(.MuiTableBody-root),
   .table :global(.MuiTableHead-root) {
     display: block;
   }
+
   .tableHeadRow,
   .tableRow {
     display: grid;
@@ -339,6 +349,7 @@
     border-bottom: var(--border-width) solid var(--color-border);
     background: var(--color-background);
   }
+
   .tableHeadRow :global(.MuiTableCell-root),
   .tableRow :global(.MuiTableCell-root) {
     display: block;
@@ -351,16 +362,33 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+
   .tableRow .educationCell,
   .tableHeadRow .educationColumn {
     display: none;
   }
+
+  .sortButton:global(.MuiButton-root) {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .tableRow .nameCell {
     display: contents;
   }
+
+  .cvName {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+  }
+
   .cvDescription {
     display: block;
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     grid-row: 2;
     margin: 0;
     font-size: var(--font-size-md);
@@ -368,17 +396,17 @@
     overflow-wrap: anywhere;
     color: var(--color-text-muted);
   }
-  .cvName {
-    overflow-wrap: anywhere;
-  }
+
   .employeeCell {
     grid-column: 2;
     grid-row: 1;
   }
+
   .actionsCell {
     grid-column: 3;
     grid-row: 1;
   }
+
   .emptyCell {
     display: block;
     width: 100%;

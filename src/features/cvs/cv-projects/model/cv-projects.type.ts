@@ -1,7 +1,8 @@
 import type { Cv } from "../../cvs-section/api/cvs.api.type";
+import type { EnvironmentSkill } from "../../../../../shared/experience.type";
 
 export interface AvailableProject {
-  environment: import("../../../../../shared/experience.type").EnvironmentSkill[];
+  environment: EnvironmentSkill[];
   id: string;
   name: string;
   internal_name: string;

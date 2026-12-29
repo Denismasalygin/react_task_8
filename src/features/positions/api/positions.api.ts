@@ -34,7 +34,7 @@ export async function createPosition(data: CreatePositionData): Promise<Position
 }
 
 export async function updatePosition(id: string, data: UpdatePositionData): Promise<Position> {
-  const response = await apiFetch(`/positions/${id}`, {
+  const response = await apiFetch(`/reference/positions/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -46,7 +46,7 @@ export async function updatePosition(id: string, data: UpdatePositionData): Prom
 }
 
 export async function deletePosition(id: string): Promise<void> {
-  const response = await apiFetch(`/positions/${id}`, {
+  const response = await apiFetch(`/reference/positions/${id}`, {
     method: "DELETE",
   });
 

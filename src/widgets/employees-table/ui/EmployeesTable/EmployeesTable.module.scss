@@ -1,4 +1,5 @@
 .container {
+  container: employees-table / inline-size;
   width: 100%;
   min-width: 0;
 }
@@ -112,7 +113,7 @@
   }
 }
 
-@media (min-width: 769px) {
+@container employees-table (width > 760px) {
   .table th:first-child,
   .table th:last-child {
     width: 72px;
@@ -131,11 +132,7 @@
   }
 }
 
-@media (max-width: 768px) {
-  .toolbar {
-    padding-inline: var(--tablet-title-inset);
-  }
-
+@container employees-table (width <= 760px) {
   .table {
     :global(.MuiTableCell-root) {
       padding-inline: var(--spacing-6);
@@ -165,5 +162,11 @@
     :global(.MuiTablePagination-select) {
       font-size: var(--font-size-xs);
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    padding-inline: var(--tablet-title-inset);
   }
 }

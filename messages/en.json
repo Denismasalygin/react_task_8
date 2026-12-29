@@ -361,7 +361,9 @@
     "environment": "Environment",
     "skillsError": "Could not load skills",
     "noSkills": "No matching skills",
-    "loadingSkills": "Loading…"
+    "loadingSkills": "Loading…",
+    "internalName": "Internal name",
+    "sortProjects": "Sort projects"
   },
   "AuthForms": {
     "authTabs": {

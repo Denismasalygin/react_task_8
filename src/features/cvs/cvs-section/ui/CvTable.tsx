@@ -15,15 +15,14 @@ import {
   Typography,
 } from "@mui/material";
 
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 import styles from "./cvsSection.module.css";
 
 import type { CvSortField } from "../model/cvs.type";
 import type { CvTableProps } from "./CvTable.type";
+
 export function CvTable({
   filters,
   isLoading,
@@ -33,23 +32,37 @@ export function CvTable({
   handleOpenMenu,
 }: CvTableProps) {
   const t = useTranslations("cvs");
-  const sortButton = (field: CvSortField, label: string) => (
-    <Button
-      aria-pressed={filters.state.sortField === field}
-      onClick={() => filters.handlers.handleSort(field)}
-      className={styles.sortButton}
-      endIcon={
-        filters.state.sortField === field &&
-        (filters.state.sortDirection === "asc" ? (
-          <KeyboardArrowUpIcon />
-        ) : (
-          <KeyboardArrowDownIcon />
-        ))
-      }
-    >
-      {label}
-    </Button>
-  );
+
+  const sortButton = (field: CvSortField, label: string) => {
+    const isActive = filters.state.sortField === field;
+
+    return (
+      <Button
+        aria-pressed={isActive}
+        onClick={() => filters.handlers.handleSort(field)}
+        className={styles.sortButton}
+        endIcon={
+          isActive && (
+            <ArrowUpwardIcon
+              fontSize="inherit"
+              aria-hidden="true"
+              sx={{
+                width: "var(--size-15)",
+                height: "var(--size-15)",
+                flexShrink: 0,
+                color: "var(--color-text-primary)",
+                transform: filters.state.sortDirection === "desc" ? "rotate(180deg)" : "none",
+                transition: "transform 0.2s ease",
+              }}
+            />
+          )
+        }
+      >
+        {label}
+      </Button>
+    );
+  };
+
   return (
     <Paper className={styles.tableContainer} elevation={0}>
       <Table className={styles.table}>
